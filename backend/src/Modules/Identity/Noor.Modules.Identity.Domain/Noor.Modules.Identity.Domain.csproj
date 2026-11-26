@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Noor.SharedKernel\Noor.SharedKernel.csproj" />
+  </ItemGroup>
+</Project>

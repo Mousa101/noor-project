@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Noor.SharedKernel\Noor.SharedKernel.csproj" />
+    <ProjectReference Include="..\Noor.BuildingBlocks.Contracts\Noor.BuildingBlocks.Contracts.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,48 @@
+# Local development dependencies for NOOR (ARCHITECTURE §6).
+# Docker is optional: on Windows, SQL Server LocalDB works out of the box (see backend/README.md).
+#
+#   docker compose -f infra/docker-compose.yml up -d
+#
+# Then point the hosts at the container, for example:
+#   ConnectionStrings__Noor="Server=localhost,1433;Database=NoorDev;User Id=sa;Password=$NOOR_SQL_SA_PASSWORD;TrustServerCertificate=True"
+name: noor
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${NOOR_SQL_SA_PASSWORD:?Set NOOR_SQL_SA_PASSWORD in infra/.env}"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+
+  # S3-compatible object storage for Shorts and content packages (Phase 5). Buckets per SHORTS_MODERATION §3.
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: "${NOOR_MINIO_USER:-noor}"
+      MINIO_ROOT_PASSWORD: "${NOOR_MINIO_PASSWORD:?Set NOOR_MINIO_PASSWORD in infra/.env}"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+
+  # Structured log viewer. Enable the Seq sink with Serilog__WriteTo__1__Name=Seq and Serilog__WriteTo__1__Args__serverUrl=http://localhost:5341
+  seq:
+    image: datalust/seq:latest
+    environment:
+      ACCEPT_EULA: "Y"
+      SEQ_FIRSTRUN_NOAUTHENTICATION: "true"
+    ports:
+      - "5341:80"
+    volumes:
+      - seq-data:/data
+
+volumes:
+  sqlserver-data:
+  minio-data:
+  seq-data:

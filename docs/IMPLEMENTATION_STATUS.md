@@ -1,0 +1,45 @@
+# Implementation Status — NOOR
+
+Updated 2026-11-26 · Current phase: **Phase 1, Foundations (in progress)**
+Rule: update this file whenever a task starts, is blocked or completes.
+
+## Phase summary
+| Phase | Status | Notes |
+|---|---|---|
+| 0 Discovery & documentation | ✅ Done, approved 2026-11-26 | See below |
+| 1 Foundations | 🔄 In progress | P1-T1 done; see Phase 1 log |
+| 2 Quran / Mushaf / Tafsir / Audio | ⏳ Not started | Blocked by D-02, D-12, D-13, D-15 |
+| 3 Adhkar / Prayer / Qibla / Tasbeeh | ⏳ Not started | Blocked by D-14, D-15, D-16 |
+| 4 Accounts & sync | ⏳ Not started | Needs designs M5–M10 |
+| 5 Shorts & moderation | ⏳ Not started | Needs designs M1–M4 + admin moderation screens; D-01, D-03, D-05 |
+| 6 Admin dashboard | ⏳ Not started | **No admin designs exist** |
+| 7 AI Tasmee' | ⏸ Postponed | Designs 33–42 exist; no work, no infra |
+| 8 Testing & release | ⏳ Not started | |
+
+## Phase 0 log
+| Date | Item | Result |
+|---|---|---|
+| 2026-11-26 | Project folder review | The folder was empty. No earlier docs or code existed. The documentation set was created from scratch. |
+| 2026-11-26 | Design import | Full Stitch export (43 screens + DESIGN.md + logo) copied byte-identical to `design/mobile/`. Three earlier partial exports were found to be superseded. |
+| 2026-11-26 | UI inspection | `docs/UI_MAPPING.md`: 43 screens mapped, 21 missing mobile screens, the full admin set missing, 6 navigation inconsistencies, 11 unclear interactions. |
+| 2026-11-26 | Architecture & contracts | ARCHITECTURE, AUTHENTICATION, SHORTS_MODERATION, DATABASE_DESIGN, API_CONTRACTS, REQUIREMENTS, ROADMAP, RISK_REGISTER, DECISIONS written. CLAUDE.md updated. |
+
+## Phase 1 log
+| Task | Status | Result |
+|---|---|---|
+| P1-T1 Repository & backend foundation | ✅ Done | Git repo; .NET 10 solution (2 hosts, 5 building blocks, Identity module template); MediatR pipeline (logging, validation); Result→ProblemDetails with `code`; correlation IDs; rate limiter; health checks; OpenAPI (`mobile`, `admin`); OpenTelemetry; per-module outbox + Hangfire dispatch; architecture tests; CI workflow; docker-compose. **33/33 tests pass.** Verified running against LocalDB (ready probe, Hangfire recurring job succeeds). |
+| P1-T2 Identity module | ⏳ Next | Register/login/Google/refresh rotation/logout, roles & permissions, admin login + TOTP |
+| P1-T3 Mobile shell | ⏳ | RN bare Android app, theme tokens, 5 tabs, guest default, auth screen |
+| P1-T4 Admin shell | ⏳ | React + TS, login + MFA, permission-guarded layout |
+| P1-T5 Content-import skeleton | ⏳ | Package format + checksum validation, no Quran data (D-02) |
+
+## Code inventory
+| Area | State |
+|---|---|
+| backend/ | P1-T1 foundation (see backend/README.md) |
+| mobile/ | not created |
+| admin/ | not created |
+| tools/content-import | not created |
+| infra/ | docker-compose (optional; LocalDB is the default) |
+| Git repository | initialised on `main`, nothing committed yet |
+| CI | `.github/workflows/backend.yml` (build, test, vulnerable-package gate) |

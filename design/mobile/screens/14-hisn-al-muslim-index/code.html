@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"outline":"#717975","on-background":"#1b1c18","on-tertiary-fixed-variant":"#58440e","secondary-fixed-dim":"#a6d0ba","outline-variant":"#c1c8c4","surface-container-highest":"#e4e2dc","surface-tint":"#41655a","on-surface-variant":"#414845","tertiary-container":"#453300","on-primary-fixed":"#002019","tertiary":"#2b1f00","secondary":"#406654","on-tertiary-container":"#b69b5d","background":"#fbf9f2","on-surface":"#1b1c18","primary-container":"#173c32","surface-container-low":"#f5f4ed","inverse-primary":"#a8cfc1","secondary-container":"#bfe9d2","inverse-on-surface":"#f3f1ea","secondary-fixed":"#c2ecd5","surface-dim":"#dcdad3","on-secondary-container":"#446a58","surface-container-high":"#eae8e1","on-primary-container":"#80a799","on-secondary":"#ffffff","error-container":"#ffdad6","surface-container":"#f0eee7","surface-container-lowest":"#ffffff","primary-fixed-dim":"#a8cfc1","on-tertiary-fixed":"#251a00","primary-fixed":"#c3ebdc","inverse-surface":"#30312c","surface-bright":"#fbf9f2","on-secondary-fixed-variant":"#284e3d","on-error":"#ffffff","tertiary-fixed-dim":"#e1c381","surface":"#fbf9f2","on-secondary-fixed":"#002115","primary":"#00261d","on-primary-fixed-variant":"#294d43","error":"#ba1a1a","on-tertiary":"#ffffff","on-error-container":"#93000a","surface-variant":"#e4e2dc","tertiary-fixed":"#fedf9b","on-primary":"#ffffff"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-md":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","gutter":"1rem","space-xl":"2.25rem","margin":"1.25rem","space-xs":"0.25rem"},fontFamily:{"headline-xl-mobile":["IBM Plex Sans Arabic","IBM Plex Sans"],"label-numeric":["Inter"],"headline-xl":["IBM Plex Sans Arabic","IBM Plex Sans"],"quran-display":["Amiri"],"body-secondary-en":["Inter"],"headline-lg":["IBM Plex Sans Arabic","IBM Plex Sans"],"headline-sm":["IBM Plex Sans Arabic","IBM Plex Sans"],"body-md":["IBM Plex Sans Arabic","IBM Plex Sans"],"quran-display-mobile":["Amiri"],"body-lg":["IBM Plex Sans Arabic","IBM Plex Sans"],"label-md":["IBM Plex Sans Arabic","IBM Plex Sans"]},fontSize:{"headline-xl-mobile":["26px",{"lineHeight":"36px","fontWeight":"700"}],"label-numeric":["14px",{"lineHeight":"18px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-xl":["32px",{"lineHeight":"44px","letterSpacing":"-0.01em","fontWeight":"700"}],"quran-display":["30px",{"lineHeight":"62px","fontWeight":"400"}],"body-secondary-en":["13px",{"lineHeight":"19px","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"34px","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"quran-display-mobile":["24px",{"lineHeight":"52px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}]}}}};</script><style>body{min-height:max(884px,100dvh);}</style></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen selection:bg-secondary-container selection:text-on-secondary-container"><header class="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_12px_rgba(23,60,50,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="الرجوع للخلف" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:text-primary hover:bg-surface-container-low transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_forward</span></button><h1 class="font-headline-sm text-headline-sm text-primary tracking-tight line-clamp-1">Hisn Al Muslim</h1></div><div class="flex items-center gap-space-xs"><button aria-label="خيارات ومشاركة" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-[22px]">more_vert</span></button></div></div></header><main class="flex flex-col relative w-full px-margin pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-12" dir="rtl">
+<!-- Interactive Search & Audio Assistant Bar -->
+<div class="relative w-full pt-1 pb-4">
+<div class="relative flex items-center w-full bg-surface-container-lowest rounded-full shadow-[0_2px_12px_rgba(23,60,50,0.04)] px-4 py-2.5 transition-all focus-within:shadow-[0_4px_20px_rgba(23,60,50,0.08)]">
+<span class="material-symbols-outlined text-primary text-[22px] ml-2 select-none">search</span>
+<input autocomplete="off" class="w-full bg-transparent font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none" id="search-input" placeholder="ابحث في أبواب حصن المسلم أو نص الدعاء..." type="text"/>
+<div class="flex items-center gap-1 mr-1">
+<button aria-label="البحث الصوتي" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" id="voice-btn">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+<button aria-label="تصفية النتائج" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Filter Chips with Counter Badges -->
+<div class="flex items-center gap-2 overflow-x-auto pb-4 pt-1 -mx-margin px-margin no-scrollbar select-none">
+<button class="filter-chip active flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary-container text-on-primary font-body-md text-body-md whitespace-nowrap shadow-sm transition-transform active:scale-95" data-filter="all">
+<span>الكل</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-lowest/20 font-label-numeric text-label-md text-on-primary">132</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface-variant font-body-md text-body-md whitespace-nowrap shadow-sm hover:bg-surface-container-low transition-transform active:scale-95" data-filter="favs">
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span>المفضلة</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container font-label-numeric text-label-md text-on-surface-variant">18</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface-variant font-body-md text-body-md whitespace-nowrap shadow-sm hover:bg-surface-container-low transition-transform active:scale-95" data-filter="recent">
+<span>المقروءة مؤخراً</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface-variant font-body-md text-body-md whitespace-nowrap shadow-sm hover:bg-surface-container-low transition-transform active:scale-95" data-filter="quranic">
+<span>أدعية قرآنية</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface-variant font-body-md text-body-md whitespace-nowrap shadow-sm hover:bg-surface-container-low transition-transform active:scale-95" data-filter="prophetic">
+<span>أدعية نبوية</span>
+</button>
+</div>
+<!-- Section: Recently Read (تمت قراءتها مؤخراً) -->
+<section class="mt-4 mb-6">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 bg-tertiary-fixed-dim rounded-full"></span>
+<h2 class="font-headline-sm text-headline-sm text-primary">تمت قراءتها مؤخراً</h2>
+</div>
+<button class="font-body-md text-body-md text-secondary hover:text-primary transition-colors flex items-center gap-0.5">
+<span>السجل كامل</span>
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+</div>
+<!-- Horizontal Cards Carousel -->
+<div class="flex gap-3 overflow-x-auto pb-3 pt-1 -mx-margin px-margin no-scrollbar">
+<!-- Card 1: Istikhara -->
+<div class="min-w-[240px] max-w-[260px] bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-all">
+<div class="absolute -top-6 -left-6 w-20 h-20 bg-secondary-container/30 rounded-full blur-xl pointer-events-none"></div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">صلاة الليل والنهار</span>
+<button aria-label="حفظ في المفضلة" class="text-tertiary-fixed-dim hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1 line-clamp-1">دعاء صلاة الاستخارة</h3>
+<p class="font-quran-display-mobile text-quran-display-mobile text-on-surface-variant line-clamp-1">اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ...</p>
+</div>
+<div class="flex items-center justify-between mt-3 pt-2">
+<span class="font-label-numeric text-label-md text-outline">حديث صحيح • البخاري</span>
+<span class="material-symbols-outlined text-primary text-[20px] transform group-hover:-translate-x-1 transition-transform">arrow_left_alt</span>
+</div>
+</div>
+<!-- Card 2: Travel & Riding -->
+<div class="min-w-[240px] max-w-[260px] bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-all">
+<div class="absolute -top-6 -left-6 w-20 h-20 bg-tertiary-fixed/30 rounded-full blur-xl pointer-events-none"></div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md">السفر والتنقل</span>
+<button aria-label="حفظ في المفضلة" class="text-outline hover:text-tertiary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1 line-clamp-1">دعاء ركوب الدابة والسفر</h3>
+<p class="font-quran-display-mobile text-quran-display-mobile text-on-surface-variant line-clamp-1">سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا...</p>
+</div>
+<div class="flex items-center justify-between mt-3 pt-2">
+<span class="font-label-numeric text-label-md text-outline">حديث صحيح • مسلم</span>
+<span class="material-symbols-outlined text-primary text-[20px] transform group-hover:-translate-x-1 transition-transform">arrow_left_alt</span>
+</div>
+</div>
+<!-- Card 3: Kaffarat Al-Majlis -->
+<div class="min-w-[240px] max-w-[260px] bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-all">
+<div class="absolute -top-6 -left-6 w-20 h-20 bg-primary-fixed/20 rounded-full blur-xl pointer-events-none"></div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md">المجالس واللقاءات</span>
+<button aria-label="حفظ في المفضلة" class="text-tertiary-fixed-dim hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1 line-clamp-1">دعاء كفارة المجلس</h3>
+<p class="font-quran-display-mobile text-quran-display-mobile text-on-surface-variant line-clamp-1">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ...</p>
+</div>
+<div class="flex items-center justify-between mt-3 pt-2">
+<span class="font-label-numeric text-label-md text-outline">حديث صحيح • الترمذي</span>
+<span class="material-symbols-outlined text-primary text-[20px] transform group-hover:-translate-x-1 transition-transform">arrow_left_alt</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Editorial Spotlight Banner -->
+<div class="relative w-full rounded-2xl bg-gradient-to-l from-primary-container to-primary text-on-primary p-5 mb-8 shadow-sm overflow-hidden">
+<div class="relative z-10 flex flex-col">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed">auto_stories</span>
+<span class="font-label-md text-label-md text-tertiary-fixed">مختارات اليوم من حصن المسلم</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-primary mb-1">سيد الاستغفار وسكينته</h3>
+<p class="font-body-md text-body-md text-on-primary-container mb-4 max-w-[85%]">
+        «مَن قالها موقِناً بها حينَ يُصبِحُ فماتَ من يومِه دخَلَ الجنَّةَ»
+      </p>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary-container text-on-secondary-container font-headline-sm text-[14px] hover:opacity-95 transition-opacity">
+<span>قراءة الذكر كاملاً</span>
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+</button>
+</div>
+</div>
+<!-- Fine Sacred Pattern Ornament SVG -->
+<div class="absolute -bottom-6 -left-6 opacity-10 pointer-events-none">
+<svg fill="none" height="180" stroke="currentColor" viewbox="0 0 100 100" width="180">
+<circle cx="50" cy="50" r="45" stroke-width="1.5"></circle>
+<rect height="64" rx="4" stroke-width="1.2" transform="rotate(45 50 50)" width="64" x="18" y="18"></rect>
+<circle cx="50" cy="50" r="28" stroke-width="1"></circle>
+<rect height="50" stroke-width="1" width="50" x="25" y="25"></rect>
+</svg>
+</div>
+</div>
+<!-- Main Section: Hisn Al-Muslim Chapters (أبواب حصن المسلم) -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 bg-primary rounded-full"></span>
+<h2 class="font-headline-sm text-headline-sm text-primary">أبواب حصن المسلم</h2>
+</div>
+<span class="font-label-numeric text-label-md text-outline">8 أقسام رئيسية • 132 باباً</span>
+</div>
+<!-- Category Accordion 1: Day & Night -->
+<div class="accordion-item bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-all duration-300">
+<button aria-expanded="false" class="accordion-trigger w-full flex items-center justify-between p-4 text-right hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-full bg-secondary-container/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">wb_twilight</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary">١. أذكار اليوم والليلة</span>
+<span class="font-body-md text-body-md text-on-surface-variant">الصباح والمساء، النوم والاستيقاظ</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-numeric text-label-md text-primary">6 أبواب</span>
+<span class="material-symbols-outlined text-outline text-[22px] transition-transform duration-300 chevron-icon">expand_more</span>
+</div>
+</button>
+<div class="accordion-content hidden px-4 pb-3 pt-1">
+<div class="flex flex-col divide-y-0 gap-1.5 pt-1">
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">أذكار الصباح والمساء مكتوبة</p>
+<p class="font-label-numeric text-label-md text-outline">32 حديثاً صحيحاً ومأثوراً</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">أذكار الاستيقاظ من النوم</p>
+<p class="font-label-numeric text-label-md text-outline">3 أدعية مأثورة</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-outline hover:text-tertiary-fixed-dim">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">أذكار النوم والأحلام</p>
+<p class="font-label-numeric text-label-md text-outline">14 ذكراً وتعويذة</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-outline hover:text-tertiary-fixed-dim">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">دعاء الفزع في النوم ومن بُلِي بالوحشة</p>
+<p class="font-label-numeric text-label-md text-outline">حديثان</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-outline hover:text-tertiary-fixed-dim">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+<!-- Category Accordion 2: Prayer & Mosques -->
+<div class="accordion-item bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-all duration-300">
+<button aria-expanded="false" class="accordion-trigger w-full flex items-center justify-between p-4 text-right hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-full bg-primary-fixed/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">mosque</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary">٢. أحوال الصلاة والمساجد</span>
+<span class="font-body-md text-body-md text-on-surface-variant">الأذان، الاستفتاح، الركوع، السجود، والتشهد</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-numeric text-label-md text-primary">18 باباً</span>
+<span class="material-symbols-outlined text-outline text-[22px] transition-transform duration-300 chevron-icon">expand_more</span>
+</div>
+</button>
+<div class="accordion-content hidden px-4 pb-3 pt-1">
+<div class="flex flex-col gap-1.5 pt-1">
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">أذكار الأذان والنداء</p>
+<p class="font-label-numeric text-label-md text-outline">5 أدعية مأثورة</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-outline hover:text-tertiary-fixed-dim">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">دعاء دخول المسجد والخروج منه</p>
+<p class="font-label-numeric text-label-md text-outline">4 أحاديث</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">دعاء استفتاح الصلاة</p>
+<p class="font-label-numeric text-label-md text-outline">12 صيغة نبوية صحيحة</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-outline hover:text-tertiary-fixed-dim">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+<!-- Category Accordion 3: Hardship & Distress -->
+<div class="accordion-item bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-all duration-300">
+<button aria-expanded="false" class="accordion-trigger w-full flex items-center justify-between p-4 text-right hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-full bg-secondary-container/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">healing</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary">٣. الأدعية عند الشدائد والكرب</span>
+<span class="font-body-md text-body-md text-on-surface-variant">الهم والحزن، المرض وعيادة المريض، الديون</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-numeric text-label-md text-primary">14 باباً</span>
+<span class="material-symbols-outlined text-outline text-[22px] transition-transform duration-300 chevron-icon">expand_more</span>
+</div>
+</button>
+<div class="accordion-content hidden px-4 pb-3 pt-1">
+<div class="flex flex-col gap-1.5 pt-1">
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">دعاء الكرب والغم الشديد</p>
+<p class="font-label-numeric text-label-md text-outline">حديث ابن عباس • متفق عليه</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">ما يُقال عند لقاء العدو وذي السلطان</p>
+<p class="font-label-numeric text-label-md text-outline">6 أدعية</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-outline hover:text-tertiary-fixed-dim">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+<!-- Category Accordion 4: Food & Hospitality -->
+<div class="accordion-item bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-all duration-300">
+<button aria-expanded="false" class="accordion-trigger w-full flex items-center justify-between p-4 text-right hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">restaurant</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary">٤. أذكار الطعام والضيافة والعطاس</span>
+<span class="font-body-md text-body-md text-on-surface-variant">قبل الطعام والفراغ منه، إفطار الصائم، والضيف</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-numeric text-label-md text-primary">10 أبواب</span>
+<span class="material-symbols-outlined text-outline text-[22px] transition-transform duration-300 chevron-icon">expand_more</span>
+</div>
+</button>
+<div class="accordion-content hidden px-4 pb-3 pt-1">
+<div class="flex flex-col gap-1.5 pt-1">
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">دعاء البدء بالطعام والفراغ منه</p>
+<p class="font-label-numeric text-label-md text-outline">4 أحاديث</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-outline hover:text-tertiary-fixed-dim">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">دعاء الضيف لأهل الطعام</p>
+<p class="font-label-numeric text-label-md text-outline">حديثان صحيحان</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-outline hover:text-tertiary-fixed-dim">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+<!-- Category Accordion 5: Travel & Commuting -->
+<div class="accordion-item bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-all duration-300">
+<button aria-expanded="false" class="accordion-trigger w-full flex items-center justify-between p-4 text-right hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-full bg-secondary-container/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">luggage</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary">٥. أذكار السفر والتنقل</span>
+<span class="font-body-md text-body-md text-on-surface-variant">الركوب، السفر، دخول القرى، والرجوع</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-numeric text-label-md text-primary">9 أبواب</span>
+<span class="material-symbols-outlined text-outline text-[22px] transition-transform duration-300 chevron-icon">expand_more</span>
+</div>
+</button>
+<div class="accordion-content hidden px-4 pb-3 pt-1">
+<div class="flex flex-col gap-1.5 pt-1">
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">دعاء ركوب الدابة والمركبة</p>
+<p class="font-label-numeric text-label-md text-outline">حديث علي بن أبي طالب</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">دعاء توديع المسافر والوصية بالتقوى</p>
+<p class="font-label-numeric text-label-md text-outline">3 أدعية</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-outline hover:text-tertiary-fixed-dim">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+<!-- Category Accordion 6: Family & Transactions -->
+<div class="accordion-item bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-all duration-300">
+<button aria-expanded="false" class="accordion-trigger w-full flex items-center justify-between p-4 text-right hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-full bg-primary-fixed/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">diversity_1</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary">٦. أذكار المعاملات والأحداث الأسرية</span>
+<span class="font-body-md text-body-md text-on-surface-variant">الزواج، تهنئة المولود، البيع، والمجالس</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-numeric text-label-md text-primary">12 باباً</span>
+<span class="material-symbols-outlined text-outline text-[22px] transition-transform duration-300 chevron-icon">expand_more</span>
+</div>
+</button>
+<div class="accordion-content hidden px-4 pb-3 pt-1">
+<div class="flex flex-col gap-1.5 pt-1">
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">الدعاء للمتزوج وبارك الله لكما</p>
+<p class="font-label-numeric text-label-md text-outline">حديث صحيح • أبو داود</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-outline hover:text-tertiary-fixed-dim">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">تهنئة المولود له وجوابه</p>
+<p class="font-label-numeric text-label-md text-outline">أثر الحسن البصري</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-outline hover:text-tertiary-fixed-dim">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+<!-- Category Accordion 7: Nature & Weather -->
+<div class="accordion-item bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-all duration-300">
+<button aria-expanded="false" class="accordion-trigger w-full flex items-center justify-between p-4 text-right hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">air</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary">٧. أذكار الطبيعة والرياح والأمطار</span>
+<span class="font-body-md text-body-md text-on-surface-variant">الرياح، الرعد، نزول المطر، ورؤية الهلال</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-numeric text-label-md text-primary">8 أبواب</span>
+<span class="material-symbols-outlined text-outline text-[22px] transition-transform duration-300 chevron-icon">expand_more</span>
+</div>
+</button>
+<div class="accordion-content hidden px-4 pb-3 pt-1">
+<div class="flex flex-col gap-1.5 pt-1">
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">دعاء الرياح وهيجانها</p>
+<p class="font-label-numeric text-label-md text-outline">حديث عائشة • مسلم</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-outline hover:text-tertiary-fixed-dim">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">الدعاء عند سماع الرعد ونزول الغيث</p>
+<p class="font-label-numeric text-label-md text-outline">3 أحاديث صحيحة</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+<!-- Category Accordion 8: Istighfar & Glorification -->
+<div class="accordion-item bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-all duration-300">
+<button aria-expanded="false" class="accordion-trigger w-full flex items-center justify-between p-4 text-right hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-full bg-secondary-container/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">all_inclusive</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary">٨. الاستغفار والتوبة والتسبيح المطلق</span>
+<span class="font-body-md text-body-md text-on-surface-variant">فضائل الذكر، كفارة الذنوب، وجوامع الدعاء</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-numeric text-label-md text-primary">11 باباً</span>
+<span class="material-symbols-outlined text-outline text-[22px] transition-transform duration-300 chevron-icon">expand_more</span>
+</div>
+</button>
+<div class="accordion-content hidden px-4 pb-3 pt-1">
+<div class="flex flex-col gap-1.5 pt-1">
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">سيد الاستغفار وفضله العظيم</p>
+<p class="font-label-numeric text-label-md text-outline">حديث شداد بن أوس • البخاري</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+<a class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<div>
+<p class="font-headline-sm text-[15px] text-on-surface group-hover:text-primary transition-colors">التسبيح والتحميد والتهليل والتكبير</p>
+<p class="font-label-numeric text-label-md text-outline">8 أحاديث جامعة</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-outline hover:text-tertiary-fixed-dim">favorite</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_left</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Community Reading Goal & Tactile Progress Card -->
+<div class="mt-8 bg-surface-container-low rounded-2xl p-5 flex items-center justify-between shadow-sm relative overflow-hidden">
+<div class="flex items-center gap-3.5 relative z-10">
+<div class="relative w-12 h-12 flex items-center justify-center">
+<!-- SVG Progress Ring -->
+<svg class="w-12 h-12 transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-variant stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3"></path>
+<path class="text-secondary stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="72, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<span class="absolute font-label-numeric text-[11px] font-bold text-primary">72%</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-[15px] text-primary">وردك اليومي من الحصن</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">أتممت أذكار الصباح والمساء • بارك الله فيك</p>
+</div>
+</div>
+<button class="relative z-10 w-9 h-9 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</button>
+</div>
+</div>
+<script>
+  (function() {
+    // Accordion Interactive Logic
+    const triggers = document.querySelectorAll('.accordion-trigger');
+    triggers.forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.accordion-item');
+        const content = item.querySelector('.accordion-content');
+        const chevron = trigger.querySelector('.chevron-icon');
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+        // Toggle state
+        if (isExpanded) {
+          trigger.setAttribute('aria-expanded', 'false');
+          content.classList.add('hidden');
+          chevron.style.transform = 'rotate(0deg)';
+          item.classList.remove('bg-surface-container-low/50');
+        } else {
+          trigger.setAttribute('aria-expanded', 'true');
+          content.classList.remove('hidden');
+          chevron.style.transform = 'rotate(180deg)';
+          item.classList.add('bg-surface-container-low/50');
+        }
+      });
+    });
+
+    // Filter Chips Interactive Toggle
+    const filterChips = document.querySelectorAll('.filter-chip');
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-primary');
+          c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+          const badge = c.querySelector('.font-label-numeric');
+          if (badge) {
+            badge.classList.remove('bg-surface-container-lowest/20', 'text-on-primary');
+            badge.classList.add('bg-surface-container', 'text-on-surface-variant');
+          }
+        });
+
+        chip.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+        chip.classList.add('bg-primary-container', 'text-on-primary');
+        const badge = chip.querySelector('.font-label-numeric');
+        if (badge) {
+          badge.classList.remove('bg-surface-container', 'text-on-surface-variant');
+          badge.classList.add('bg-surface-container-lowest/20', 'text-on-primary');
+        }
+      });
+    });
+
+    // Voice search animation feedback
+    const voiceBtn = document.getElementById('voice-btn');
+    if (voiceBtn) {
+      voiceBtn.addEventListener('click', () => {
+        voiceBtn.classList.toggle('text-error');
+        const icon = voiceBtn.querySelector('.material-symbols-outlined');
+        if (voiceBtn.classList.contains('text-error')) {
+          icon.textContent = 'graphic_eq';
+        } else {
+          icon.textContent = 'mic';
+        }
+      });
+    }
+
+    // Favorite heart toggle micro-interactions
+    const favButtons = document.querySelectorAll('button[aria-label="حفظ في المفضلة"], .group .material-symbols-outlined');
+    favButtons.forEach(btn => {
+      if (btn.textContent.trim() === 'favorite') {
+        btn.parentElement.addEventListener('click', (e) => {
+          if (e.target === btn || e.target.contains(btn)) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isFilled = btn.style.fontVariationSettings.includes("'FILL' 1");
+            if (isFilled) {
+              btn.style.fontVariationSettings = "'FILL' 0";
+              btn.classList.remove('text-tertiary-fixed-dim');
+              btn.classList.add('text-outline');
+            } else {
+              btn.style.fontVariationSettings = "'FILL' 1";
+              btn.classList.remove('text-outline');
+              btn.classList.add('text-tertiary-fixed-dim');
+            }
+          }
+        });
+      }
+    });
+  })();
+</script></main></body></html>

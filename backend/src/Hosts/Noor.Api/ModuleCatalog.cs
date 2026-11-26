@@ -1,0 +1,16 @@
+using Noor.BuildingBlocks.Infrastructure.Modules;
+using Noor.Modules.Identity.Endpoints;
+
+namespace Noor.Api;
+
+/// <summary>
+/// Every business module hosted by the API, in registration order. The Worker hosts the same list
+/// (an architecture test keeps the two in sync).
+/// </summary>
+public static class ModuleCatalog
+{
+    public static IReadOnlyList<IModule> All { get; } =
+    [
+        new IdentityModule(),
+    ];
+}

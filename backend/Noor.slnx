@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/Noor.BuildingBlocks.Application/Noor.BuildingBlocks.Application.csproj" />
+    <Project Path="src/BuildingBlocks/Noor.BuildingBlocks.Contracts/Noor.BuildingBlocks.Contracts.csproj" />
+    <Project Path="src/BuildingBlocks/Noor.BuildingBlocks.Infrastructure/Noor.BuildingBlocks.Infrastructure.csproj" />
+    <Project Path="src/BuildingBlocks/Noor.BuildingBlocks.Web/Noor.BuildingBlocks.Web.csproj" />
+    <Project Path="src/BuildingBlocks/Noor.SharedKernel/Noor.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/src/Hosts/">
+    <Project Path="src/Hosts/Noor.Api/Noor.Api.csproj" />
+    <Project Path="src/Hosts/Noor.Worker/Noor.Worker.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Identity/">
+    <Project Path="src/Modules/Identity/Noor.Modules.Identity.Application/Noor.Modules.Identity.Application.csproj" />
+    <Project Path="src/Modules/Identity/Noor.Modules.Identity.Contracts/Noor.Modules.Identity.Contracts.csproj" />
+    <Project Path="src/Modules/Identity/Noor.Modules.Identity.Domain/Noor.Modules.Identity.Domain.csproj" />
+    <Project Path="src/Modules/Identity/Noor.Modules.Identity.Endpoints/Noor.Modules.Identity.Endpoints.csproj" />
+    <Project Path="src/Modules/Identity/Noor.Modules.Identity.Infrastructure/Noor.Modules.Identity.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Noor.Api.IntegrationTests/Noor.Api.IntegrationTests.csproj" />
+    <Project Path="tests/Noor.ArchitectureTests/Noor.ArchitectureTests.csproj" />
+    <Project Path="tests/Noor.BuildingBlocks.UnitTests/Noor.BuildingBlocks.UnitTests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#fbf9f2;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-primary": "#a8cfc1", "error-container": "#ffdad6", "on-secondary-fixed-variant": "#284e3d", "on-primary-fixed": "#002019", "surface-tint": "#41655a", "surface": "#fbf9f2", "outline-variant": "#c1c8c4", "inverse-surface": "#30312c", "primary-fixed-dim": "#a8cfc1", "primary-fixed": "#c3ebdc", "surface-container-highest": "#e4e2dc", "on-tertiary": "#ffffff", "surface-container": "#f0eee7", "error": "#ba1a1a", "inverse-on-surface": "#f3f1ea", "secondary-container": "#bfe9d2", "surface-bright": "#fbf9f2", "surface-container-lowest": "#ffffff", "secondary-fixed": "#c2ecd5", "on-error-container": "#93000a", "surface-dim": "#dcdad3", "surface-container-low": "#f5f4ed", "tertiary-container": "#453300", "on-surface-variant": "#414845", "on-secondary-fixed": "#002115", "on-background": "#1b1c18", "tertiary-fixed": "#fedf9b", "surface-variant": "#e4e2dc", "background": "#fbf9f2", "on-tertiary-fixed": "#251a00", "on-primary": "#ffffff", "primary": "#00261d", "on-surface": "#1b1c18", "on-tertiary-container": "#b69b5d", "on-tertiary-fixed-variant": "#58440e", "on-primary-fixed-variant": "#294d43", "surface-container-high": "#eae8e1", "secondary-fixed-dim": "#a6d0ba", "primary-container": "#173c32", "secondary": "#406654", "on-error": "#ffffff", "on-secondary-container": "#446a58", "on-secondary": "#ffffff", "on-primary-container": "#80a799", "outline": "#717975", "tertiary": "#2b1f00", "tertiary-fixed-dim": "#e1c381" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin": "1.25rem", "gutter": "1rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "space-md": "1rem", "space-xl": "2.25rem", "space-xs": "0.25rem" }, "fontFamily": { "headline-sm": ["IBM Plex Sans Arabic", "IBM Plex Sans", "sans-serif"], "label-numeric": ["Inter", "sans-serif"], "body-md": ["IBM Plex Sans Arabic", "IBM Plex Sans", "sans-serif"], "quran-display": ["Amiri", "serif"], "body-lg": ["IBM Plex Sans Arabic", "IBM Plex Sans", "sans-serif"], "label-md": ["IBM Plex Sans Arabic", "IBM Plex Sans", "sans-serif"], "body-secondary-en": ["Inter", "sans-serif"], "headline-xl-mobile": ["IBM Plex Sans Arabic", "IBM Plex Sans", "sans-serif"], "headline-xl": ["IBM Plex Sans Arabic", "IBM Plex Sans", "sans-serif"], "headline-lg": ["IBM Plex Sans Arabic", "IBM Plex Sans", "sans-serif"], "quran-display-mobile": ["Amiri", "serif"] }, "fontSize": { "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }], "label-numeric": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "quran-display": ["30px", { "lineHeight": "62px", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }], "body-secondary-en": ["13px", { "lineHeight": "19px", "fontWeight": "400" }], "headline-xl-mobile": ["26px", { "lineHeight": "36px", "fontWeight": "700" }], "headline-xl": ["32px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-lg": ["24px", { "lineHeight": "34px", "fontWeight": "600" }], "quran-display-mobile": ["24px", { "lineHeight": "52px", "fontWeight": "400" }] } } } }</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex flex-col"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(23,60,50,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="الرجوع" class="w-11 h-11 flex items-center justify-center rounded-full text-primary hover:bg-surface-container transition-colors min-w-[44px] min-h-[44px]" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_forward</span></button><img alt="Minimalist sacred Islamic geometric emblem for NOOR (نور) mobile app featuring an elegant stylized 8-point Islamic star octagram with glowing warm gold calligraphy lines and deep emerald green accents.. Brand logo. - Primary color: #173c32
+- Font: ibmPlexSans
+- Mode: light
+- Roundness: rounded-md
+" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAYZJeuLdtPNF8t-fwykc0fnFvKDdhOKaaYgmCdWY7zWwen0RddedVRUg5R_PxbVpyQmkNnl8Dienv6ko5o8bX8xmSz-afA0xYax41WW1ZL3fNg0ouCxjl_7imqSkLmayHy7uax_uEuOZdx1oJWIe8tG0AfZ1N3fGBi84rFugu8t69eHd99fP-qv97vbhlFNRAlLzkVC30IMJda1EkT06_zSKPIOKRI8g8xkkuuaA"/><h1 class="font-headline-sm text-headline-sm text-primary tracking-tight truncate max-w-[200px]">Application Settings</h1></div><div class="flex items-center gap-space-xs"><button aria-label="مشاركة" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors min-w-[44px] min-h-[44px]"><span class="material-symbols-outlined text-[22px]">share</span></button><div class="w-8 h-8 rounded-full overflow-hidden"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeSOduFLjCI0g1zQqKlBPDYxQFNq3haSsE202zkNlTs8Cq18FfLSEErZev2XeqRCg_KumqNE52KYNq5pWhD5qOpOvpH9e_YMiHdTMpCmShRa3gSTzr1P-v7Lw8QBfUiSmB6Pu-S7529xHwQULMUwl0gwExAcuxbwBbJ5_FcmO2vDiDefwBW5b7Imo-1hG_vplmgdKNBFSeSdglzWFRNb4-mSLZJUnta0nzVsom5A"/></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface px-margin min-h-screen"><div class="flex flex-col w-full pb-10">
+<!-- Search Settings Bar -->
+<section class="mb-space-lg">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">search</span>
+<input class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-xl pr-12 pl-10 py-3.5 focus:outline-none focus:bg-surface-container transition-colors shadow-sm placeholder:text-on-surface-variant/70" id="settingsSearch" placeholder="ابحث في الإعدادات، التنبيهات، القراء..." type="search"/>
+<button aria-label="مسح البحث" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors" id="clearSearch">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</section>
+<!-- Quick Status Banner (Tactile Warmth & Delight) -->
+<section class="mb-space-lg">
+<div class="bg-primary-container text-on-primary rounded-xl p-4 shadow-sm relative overflow-hidden flex items-center justify-between">
+<div class="relative z-10 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-primary-fixed shadow-sm">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-surface-container-lowest">الحساب متزامن بالكامل</span>
+<span class="font-label-md text-label-md text-on-primary-container">آخر حفظ سحابي للمصحف والختمات: منذ ١٢ دقيقة</span>
+</div>
+</div>
+<div class="relative z-10">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-tint/40 text-primary-fixed text-label-md font-label-md">
+          نشط
+        </span>
+</div>
+<!-- Subtle Decorative Sacred Arc Background -->
+<div class="absolute -left-6 -bottom-6 w-24 h-24 rounded-full bg-primary opacity-40 pointer-events-none"></div>
+</div>
+</section>
+<!-- Settings Groups Container -->
+<div class="flex flex-col gap-space-lg" id="settingsContainer">
+<!-- 1. General Settings (الإعدادات العامة) -->
+<section class="settings-group flex flex-col gap-2">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-secondary text-[20px]">tune</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">الإعدادات العامة</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Language -->
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors text-right" type="button">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">translate</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">لغة التطبيق</span>
+<span class="font-label-md text-label-md text-on-surface-variant">العربية (Arabic)</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface text-label-md font-label-md">العربية</span>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">chevron_left</span>
+</div>
+</button>
+<div class="h-[1px] bg-surface-container-low mx-4"></div>
+<!-- Theme Mode -->
+<div class="p-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">palette</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">المظهر والسمة</span>
+<span class="font-label-md text-label-md text-on-surface-variant">الراحة البصرية والقراءة الهادئة</span>
+</div>
+</div>
+</div>
+<!-- Theme Segmented Control -->
+<div class="grid grid-cols-3 gap-2 bg-surface-container-low p-1.5 rounded-xl">
+<button class="theme-btn py-2 px-1 rounded-lg text-center font-label-md text-label-md bg-surface-container-lowest text-primary shadow-sm font-semibold transition-all" type="button">
+              تلقائي
+            </button>
+<button class="theme-btn py-2 px-1 rounded-lg text-center font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" type="button">
+              فاتح هادئ
+            </button>
+<button class="theme-btn py-2 px-1 rounded-lg text-center font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" type="button">
+              ليلي داكن
+            </button>
+</div>
+</div>
+<div class="h-[1px] bg-surface-container-low mx-4"></div>
+<!-- Global Notifications Toggle -->
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">notifications_active</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">الإشعارات والتنبيهات</span>
+<span class="font-label-md text-label-md text-on-surface-variant">أوقات الصلاة، الأذكار، وتنبيه الورد</span>
+</div>
+</div>
+<!-- Interactive Pill Toggle -->
+<button aria-checked="true" class="switch-control relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full bg-primary transition-colors p-0.5" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-on-primary shadow-sm transition-transform -translate-x-5"></span>
+</button>
+</div>
+<div class="h-[1px] bg-surface-container-low mx-4"></div>
+<!-- Geolocation -->
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors text-right" type="button">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">near_me</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">الموقع الجغرافي</span>
+<span class="font-label-md text-label-md text-secondary">الرياض (تحديد تلقائي دقيق عبر GPS)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">chevron_left</span>
+</button>
+</div>
+</section>
+<!-- 2. Quran & Mushaf Settings (إعدادات القرآن والمصحف) -->
+<section class="settings-group flex flex-col gap-2">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-secondary text-[20px]">menu_book</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">إعدادات القرآن والمصحف</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Interactive Font Size Slider & Live Preview -->
+<div class="p-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">format_size</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">حجم الخط القرآني</span>
+<span class="font-label-md text-label-md text-on-surface-variant">تحكم بانسيابية القراءة والتدبر</span>
+</div>
+</div>
+<span class="font-label-numeric text-label-numeric text-primary bg-primary-fixed px-2.5 py-0.5 rounded-full font-bold" id="fontSizeDisplay">24 بكسل</span>
+</div>
+<!-- Dynamic Quran Ayah Preview Card -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col items-center justify-center text-center transition-all duration-150">
+<p class="font-quran-display text-primary leading-relaxed" id="quranPreviewText" style="font-size: 24px;">
+              بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ۝
+            </p>
+<span class="font-label-md text-label-md text-on-surface-variant mt-1">معاينة مباشرة للخط في المصحف</span>
+</div>
+<!-- Range Input Slider -->
+<div class="flex items-center gap-3 pt-1">
+<span class="font-body-md text-body-md font-bold text-on-surface-variant">أ</span>
+<input class="w-full accent-primary h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer" id="quranFontSlider" max="36" min="18" type="range" value="24"/>
+<span class="font-headline-lg text-headline-lg font-bold text-primary">أ</span>
+</div>
+</div>
+<div class="h-[1px] bg-surface-container-low mx-4"></div>
+<!-- Riwayah & Script -->
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors text-right" type="button">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">auto_stories</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">نوع المصحف والرواية</span>
+<span class="font-label-md text-label-md text-on-surface-variant">حفص عن عاصم — مصحف المدينة النبوية</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">chevron_left</span>
+</button>
+<div class="h-[1px] bg-surface-container-low mx-4"></div>
+<!-- Tajweed Rules Coloring -->
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">draw</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md font-semibold text-on-surface">تلوين أحكام التجويد</span>
+<span class="font-label-md text-label-md text-tertiary-container bg-tertiary-fixed px-1.5 py-0.2 rounded font-medium">مستحسن</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">تمييز الإدغام والإخفاء والمدود بصرياً</span>
+</div>
+</div>
+<button aria-checked="true" class="switch-control relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full bg-primary transition-colors p-0.5" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-on-primary shadow-sm transition-transform -translate-x-5"></span>
+</button>
+</div>
+<div class="h-[1px] bg-surface-container-low mx-4"></div>
+<!-- Default Reciter -->
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors text-right" type="button">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">القارئ الافتراضي للتلاوة</span>
+<span class="font-label-md text-label-md text-secondary font-medium">الشيخ مشاري بن راشد العفاسي</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-label-md font-label-md">مرتل</span>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">chevron_left</span>
+</div>
+</button>
+<div class="h-[1px] bg-surface-container-low mx-4"></div>
+<!-- Page Turning Style -->
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors text-right" type="button">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">flip</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">نمط تقليب الصفحات</span>
+<span class="font-label-md text-label-md text-on-surface-variant">تمرير أفقي واقعي (يحاكي الورق)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">chevron_left</span>
+</button>
+</div>
+</section>
+<!-- 3. Prayer & Adhan Settings (إعدادات الصلاة والأذان) -->
+<section class="settings-group flex flex-col gap-2">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-secondary text-[20px]">mosque</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">إعدادات الصلاة والأذان</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Calculation Method -->
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors text-right" type="button">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">calculate</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">طريقة حساب المواقيت</span>
+<span class="font-label-md text-label-md text-secondary">أم القرى (مكة المكرمة)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">chevron_left</span>
+</button>
+<div class="h-[1px] bg-surface-container-low mx-4"></div>
+<!-- Asr Juristic School -->
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors text-right" type="button">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">balance</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">المذهب الفقهي لصلاة العصر</span>
+<span class="font-label-md text-label-md text-on-surface-variant">مذهب الجمهور (الشافعي، المالكي، الحنبلي)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">chevron_left</span>
+</button>
+<div class="h-[1px] bg-surface-container-low mx-4"></div>
+<!-- Adhan Sound -->
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors text-right" type="button">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">volume_up</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">صوت الأذان المفضل</span>
+<span class="font-label-md text-label-md text-secondary">أذان الحرم المكي الشريف — الشيخ علي ملا</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">play_circle</span>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">chevron_left</span>
+</div>
+</button>
+<div class="h-[1px] bg-surface-container-low mx-4"></div>
+<!-- Pre-Adhan Reminder -->
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">alarm</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">التذكير قبل دخول الوقت</span>
+<span class="font-label-md text-label-md text-on-surface-variant">مفعل — قبل ١٥ دقيقة للاستعداد للوضوء</span>
+</div>
+</div>
+<button aria-checked="true" class="switch-control relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full bg-primary transition-colors p-0.5" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-on-primary shadow-sm transition-transform -translate-x-5"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- 4. Privacy & Data (الخصوصية والبيانات) -->
+<section class="settings-group flex flex-col gap-2">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-secondary text-[20px]">shield</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">الخصوصية والبيانات</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Cloud Sync -->
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors text-right" type="button">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">مزامنة البيانات السحابية</span>
+<span class="font-label-md text-label-md text-secondary">متزامن مع حساب Apple / Google</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">chevron_left</span>
+</button>
+<div class="h-[1px] bg-surface-container-low mx-4"></div>
+<!-- Download & Storage Manager -->
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors text-right" type="button">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">download_for_offline</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">إدارة التنزيلات والمساحة</span>
+<span class="font-label-md text-label-md text-on-surface-variant">١.٢ جيجابايت مستخدمة (تلاوات ومقاطع محفوظة)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">chevron_left</span>
+</button>
+<div class="h-[1px] bg-surface-container-low mx-4"></div>
+<!-- Clear Cache Action -->
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[20px]">cleaning_services</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">مسح الذاكرة المؤقتة</span>
+<span class="font-label-md text-label-md text-on-surface-variant" id="cacheSizeText">تحرير ٣٤٠ ميجابايت من الملفات المؤقتة</span>
+</div>
+</div>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container text-error hover:bg-error-container hover:text-on-error-container font-label-md text-label-md font-semibold transition-colors min-h-[38px]" id="clearCacheBtn" onclick="clearAppCache()" type="button">
+            مسح الآن
+          </button>
+</div>
+</div>
+</section>
+<!-- 5. About NOOR (حول تطبيق نور والمجتمع) -->
+<section class="settings-group flex flex-col gap-2">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-secondary text-[20px]">info</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">حول تطبيق نور</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- App Version & Mission Badge -->
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors text-right" type="button">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">عن تطبيق نور (NOOR)</span>
+<span class="font-label-md text-label-md text-on-surface-variant">وقار، إتقان، وسكينة رقمية</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-numeric text-label-numeric">v2.4.0</span>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">chevron_left</span>
+</div>
+</button>
+<div class="h-[1px] bg-surface-container-low mx-4"></div>
+<!-- Contact Support -->
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors text-right" type="button">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">تواصل معنا والدعم الفني</span>
+<span class="font-label-md text-label-md text-on-surface-variant">مقترحات، إبلاغ عن خطأ، وملاحظات</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">chevron_left</span>
+</button>
+<div class="h-[1px] bg-surface-container-low mx-4"></div>
+<!-- Shariah & Technical Privacy Policy -->
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors text-right" type="button">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">policy</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">سياسة الخصوصية الشرعية والتقنية</span>
+<span class="font-label-md text-label-md text-on-surface-variant">عدم مشاركة البيانات أو الإعلانات التجارية</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">chevron_left</span>
+</button>
+<div class="h-[1px] bg-surface-container-low mx-4"></div>
+<!-- Terms of Service & Publishing Guidelines -->
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors text-right" type="button">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">شروط الاستخدام وضوابط النشر</span>
+<span class="font-label-md text-label-md text-on-surface-variant">معايير المحتوى والمقاطع القرآنية</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">chevron_left</span>
+</button>
+</div>
+</section>
+</div>
+<!-- End Search Empty State (Delight & Calm) -->
+<div class="hidden flex-col items-center justify-center py-12 text-center" id="noResultsState">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant mb-3">
+<span class="material-symbols-outlined text-[32px]">search_off</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">لم نجد أي إعداد مطابق</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[260px]">
+      جرب البحث بكلمات أخرى مثل: "أذان"، "خط"، "رواية"، أو "تنبيه"
+    </p>
+</div>
+<!-- Spiritual Footnote & Sacred Endowment Emblem -->
+<footer class="mt-space-xl pt-4 flex flex-col items-center justify-center text-center gap-2">
+<!-- Subtle Golden Octagram Sacred Geometric Icon -->
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary-container shadow-sm">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="flex flex-col gap-1 max-w-[320px]">
+<p class="font-body-md text-body-md font-semibold text-primary">
+        وقفٌ لله تعالى
+      </p>
+<p class="font-label-md text-label-md text-on-surface-variant leading-relaxed">
+        صُمم بإحسان واعتناء لخدمة كتاب الله العزيز وسنة رسوله ﷺ — خالٍ تماماً من الإعلانات
+      </p>
+</div>
+<span class="font-label-numeric text-label-numeric text-outline-variant mt-2">© 1446 AH · NOOR App</span>
+</footer>
+</div>
+<!-- Interactive Client-side Scripting -->
+<script>
+  // Toggle Switch Handler with Micro-interaction
+  function toggleSwitch(button) {
+    const isChecked = button.getAttribute('aria-checked') === 'true';
+    const nextState = !isChecked;
+    button.setAttribute('aria-checked', nextState.toString());
+    const knob = button.querySelector('span');
+
+    if (nextState) {
+      button.classList.remove('bg-surface-container-highest');
+      button.classList.add('bg-primary');
+      knob.classList.remove('translate-x-0');
+      knob.classList.add('-translate-x-5');
+    } else {
+      button.classList.remove('bg-primary');
+      button.classList.add('bg-surface-container-highest');
+      knob.classList.remove('-translate-x-5');
+      knob.classList.add('translate-x-0');
+    }
+  }
+
+  // Interactive Font Slider for Live Quran Display Preview
+  const fontSlider = document.getElementById('quranFontSlider');
+  const previewText = document.getElementById('quranPreviewText');
+  const fontDisplay = document.getElementById('fontSizeDisplay');
+
+  if (fontSlider && previewText && fontDisplay) {
+    fontSlider.addEventListener('input', function(e) {
+      const val = e.target.value;
+      previewText.style.fontSize = val + 'px';
+      fontDisplay.textContent = val + ' بكسل';
+    });
+  }
+
+  // Theme Segmented Control Switcher
+  const themeButtons = document.querySelectorAll('.theme-btn');
+  themeButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      themeButtons.forEach(b => {
+        b.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-semibold');
+        b.classList.add('text-on-surface-variant');
+      });
+      btn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-semibold');
+      btn.classList.remove('text-on-surface-variant');
+    });
+  });
+
+  // Settings Search Filter Logic
+  const searchInput = document.getElementById('settingsSearch');
+  const clearBtn = document.getElementById('clearSearch');
+  const settingsGroups = document.querySelectorAll('.settings-group');
+  const emptyState = document.getElementById('noResultsState');
+
+  if (searchInput) {
+    searchInput.addEventListener('input', function(e) {
+      const query = e.target.value.trim().toLowerCase();
+      let hasResults = false;
+
+      if (query.length > 0) {
+        clearBtn.classList.remove('hidden');
+        clearBtn.classList.add('flex');
+      } else {
+        clearBtn.classList.add('hidden');
+        clearBtn.classList.remove('flex');
+      }
+
+      settingsGroups.forEach(group => {
+        const textContent = group.innerText.toLowerCase();
+        if (textContent.includes(query)) {
+          group.style.display = 'flex';
+          hasResults = true;
+        } else {
+          group.style.display = 'none';
+        }
+      });
+
+      if (emptyState) {
+        if (!hasResults && query.length > 0) {
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+        } else {
+          emptyState.classList.add('hidden');
+          emptyState.classList.remove('flex');
+        }
+      }
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function() {
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('input'));
+        searchInput.focus();
+      });
+    }
+  }
+
+  // Clear Cache Tactile Feedback
+  function clearAppCache() {
+    const btn = document.getElementById('clearCacheBtn');
+    const label = document.getElementById('cacheSizeText');
+    if (!btn || !label) return;
+
+    btn.disabled = true;
+    btn.textContent = 'جاري المسح...';
+    btn.classList.add('opacity-70');
+
+    setTimeout(() => {
+      btn.textContent = 'تم التحرير ✓';
+      btn.classList.remove('bg-surface-container', 'text-error', 'opacity-70');
+      btn.classList.add('bg-secondary-fixed', 'text-on-secondary-fixed-variant');
+      label.textContent = 'الذاكرة نظيفة ومحررة بالكامل (٠ بايت)';
+    }, 600);
+  }
+</script></main></body></html>

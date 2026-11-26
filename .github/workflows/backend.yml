@@ -1,0 +1,42 @@
+name: backend
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", ".github/workflows/backend.yml"]
+  pull_request:
+    paths: ["backend/**", ".github/workflows/backend.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: backend/global.json
+
+      - name: Restore
+        run: dotnet restore Noor.slnx
+
+      - name: Build (warnings are errors)
+        run: dotnet build Noor.slnx --no-restore -c Release
+
+      - name: Test (unit, architecture, integration)
+        run: dotnet test --solution Noor.slnx --no-build -c Release
+
+      - name: Vulnerable packages
+        run: |
+          dotnet list Noor.slnx package --vulnerable --include-transitive | tee vulnerable.txt
+          ! grep -q -E "Critical|High" vulnerable.txt
