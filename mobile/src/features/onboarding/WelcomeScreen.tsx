@@ -15,10 +15,17 @@ const slides: { key: 'quran' | 'adhkar' | 'prayer'; icon: IconName }[] = [
   { key: 'prayer', icon: 'explore' },
 ];
 
-const features: { key: 'mushaf' | 'adhkar' | 'shorts'; icon: IconName; tint: 'secondaryContainer' | 'tertiaryFixed' }[] = [
-  { key: 'mushaf', icon: 'auto_stories', tint: 'secondaryContainer' },
-  { key: 'adhkar', icon: 'favorite', tint: 'tertiaryFixed' },
-  { key: 'shorts', icon: 'podcasts', tint: 'secondaryContainer' },
+// Each circle uses a container colour role with its matching "on" role for the icon, so the pair keeps
+// its contrast in both light and dark themes.
+const features: {
+  key: 'mushaf' | 'adhkar' | 'shorts';
+  icon: IconName;
+  tint: 'secondaryContainer' | 'tertiaryFixed';
+  ink: 'onSecondaryContainer' | 'tertiaryContainer';
+}[] = [
+  { key: 'mushaf', icon: 'auto_stories', tint: 'secondaryContainer', ink: 'onSecondaryContainer' },
+  { key: 'adhkar', icon: 'favorite', tint: 'tertiaryFixed', ink: 'tertiaryContainer' },
+  { key: 'shorts', icon: 'podcasts', tint: 'secondaryContainer', ink: 'onSecondaryContainer' },
 ];
 
 interface WelcomeScreenProps {
@@ -58,7 +65,7 @@ export function WelcomeScreen({ onSignIn, onExploreAsGuest }: WelcomeScreenProps
       <ScrollView contentContainerStyle={styles.content}>
         <View style={[styles.hero, { backgroundColor: colors.primaryContainer }]}>
           <View style={[styles.heroIcon, { backgroundColor: colors.surfaceCard }]}>
-            <Icon name={slide.icon} size={34} color={colors.tertiaryContainer} />
+            <Icon name={slide.icon} size={34} color={colors.tertiary} />
           </View>
           <View style={[styles.heroBadge, { backgroundColor: colors.surfaceContainerHigh }]}>
             <AppText variant="bodyMd">{t(`welcome.slides.${slide.key}.badge`)}</AppText>
@@ -76,7 +83,7 @@ export function WelcomeScreen({ onSignIn, onExploreAsGuest }: WelcomeScreenProps
           {slides.map((s, i) => (
             <View
               key={s.key}
-              style={[styles.dot, i === index ? [styles.dotActive, { backgroundColor: '#b69b5d' }] : { backgroundColor: colors.outlineVariant }]}
+              style={[styles.dot, i === index ? [styles.dotActive, { backgroundColor: colors.onTertiaryContainer }] : [styles.dotInactive, { backgroundColor: colors.outline }]]}
             />
           ))}
         </View>
@@ -85,7 +92,7 @@ export function WelcomeScreen({ onSignIn, onExploreAsGuest }: WelcomeScreenProps
           {features.map(feature => (
             <View key={feature.key} style={[styles.featureCard, { backgroundColor: colors.surfaceCard, borderColor: colors.border }]}>
               <View style={[styles.featureIcon, { backgroundColor: colors[feature.tint] }]}>
-                <Icon name={feature.icon} size={22} color={colors.primaryContainer} />
+                <Icon name={feature.icon} size={22} color={colors[feature.ink]} />
               </View>
               <AppText variant="headlineSm" style={styles.featureTitle} align="center">
                 {t(`welcome.features.${feature.key}.title`)}
@@ -139,6 +146,7 @@ const styles = StyleSheet.create({
   dots: { flexDirection: 'row', justifyContent: 'center', gap: spacing.sm, marginVertical: spacing.sm },
   dot: { width: 10, height: 10, borderRadius: radii.full },
   dotActive: { width: 36 },
+  dotInactive: { opacity: 0.45 },
   features: { flexDirection: 'row', gap: spacing.sm },
   featureCard: {
     flex: 1,

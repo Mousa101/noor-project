@@ -75,7 +75,15 @@ const styles = StyleSheet.create({
     backgroundColor: '#03271e',
   },
   emblem: { width: 156, height: 156, borderRadius: radii.full },
-  wordmark: { ...typography.quranDisplay, fontSize: 48, lineHeight: 84 },
+  // Amiri needs a tall line box on Android (DESIGN.md: sacred script ≥ 1.8×). Too tight a lineHeight displaced
+  // the damma and no lineHeight clipped the glyphs on device (risk R-19); 2× with centred glyphs renders correctly.
+  wordmark: {
+    fontFamily: typography.quranDisplay.fontFamily,
+    fontSize: 48,
+    lineHeight: 96,
+    includeFontPadding: false,
+    textAlignVertical: 'center',
+  },
   divider: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, opacity: 0.7 },
   dot: { width: 8, height: 8, borderRadius: radii.full },
   rule: { width: 72, height: 1 },

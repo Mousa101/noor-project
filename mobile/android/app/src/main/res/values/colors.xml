@@ -1,0 +1,4 @@
+<resources>
+    <!-- Splash (screen 28) background, design token "primary". Shown by Android before JavaScript loads. -->
+    <color name="noor_splash_background">#00261d</color>
+</resources>
