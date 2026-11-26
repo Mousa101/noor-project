@@ -1,0 +1,33 @@
+/* IBM Plex Sans Arabic (OFL, see assets/fonts/OFL-IBMPlexSansArabic.txt), self-hosted: the admin app must not
+   depend on third-party font CDNs. */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/IBMPlexSansArabic-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/IBMPlexSansArabic-Medium.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/IBMPlexSansArabic-SemiBold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/IBMPlexSansArabic-Bold.ttf') format('truetype');
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
