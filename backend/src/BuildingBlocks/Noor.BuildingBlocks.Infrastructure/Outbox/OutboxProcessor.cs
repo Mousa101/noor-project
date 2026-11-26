@@ -25,7 +25,7 @@ public sealed partial class OutboxProcessor<TContext>(
     IPublisher publisher,
     TimeProvider clock,
     ILogger<OutboxProcessor<TContext>> logger) : IOutboxProcessor
-    where TContext : ModuleDbContext
+    where TContext : DbContext, IModuleDbContext
 {
     public const int MaxAttempts = 10;
 

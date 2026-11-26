@@ -7,7 +7,7 @@ Rule: update this file whenever a task starts, is blocked or completes.
 | Phase | Status | Notes |
 |---|---|---|
 | 0 Discovery & documentation | ✅ Done, approved 2026-11-26 | See below |
-| 1 Foundations | 🔄 In progress | P1-T1 done; see Phase 1 log |
+| 1 Foundations | 🔄 In progress | P1-T1, P1-T2 done; see Phase 1 log |
 | 2 Quran / Mushaf / Tafsir / Audio | ⏳ Not started | Blocked by D-02, D-12, D-13, D-15 |
 | 3 Adhkar / Prayer / Qibla / Tasbeeh | ⏳ Not started | Blocked by D-14, D-15, D-16 |
 | 4 Accounts & sync | ⏳ Not started | Needs designs M5–M10 |
@@ -27,9 +27,10 @@ Rule: update this file whenever a task starts, is blocked or completes.
 ## Phase 1 log
 | Task | Status | Result |
 |---|---|---|
-| P1-T1 Repository & backend foundation | ✅ Done | Git repo; .NET 10 solution (2 hosts, 5 building blocks, Identity module template); MediatR pipeline (logging, validation); Result→ProblemDetails with `code`; correlation IDs; rate limiter; health checks; OpenAPI (`mobile`, `admin`); OpenTelemetry; per-module outbox + Hangfire dispatch; architecture tests; CI workflow; docker-compose. **33/33 tests pass.** Verified running against LocalDB (ready probe, Hangfire recurring job succeeds). |
-| P1-T2 Identity module | ⏳ Next | Register/login/Google/refresh rotation/logout, roles & permissions, admin login + TOTP |
-| P1-T3 Mobile shell | ⏳ | RN bare Android app, theme tokens, 5 tabs, guest default, auth screen |
+| P1-T1 Repository & backend foundation | ✅ Done (commit b9a350e) | Git repo; .NET 10 solution (2 hosts, 5 building blocks, Identity module template); MediatR pipeline (logging, validation); Result→ProblemDetails with `code`; correlation IDs; rate limiter; health checks; OpenAPI (`mobile`, `admin`); OpenTelemetry; per-module outbox + Hangfire dispatch; architecture tests; CI workflow; docker-compose. **33/33 tests pass.** Verified running against LocalDB (ready probe, Hangfire recurring job succeeds). |
+| P1-T2 Identity module | ✅ Done | `identity` schema (migration `InitialIdentity`: users, 5 seeded roles, 20 permissions, 38 grants, refresh tokens, outbox). Mobile `/api/v1/auth`: register, login (lockout 5/15 min, no email enumeration), Google, refresh rotation with reuse detection, logout, logout-all. Admin `/api/admin/v1/auth`: password → TOTP setup/verify (mandatory), cookie refresh + CSRF header, logout, me. `UserRegistered` via outbox, dispatched by the Worker. **60/60 tests pass** (unit, architecture incl. Worker composition, integration on a throwaway DB per run). Verified live on LocalDB. |
+| P1-T2 follow-ups | ⏳ | Not built yet: breached-password check (D-06, external k-anonymity call, needs approval), admin recovery codes, TOTP replay protection, email confirmation and password reset (Phase 4, ID-3), suspension rules (Phase 6). Google sign-in needs `Identity:Google:ClientIds`. Production needs `Identity:Jwt:SigningKeyPem` from a secret store. |
+| P1-T3 Mobile shell | ⏳ Next | RN bare Android app, theme tokens, 5 tabs, guest default, auth screen |
 | P1-T4 Admin shell | ⏳ | React + TS, login + MFA, permission-guarded layout |
 | P1-T5 Content-import skeleton | ⏳ | Package format + checksum validation, no Quran data (D-02) |
 
@@ -41,5 +42,5 @@ Rule: update this file whenever a task starts, is blocked or completes.
 | admin/ | not created |
 | tools/content-import | not created |
 | infra/ | docker-compose (optional; LocalDB is the default) |
-| Git repository | initialised on `main`, nothing committed yet |
+| Git repository | `main`, local only. GitHub repo `noor-project` (private) not created yet: the user runs `gh repo create` |
 | CI | `.github/workflows/backend.yml` (build, test, vulnerable-package gate) |

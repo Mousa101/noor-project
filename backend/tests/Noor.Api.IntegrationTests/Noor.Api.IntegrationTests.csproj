@@ -10,6 +10,7 @@
     <PackageReference Include="xunit.runner.visualstudio" />
     <PackageReference Include="Shouldly" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Otp.NET" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Hosts\Noor.Api\Noor.Api.csproj" />

@@ -18,9 +18,12 @@ try
 
     builder.Services
         .AddNoorApi(builder.Configuration, builder.Environment)
-        .AddNoorModules(builder.Configuration, modules);
+        .AddNoorModules(builder.Configuration, modules)
+        .AddNoorEndpointModules(builder.Configuration, modules);
 
     var app = builder.Build();
+
+    await app.Services.RunNoorStartupTasksAsync(app.Configuration, app.Lifetime.ApplicationStopping);
 
     app.UseNoorCorrelationId();
     app.UseSerilogRequestLogging();

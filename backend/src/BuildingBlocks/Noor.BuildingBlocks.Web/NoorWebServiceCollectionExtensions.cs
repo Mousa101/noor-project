@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Noor.BuildingBlocks.Application;
 using Noor.BuildingBlocks.Application.Abstractions;
 using Noor.BuildingBlocks.Infrastructure.Modules;
@@ -23,7 +24,7 @@ public static class NoorWebServiceCollectionExtensions
     {
         ArgumentNullException.ThrowIfNull(modules);
 
-        services.AddSingleton(TimeProvider.System);
+        services.TryAddSingleton(TimeProvider.System);
         services.AddHttpContextAccessor();
         services.AddScoped<ICurrentUser, HttpCurrentUser>();
         services.AddNoorApplication([.. modules.SelectMany(m => m.HandlerAssemblies).Distinct()]);
@@ -31,6 +32,22 @@ public static class NoorWebServiceCollectionExtensions
         foreach (var module in modules)
         {
             module.AddServices(services, configuration);
+        }
+
+        return services;
+    }
+
+    /// <summary>Registers the HTTP-only services of every <see cref="IEndpointModule"/>. API host only.</summary>
+    public static IServiceCollection AddNoorEndpointModules(
+        this IServiceCollection services,
+        IConfiguration configuration,
+        IReadOnlyCollection<IModule> modules)
+    {
+        ArgumentNullException.ThrowIfNull(modules);
+
+        foreach (var module in modules.OfType<IEndpointModule>())
+        {
+            module.AddEndpointServices(services, configuration);
         }
 
         return services;

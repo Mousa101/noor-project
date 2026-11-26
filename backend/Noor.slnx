@@ -23,5 +23,6 @@
     <Project Path="tests/Noor.Api.IntegrationTests/Noor.Api.IntegrationTests.csproj" />
     <Project Path="tests/Noor.ArchitectureTests/Noor.ArchitectureTests.csproj" />
     <Project Path="tests/Noor.BuildingBlocks.UnitTests/Noor.BuildingBlocks.UnitTests.csproj" />
+    <Project Path="tests/Noor.Modules.Identity.UnitTests/Noor.Modules.Identity.UnitTests.csproj" />
   </Folder>
 </Solution>

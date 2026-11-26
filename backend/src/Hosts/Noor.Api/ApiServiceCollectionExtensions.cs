@@ -5,6 +5,7 @@ using Noor.BuildingBlocks.Infrastructure.Persistence;
 using Noor.BuildingBlocks.Web.Health;
 using Noor.BuildingBlocks.Web.Http;
 using Noor.BuildingBlocks.Web.Modules;
+using Noor.BuildingBlocks.Web.Security;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
@@ -16,9 +17,6 @@ internal static class ApiServiceCollectionExtensions
 {
     public const string MobileDocument = "mobile";
     public const string AdminDocument = "admin";
-
-    /// <summary>Strict policy for credential endpoints (AUTHENTICATION §8).</summary>
-    public const string AuthRateLimitPolicy = "auth";
 
     private const string ReadyTag = "ready";
 
@@ -33,9 +31,8 @@ internal static class ApiServiceCollectionExtensions
         services.AddOpenApi(AdminDocument, options =>
             options.ShouldInclude = d => d.RelativePath?.StartsWith(ApiRoutes.Admin.TrimStart('/'), StringComparison.Ordinal) == true);
 
-        services.AddAuthentication();
         services.AddAuthorization();
-        services.AddNoorRateLimiting();
+        services.AddNoorRateLimiting(configuration);
         services.AddNoorHealthChecks(configuration);
         services.AddNoorTelemetry(configuration, environment);
 
@@ -55,7 +52,9 @@ internal static class ApiServiceCollectionExtensions
         return app;
     }
 
-    private static void AddNoorRateLimiting(this IServiceCollection services) =>
+    private static void AddNoorRateLimiting(this IServiceCollection services, IConfiguration configuration)
+    {
+        var authPermitLimit = configuration.GetValue("RateLimiting:AuthPermitLimit", 10);
         services.AddRateLimiter(options =>
         {
             options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -79,11 +78,12 @@ internal static class ApiServiceCollectionExtensions
                     ClientKey(context),
                     _ => new FixedWindowRateLimiterOptions { PermitLimit = 300, Window = TimeSpan.FromMinutes(1) }));
 
-            options.AddPolicy(AuthRateLimitPolicy, context =>
+            options.AddPolicy(NoorRateLimits.Auth, context =>
                 RateLimitPartition.GetFixedWindowLimiter(
                     ClientKey(context),
-                    _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1) }));
+                    _ => new FixedWindowRateLimiterOptions { PermitLimit = authPermitLimit, Window = TimeSpan.FromMinutes(1) }));
         });
+    }
 
     private static string ClientKey(HttpContext context) =>
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown";

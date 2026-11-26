@@ -21,7 +21,7 @@ public sealed class PlatformTests(ApiFactory factory)
     }
 
     [Fact]
-    public async Task Readiness_probe_is_healthy_when_no_database_is_configured()
+    public async Task Readiness_probe_is_healthy_when_the_database_is_reachable()
     {
         var response = await _client.GetAsync(new Uri("/health/ready", UriKind.Relative), TestContext.Current.CancellationToken);
 
