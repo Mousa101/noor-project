@@ -6,6 +6,10 @@ export type RootStackParamList = {
   OnboardingAuth: undefined;
   /** Sign-in opened later from inside the app (31, presented modally). */
   Auth: undefined;
+  /** Screen 32, step 1 of 2 (location). Shown once, after the welcome flow, to guests and signed-in users. */
+  LocationOnboarding: undefined;
+  /** Manual city picker linked from 32/03/23/26: no approved design yet (UI_MAPPING gap M14). */
+  CityPicker: undefined;
   Main: undefined;
 };
 

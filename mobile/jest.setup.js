@@ -35,3 +35,15 @@ jest.mock('react-native-mmkv', () => ({
 }));
 
 jest.mock('react-native-safe-area-context', () => require('react-native-safe-area-context/jest/mock').default);
+
+// Geolocation: tests set the next result with `require('@react-native-community/geolocation').__setNext(...)`.
+jest.mock('@react-native-community/geolocation', () => {
+  let next = { coords: { latitude: 31.95, longitude: 35.93 } };
+  return {
+    setRNConfiguration: jest.fn(),
+    getCurrentPosition: jest.fn((success, error) => (next instanceof Error ? error(next) : success(next))),
+    __setNext: value => {
+      next = value;
+    },
+  };
+});

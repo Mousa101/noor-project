@@ -3,11 +3,13 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import App, { MIN_SPLASH_MS } from '../App';
 import { useOnboarding } from '../../features/onboarding/onboardingStore';
 import { useSession } from '../../features/auth/sessionStore';
+import { useLocation } from '../../features/location/locationStore';
 
 describe('first launch', () => {
   beforeEach(() => {
     jest.useFakeTimers();
-    useOnboarding.setState({ completed: false });
+    useOnboarding.setState({ completed: false, locationStepDone: false });
+    useLocation.setState({ location: null });
     useSession.setState({ status: 'restoring', user: null, accessToken: null, refreshToken: null });
   });
 
@@ -28,7 +30,11 @@ describe('first launch', () => {
 
     await fireEvent.press(await screen.findByTestId('welcome-guest'));
 
+    // Screen 32 comes next; location can be postponed.
+    await fireEvent.press(await screen.findByTestId('location-later'));
+
     expect(await screen.findByTestId('tab-Home')).toBeTruthy();
+    expect(useLocation.getState().location).toBeNull();
     expect(useSession.getState().status).toBe('guest');
     expect(useOnboarding.getState().completed).toBe(true);
   });
@@ -46,7 +52,7 @@ describe('first launch', () => {
     await act(async () => {
       jest.runOnlyPendingTimers();
     });
-    expect(await screen.findByTestId('tab-Home')).toBeTruthy();
+    expect(await screen.findByTestId('location-onboarding-screen')).toBeTruthy();
   });
 
   it('validates the sign-in form before calling the API', async () => {

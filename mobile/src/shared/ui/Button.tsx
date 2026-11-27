@@ -16,6 +16,10 @@ interface ButtonProps {
   /** In RTL the trailing icon sits on the left, as in the designs (e.g. "المتابعة ←"). */
   iconPosition?: 'leading' | 'trailing';
   iconColor?: string;
+  /** Filled icon style (`font-variation-settings: 'FILL' 1` in the designs). */
+  iconFilled?: boolean;
+  /** Overrides the variant's background, e.g. a success state the design specifies. */
+  backgroundColor?: string;
   loading?: boolean;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
@@ -30,6 +34,8 @@ export function Button({
   icon,
   iconPosition = 'leading',
   iconColor,
+  iconFilled = false,
+  backgroundColor,
   loading = false,
   disabled = false,
   style,
@@ -44,7 +50,7 @@ export function Button({
   }[variant];
   const inactive = disabled || loading;
 
-  const iconNode = icon ? <Icon name={icon} size={20} color={iconColor ?? look.fg} /> : null;
+  const iconNode = icon ? <Icon name={icon} size={20} color={iconColor ?? look.fg} filled={iconFilled} /> : null;
 
   return (
     <Pressable
@@ -55,7 +61,7 @@ export function Button({
       disabled={inactive}
       style={({ pressed }) => [
         styles.base,
-        { backgroundColor: look.bg, borderColor: look.border, opacity: inactive ? 0.6 : pressed ? 0.85 : 1 },
+        { backgroundColor: backgroundColor ?? look.bg, borderColor: look.border, opacity: inactive ? 0.6 : pressed ? 0.85 : 1 },
         variant === 'primary' && styles.primaryShadow,
         style,
       ]}>

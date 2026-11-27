@@ -9,7 +9,7 @@ Rule: update this file whenever a task starts, is blocked or completes.
 | 0 Discovery & documentation | ✅ Done, approved 2026-11-26 | See below |
 | 1 Foundations | ✅ Done 2026-11-27 | P1-T1 to P1-T5 done; exit criteria met, all four CI workflows green on GitHub |
 | 2 Quran / Mushaf / Tafsir / Audio | ⏳ Not started | Blocked by D-02, D-12, D-13, D-15 |
-| 3 Adhkar / Prayer / Qibla / Tasbeeh | 🔄 In progress | P3-T1 prayer engine done. Screens still need D-14 (cities), D-15 (adhan audio), D-16 (adhkar) and picker designs (M14) |
+| 3 Adhkar / Prayer / Qibla / Tasbeeh | 🔄 In progress | P3-T1 prayer engine and P3-T2 location onboarding done. Screens still need D-15 (adhan audio), D-16 (adhkar) and picker designs (M14) |
 | 4 Accounts & sync | ⏳ Not started | Needs designs M5–M10 |
 | 5 Shorts & moderation | ⏳ Not started | Needs designs M1–M4 + admin moderation screens; D-01, D-03, D-05 |
 | 6 Admin dashboard | ⏳ Not started | **No admin designs exist** |
@@ -39,6 +39,7 @@ Rule: update this file whenever a task starts, is blocked or completes.
 | Task | Status | Result |
 |---|---|---|
 | P3-T1 Prayer engine | ✅ Done | `mobile/src/features/prayer/engine` (pure TS, no UI): prayer times per date and range, next prayer (sunrise skipped, after Isha → tomorrow's Fajr), countdown, per-time manual adjustments (±60 min), Umm al-Qura Ramadan Isha rule, high-latitude and polar handling, time-zone-aware "today" for a manually chosen city; Hijri date (Umm al-Qura via ICU, ±2-day offset) and Arabic formatting; Qibla bearing, distance to the Kaaba, signed turn for the compass. `usePrayerSettings` store (MMKV). ADR-028. **42 new tests (61 mobile total)**, lint and types clean, Metro bundles the engine for Android. Open: (1) compare against **official timetables for ≥ 10 cities** (ROADMAP Phase 3 exit), which needs sourced reference tables; (2) per-country default method; (3) Ramadan imsak offset (screen 03 imsakiya tab) is a product decision. |
+| P3-T2 Location (screen 32) | ✅ Done | Screen 32 implemented from the approved design, shown once after the welcome flow (also to existing installs). GPS button: approximate, foreground-only permission requested by NOOR, one fix, named by the nearest city on the device; the design's own success ("تم تحديد الموقع بنجاح ✓") and failure ("يرجى السماح بالوصول من الإعدادات", opens app settings when blocked) states. The four designed popular cities set a manual location with its own time zone. "سأقوم بضبط ذلك لاحقاً" skips. Qibla degrees appear only once a location exists (the mockup's 241° is sample text). "تحديد المدينة يدوياً" opens a plain **pending-design** page: the picker has no approved design (**M14**). Offline GeoNames city table (ADR-029, `tools/geodata`). 16 new tests (77 mobile total), lint and types clean. Open: (1) **M14 city picker design**; (2) screen 30 (step 2 of 2) not built yet, so step 1 currently leads straight to Main; (3) GeoNames attribution must be shown on the about/licences page (screen 26, not built); (4) **how to label countries** for disputed places (GeoNames lists Jerusalem under IL): the app shows city names only until decided. |
 
 ## Code inventory
 | Area | State |
