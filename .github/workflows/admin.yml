@@ -1,6 +1,7 @@
 name: admin
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths: ["admin/**", "backend/src/Modules/Identity/Noor.Modules.Identity.Contracts/Permissions.cs", ".github/workflows/admin.yml"]
