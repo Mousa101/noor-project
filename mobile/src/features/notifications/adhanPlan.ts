@@ -45,7 +45,7 @@ export function planAdhanNotifications({
   days = ADHAN_PLAN_DAYS,
 }: PlanInput): PlannedAdhan[] {
   const zone = timeZone ?? undefined;
-  const clock = new Intl.DateTimeFormat('ar', {
+  const clock = new Intl.DateTimeFormat('ar-u-nu-arab', {
     hour: '2-digit',
     minute: '2-digit',
     hour12: true,

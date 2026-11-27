@@ -68,7 +68,7 @@ describe('planAdhanNotifications', () => {
 
   it('uses the wording of the approved notifications centre (screen 02)', () => {
     expect(plan[0].title).toBe('حان الآن وقت أذان الظهر');
-    expect(plan[0].body).toMatch(/^حسب توقيت عمّان \(.+\)$/);
+    expect(plan[0].body).toMatch(/^حسب توقيت عمّان \([٠-٩]{2}:[٠-٩]{2} [صم]\)$/);
     expect(plan.find(p => p.prayer === 'fajr')!.title).toBe(
       'حان الآن وقت أذان الفجر',
     );

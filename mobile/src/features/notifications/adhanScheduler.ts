@@ -16,6 +16,18 @@ import { usePrayerSettings } from '../prayer/prayerSettingsStore';
 import { ADHAN_ID_PREFIX, planAdhanNotifications } from './adhanPlan';
 import { useNotificationPrefs } from './notificationPrefsStore';
 
+/**
+ * Android look of every adhan notification. The small icon must be single-colour (Android tints it), so it is
+ * the mosque symbol from screen 32 (res/drawable-*dpi/ic_stat_noor); the full-colour NOOR emblem is the large
+ * icon so the app is recognisable at a glance.
+ */
+const ANDROID_LOOK = {
+  smallIcon: 'ic_stat_noor',
+  color: '#406654',
+  largeIcon: require('../../assets/images/noor-emblem.png'),
+  circularLargeIcon: false,
+} as const;
+
 /** Versioned: Android freezes a channel's sound and importance once created; a new sound needs a new id. */
 export const ADHAN_CHANNEL_ID = 'adhan.v1';
 
@@ -89,6 +101,7 @@ async function doReschedule(now: Date): Promise<ScheduleOutcome> {
         body: item.body,
         data: { kind: 'adhan', prayer: item.prayer },
         android: {
+          ...ANDROID_LOOK,
           channelId: ADHAN_CHANNEL_ID,
           category: AndroidCategory.REMINDER,
           showTimestamp: true,
@@ -171,12 +184,23 @@ export async function scheduleTestAdhan(seconds = 60): Promise<string> {
     vibration: true,
   });
   const at = Date.now() + seconds * 1000;
+  const saved = useLocation.getState().location;
+  const city = saved?.cityId != null ? cityById(saved.cityId) : undefined;
+  const placeName = city ? cityDisplayName(city) : '';
   await notifee.createTriggerNotification(
     {
       id: `adhan-test:${at}`,
       title: i18n.t('adhan.title', { prayer: i18n.t('prayers.asr') }),
-      body: `TEST ${new Date(at).toISOString()}`,
+      body: i18n.t('adhan.body', {
+        place: placeName,
+        time: new Intl.DateTimeFormat('ar-u-nu-arab', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+        }).format(new Date(at)),
+      }),
       android: {
+        ...ANDROID_LOOK,
         channelId: ADHAN_CHANNEL_ID,
         category: AndroidCategory.REMINDER,
         pressAction: { id: 'default' },
