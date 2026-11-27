@@ -120,12 +120,20 @@ public sealed class AdminAuthTests(ApiFactory factory)
         await _client.RegisterAsync(ApiFactory.BootstrapAdminEmail);
 
         await using var scope = factory.Services.CreateAsyncScope();
+        var users = scope.ServiceProvider.GetRequiredService<UserManager<NoorUser>>();
+
+        // Bootstrap only acts when no Super Admin exists. Other tests in this collection share the database
+        // and may have created one, so start from that state explicitly (tests in a collection run serially).
+        foreach (var existing in await users.GetUsersInRoleAsync(AdminRoles.SuperAdmin))
+        {
+            (await users.RemoveFromRoleAsync(existing, AdminRoles.SuperAdmin)).Succeeded.ShouldBeTrue();
+        }
+
         foreach (var task in scope.ServiceProvider.GetServices<IStartupTask>().OrderBy(t => t.Order))
         {
             await task.ExecuteAsync(TestContext.Current.CancellationToken);
         }
 
-        var users = scope.ServiceProvider.GetRequiredService<UserManager<NoorUser>>();
         var user = await users.FindByEmailAsync(ApiFactory.BootstrapAdminEmail);
         (await users.IsInRoleAsync(user!, AdminRoles.SuperAdmin)).ShouldBeTrue();
     }
