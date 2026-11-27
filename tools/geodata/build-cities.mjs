@@ -25,6 +25,12 @@ for (const line of readFileSync(join(sourceDir, 'countryInfo.txt'), 'utf8').spli
   countries.set(c[0], { en: c[4], geonameId: c[16], ar: null });
 }
 
+// --- Editorial overrides (ADR-030) ------------------------------------------------------------
+// NOOR names Palestine: every place GeoNames assigns to IL is labelled PS, and the PS country name is fixed.
+// This is a stated adaptation of the CC BY data (see README).
+const COUNTRY_CODE_OVERRIDES = { IL: 'PS' };
+const COUNTRY_NAME_OVERRIDES = { PS: { ar: 'فلسطين', en: 'Palestine' } };
+
 // --- cities15000.txt ---------------------------------------------------------------------------
 const cities = [];
 for (const line of readFileSync(join(sourceDir, 'cities15000.txt'), 'utf8').split('\n')) {
@@ -35,7 +41,7 @@ for (const line of readFileSync(join(sourceDir, 'cities15000.txt'), 'utf8').spli
     en: c[1],
     lat: Number(c[4]),
     lon: Number(c[5]),
-    cc: c[8],
+    cc: COUNTRY_CODE_OVERRIDES[c[8]] ?? c[8],
     population: Number(c[14]) || 0,
     tz: c[17],
     ar: null,
@@ -71,12 +77,16 @@ cities.sort((a, b) => b.population - a.population || Number(a.id) - Number(b.id)
 const timezones = [...new Set(cities.map(c => c.tz))].sort();
 const tzIndex = new Map(timezones.map((tz, i) => [tz, i]));
 const usedCountries = [...new Set(cities.map(c => c.cc))].sort();
+for (const [cc, names] of Object.entries(COUNTRY_NAME_OVERRIDES)) {
+  countries.set(cc, { ...countries.get(cc), ...names });
+}
 const round = n => Math.round(n * 1000) / 1000; // ≈ 100 m, ample for prayer times and Qibla
 
 const output = {
   source: 'GeoNames cities15000 + alternateNamesV2 (Arabic) + countryInfo',
   license: 'CC BY 4.0',
   attribution: 'GeoNames (https://www.geonames.org/), CC BY 4.0',
+  changes: 'Places listed by GeoNames under IL are labelled PS (Palestine); coordinates rounded to 0.001°; Arabic names selected from alternate names.',
   generated: new Date(statSync(join(sourceDir, 'cities15000.txt')).mtime).toISOString().slice(0, 10),
   format: 'cities: [geonameId, nameAr|null, nameEn, countryCode, lat, lon, timeZoneIndex, population], sorted by population',
   timezones,

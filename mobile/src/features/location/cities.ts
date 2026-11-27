@@ -83,6 +83,12 @@ export function cityById(id: number): City | undefined {
   return load().byId.get(id);
 }
 
+/** Arabic country name (English when GeoNames has none). Places GeoNames lists under IL are Palestine (ADR-030). */
+export function countryName(countryCode: string): string {
+  const names = load().file.countries[countryCode];
+  return names ? names[0] ?? names[1] : countryCode;
+}
+
 /** Arabic name when GeoNames has one, otherwise the English name. */
 export function cityDisplayName(city: City): string {
   return city.nameAr ?? city.nameEn;

@@ -60,7 +60,7 @@ describe('screen 32: location onboarding', () => {
     expect(screen.getByTestId('qibla-degrees')).toBeTruthy();
 
     await act(async () => {
-      jest.advanceTimersByTime(1000);
+      jest.advanceTimersByTime(2600);
     });
     expect(handlers.onDone).toHaveBeenCalledTimes(1);
   });
@@ -95,7 +95,7 @@ describe('screen 32: location onboarding', () => {
 
     expect(useLocation.getState().location).toMatchObject({ source: 'manual', cityId: 104515, timeZone: 'Asia/Riyadh' });
     await act(async () => {
-      jest.advanceTimersByTime(1000);
+      jest.advanceTimersByTime(2600);
     });
     expect(handlers.onDone).toHaveBeenCalled();
   });

@@ -1,4 +1,4 @@
-import { cityById, cityDisplayName, nearestCity, normalizeForSearch, searchCities } from '../cities';
+import { cityById, cityDisplayName, countryName, nearestCity, normalizeForSearch, searchCities } from '../cities';
 
 describe('city table (GeoNames)', () => {
   it('contains the four popular cities linked on screen 32 with the design’s Arabic names', () => {
@@ -13,6 +13,20 @@ describe('city table (GeoNames)', () => {
   it('carries each city’s time zone', () => {
     expect(cityById(104515)!.timeZone).toBe('Asia/Riyadh');
     expect(cityById(250441)!.timeZone).toBe('Asia/Amman');
+  });
+});
+
+describe('country names (ADR-030)', () => {
+  it('names Palestine for Jerusalem, Gaza and every place GeoNames lists under IL', () => {
+    for (const id of [281184, 7303419, 281133, 294801]) {
+      expect(cityById(id)!.countryCode).toBe('PS');
+    }
+    expect(countryName('PS')).toBe('فلسطين');
+    expect(countryName('IL')).toBe('IL'); // no such country in the table
+  });
+
+  it('uses Arabic country names', () => {
+    expect(countryName('JO')).toBe('الأردن');
   });
 });
 

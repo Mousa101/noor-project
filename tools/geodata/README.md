@@ -20,6 +20,10 @@ No dependencies (Node ≥ 22). Takes about 20 s.
 - Every place in `cities15000` (population ≥ 15,000; about 34,000 places), sorted by population.
 - Arabic name: GeoNames alternate name in `ar`, preferring names flagged preferred, then non-short; colloquial and historic names are dropped. About a quarter of the places have one; the rest show the English name.
 - Coordinates rounded to 0.001° (about 100 m), the IANA time zone, country code, population.
-- Arabic and English country names (not displayed yet; see the open question on country labels in IMPLEMENTATION_STATUS P3-T2).
+- Arabic and English country names.
+
+## Changes made to the GeoNames data (CC BY requires stating them)
+- **Palestine is named (ADR-030):** every place GeoNames assigns to `IL` is labelled `PS`, and the country name is "فلسطين" / "Palestine". Set in `COUNTRY_CODE_OVERRIDES` / `COUNTRY_NAME_OVERRIDES`.
+- Coordinates rounded; one Arabic name chosen per place.
 
 Names are GeoNames data, shown as published. They are not edited by hand.

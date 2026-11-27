@@ -15,8 +15,8 @@ import { useLocation } from './locationStore';
 /** The four cities the design links under "مدن شائعة" (GeoNames ids: Makkah, Riyadh, Cairo, Dubai). */
 const POPULAR_CITY_IDS = [104515, 108410, 360630, 292223];
 
-/** Pause on the design's success state before moving on. */
-const SUCCESS_PAUSE_MS = 900;
+/** Hold the design's success state long enough to read the Qibla direction it reveals. */
+const SUCCESS_PAUSE_MS = 2500;
 
 type GpsState = 'idle' | 'locating' | 'success' | 'denied' | 'blocked';
 
