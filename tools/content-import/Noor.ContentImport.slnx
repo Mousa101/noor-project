@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Noor.ContentImport/Noor.ContentImport.csproj" />
+    <Project Path="src/Noor.ContentImport.Cli/Noor.ContentImport.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Noor.ContentImport.Tests/Noor.ContentImport.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,13 +1,13 @@
 # Implementation Status — NOOR
 
-Updated 2026-11-26 · Current phase: **Phase 1, Foundations (in progress)**
+Updated 2026-11-27 · Current phase: **Phase 1, Foundations (tasks done; exit check pending)**
 Rule: update this file whenever a task starts, is blocked or completes.
 
 ## Phase summary
 | Phase | Status | Notes |
 |---|---|---|
 | 0 Discovery & documentation | ✅ Done, approved 2026-11-26 | See below |
-| 1 Foundations | 🔄 In progress | P1-T1 to P1-T4 done; P1-T5 next |
+| 1 Foundations | 🔄 In progress | P1-T1 to P1-T5 done; exit check (CI green on GitHub) pending the GitHub repo |
 | 2 Quran / Mushaf / Tafsir / Audio | ⏳ Not started | Blocked by D-02, D-12, D-13, D-15 |
 | 3 Adhkar / Prayer / Qibla / Tasbeeh | ⏳ Not started | Blocked by D-14, D-15, D-16 |
 | 4 Accounts & sync | ⏳ Not started | Needs designs M5–M10 |
@@ -32,7 +32,7 @@ Rule: update this file whenever a task starts, is blocked or completes.
 | P1-T2 follow-ups | ⏳ | Not built yet: breached-password check (D-06, external k-anonymity call, needs approval), admin recovery codes, TOTP replay protection, email confirmation and password reset (Phase 4, ID-3), suspension rules (Phase 6). Google sign-in needs `Identity:Google:ClientIds`. Production needs `Identity:Jwt:SigningKeyPem` from a secret store. |
 | P1-T3 Mobile shell | ✅ Done, device-verified | RN 0.88.1 bare Android app (`app.noor.mobile`, forced RTL, Arabic name and emblem launcher icon). DESIGN.md tokens; bundled fonts + 204-icon Material Symbols subsets. Screens 28 (splash, verse slots empty until D-02), 29 (welcome, 3 steps), 31 (sign-in/register/guest, wired to the API); canonical 5-tab bar; development placeholders for later-phase tabs. Session: in-memory access token, Keychain refresh token ("remember me"), single-flight refresh, guest fallback. OpenAPI-generated types. **19/19 Jest tests, lint and types clean; debug APK builds (arm64).** Verified on a physical Android 16 phone (Xiaomi, arm64, dark mode): launch, splash, welcome, RTL, fonts and icons, registration (`201`), session in Keychain, sign-out (`204`, server session revoked). Device fixes: native window background (no grey flash), dark-mode contrast of welcome icons and dots, Amiri wordmark clipping (line box 2×). |
 | P1-T4 Admin shell | ✅ Done, browser-verified | Vite + React 19 + Ant Design 6 (RTL, Arabic). Two-step sign-in (password → authenticator enrolment with QR / code verify), in-memory access token, HttpOnly cookie refresh with CSRF header, single-flight refresh, permission-filtered navigation (12 sections; Phase 5–6 sections open a "pending design" page), dashboard showing roles and permissions. **11/11 Vitest tests** (incl. permission catalogue = backend `Permissions.cs`), oxlint and `tsc -b` clean, production build OK. Verified in Chrome against the real API: bootstrap Super Admin, TOTP enrolment, reload-restore via cookie, sign-out revokes the session. No admin designs exist yet (UI_MAPPING §5.1). |
-| P1-T5 Content-import skeleton | ⏳ Next | Package format + checksum validation, no Quran data (D-02) |
+| P1-T5 Content-import skeleton | ✅ Done | `tools/content-import`: standalone .NET 10 solution. Package format v1 (`FORMAT.md`, ADR-025): `manifest.json` + `data/`, per-file SHA-256 and size, package SHA-256 = SHA-256 of the manifest bytes. Dependency-free validator library (strict manifest schema, path safety, no links or unlisted files, strict UTF-8 without BOM, stable rule codes PKG001–PKG012/QRN001–QRN011, fail-closed for kinds without rules) and `noor-content` CLI (`seal`, `validate [--json]`, `inspect`; exit 0/1/2). `QuranText` rules: 114 surahs, ayah counts sum to 6236, VerseId 1–6236 in order, verse keys consistent with the surah table, text checks without normalisation; no Quranic data in the validator. **87/87 tests pass** on synthetic placeholder fixtures; warnings-as-errors build clean; CLI smoke-tested. CI workflow `content-import.yml`. **No Quran data committed** (D-02); `tools/content-import/packages/` is git-ignored. Not covered by an automated test: symbolic-link rejection (creating links on Windows needs extra privileges). |
 
 ## Code inventory
 | Area | State |
@@ -40,7 +40,7 @@ Rule: update this file whenever a task starts, is blocked or completes.
 | backend/ | P1-T1 foundation (see backend/README.md) |
 | mobile/ | P1-T3 shell (see mobile/README.md) |
 | admin/ | P1-T4 shell (see admin/README.md) |
-| tools/content-import | not created |
+| tools/content-import | P1-T5 skeleton (see tools/content-import/README.md); rules for QuranText only |
 | infra/ | docker-compose (optional; LocalDB is the default) |
 | Git repository | `main`, local only. GitHub repo `noor-project` (private) not created yet: the user runs `gh repo create` |
-| CI | `.github/workflows/backend.yml` (build, test, vulnerable-package gate), `.github/workflows/mobile.yml` (lint, types, tests, Android build), `.github/workflows/admin.yml` (lint, types, tests, build) |
+| CI | `.github/workflows/backend.yml` (build, test, vulnerable-package gate), `.github/workflows/mobile.yml` (lint, types, tests, Android build), `.github/workflows/admin.yml` (lint, types, tests, build), `.github/workflows/content-import.yml` (build, test, vulnerable-package gate) |

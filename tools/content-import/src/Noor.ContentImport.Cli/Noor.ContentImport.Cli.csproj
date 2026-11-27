@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>noor-content</AssemblyName>
+    <RootNamespace>Noor.ContentImport.Cli</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Noor.ContentImport\Noor.ContentImport.csproj" />
+  </ItemGroup>
+</Project>

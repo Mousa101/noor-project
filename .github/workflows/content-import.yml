@@ -1,0 +1,42 @@
+name: content-import
+
+on:
+  push:
+    branches: [main]
+    paths: ["tools/content-import/**", ".github/workflows/content-import.yml"]
+  pull_request:
+    paths: ["tools/content-import/**", ".github/workflows/content-import.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content-import-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/content-import
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: tools/content-import/global.json
+
+      - name: Restore
+        run: dotnet restore Noor.ContentImport.slnx
+
+      - name: Build (warnings are errors)
+        run: dotnet build Noor.ContentImport.slnx --no-restore -c Release
+
+      - name: Test
+        run: dotnet test --solution Noor.ContentImport.slnx --no-build -c Release
+
+      - name: Vulnerable packages
+        run: |
+          dotnet list Noor.ContentImport.slnx package --vulnerable --include-transitive | tee vulnerable.txt
+          ! grep -q -E "Critical|High" vulnerable.txt

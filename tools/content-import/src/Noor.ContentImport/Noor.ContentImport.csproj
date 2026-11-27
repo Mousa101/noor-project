@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Noor.ContentImport</RootNamespace>
+    <!-- Dependency-free so the backend can reuse it for server-side validation in Phase 2. -->
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Noor.ContentImport.Tests" />
+  </ItemGroup>
+</Project>

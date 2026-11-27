@@ -38,3 +38,6 @@ Thumbs.db
 
 # Claude local settings
 .claude/settings.local.json
+
+# Local content packages (real Quran data is never committed; see tools/content-import/README.md)
+tools/content-import/packages/
