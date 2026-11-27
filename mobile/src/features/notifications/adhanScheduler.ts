@@ -28,8 +28,16 @@ const ANDROID_LOOK = {
   circularLargeIcon: false,
 } as const;
 
-/** Versioned: Android freezes a channel's sound and importance once created; a new sound needs a new id. */
-export const ADHAN_CHANNEL_ID = 'adhan.v1';
+/**
+ * Android freezes a channel's sound and importance once created, so a new sound needs a new id.
+ * v1: default sound. v2: retired (created on a dev device before the sound resource existed, so Android froze
+ * it with the default sound). v3: the Makkah adhan (res/raw/adhan_makkah.mp3, supplied by the product owner,
+ * ADR-032). Ship a new sound only together with a new id.
+ */
+export const ADHAN_CHANNEL_ID = 'adhan.v3';
+const RETIRED_CHANNEL_IDS = ['adhan.v1', 'adhan.v2'];
+/** Resource name in android/app/src/main/res/raw (no extension). */
+const ADHAN_SOUND = 'adhan_makkah';
 
 export type ScheduleOutcome =
   | { status: 'scheduled'; count: number; exact: boolean; next: Date | null }
@@ -75,14 +83,7 @@ async function doReschedule(now: Date): Promise<ScheduleOutcome> {
   // late by several minutes, so the onboarding asks for it; inexact is the fallback, never silence.
   const exact = permission.android.alarm === AndroidNotificationSetting.ENABLED;
 
-  await notifee.createChannel({
-    id: ADHAN_CHANNEL_ID,
-    name: i18n.t('adhan.channel'),
-    importance: AndroidImportance.HIGH,
-    visibility: AndroidVisibility.PUBLIC,
-    sound: 'default',
-    vibration: true,
-  });
+  await ensureAdhanChannel();
 
   const city = location.cityId !== null ? cityById(location.cityId) : undefined;
   const plan = planAdhanNotifications({
@@ -127,6 +128,20 @@ async function doReschedule(now: Date): Promise<ScheduleOutcome> {
     exact,
     next: plan[0]?.time ?? null,
   };
+}
+
+async function ensureAdhanChannel(): Promise<void> {
+  for (const id of RETIRED_CHANNEL_IDS) {
+    await notifee.deleteChannel(id);
+  }
+  await notifee.createChannel({
+    id: ADHAN_CHANNEL_ID,
+    name: i18n.t('adhan.channel'),
+    importance: AndroidImportance.HIGH,
+    visibility: AndroidVisibility.PUBLIC,
+    sound: ADHAN_SOUND,
+    vibration: true,
+  });
 }
 
 export async function cancelAdhan(): Promise<void> {
@@ -175,14 +190,7 @@ export function openExactAlarmSettings(): Promise<void> {
 export async function scheduleTestAdhan(seconds = 60): Promise<string> {
   const permission = await notifee.getNotificationSettings();
   const exact = permission.android.alarm === AndroidNotificationSetting.ENABLED;
-  await notifee.createChannel({
-    id: ADHAN_CHANNEL_ID,
-    name: i18n.t('adhan.channel'),
-    importance: AndroidImportance.HIGH,
-    visibility: AndroidVisibility.PUBLIC,
-    sound: 'default',
-    vibration: true,
-  });
+  await ensureAdhanChannel();
   const at = Date.now() + seconds * 1000;
   const saved = useLocation.getState().location;
   const city = saved?.cityId != null ? cityById(saved.cityId) : undefined;

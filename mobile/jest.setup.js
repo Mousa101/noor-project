@@ -60,6 +60,7 @@ jest.mock('@notifee/react-native', () => {
     getNotificationSettings: jest.fn(async () => settings),
     requestPermission: jest.fn(async () => settings),
     createChannel: jest.fn(async channel => channel.id),
+    deleteChannel: jest.fn(async () => undefined),
     createTriggerNotification: jest.fn(async (notification, trigger) => {
       triggers.set(notification.id, { notification, trigger });
       return notification.id;

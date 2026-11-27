@@ -31,7 +31,11 @@ interface Item {
     | 'secondaryContainer'
     | 'tertiaryFixed'
     | 'surfaceContainerHigh';
-  ink: 'tertiaryFixed' | 'onSecondaryContainer' | 'tertiaryContainer' | 'secondary';
+  ink:
+    | 'tertiaryFixed'
+    | 'onSecondaryContainer'
+    | 'tertiaryContainer'
+    | 'secondary';
 }
 
 const ITEMS: Item[] = [
@@ -47,7 +51,12 @@ const ITEMS: Item[] = [
     tint: 'secondaryContainer',
     ink: 'onSecondaryContainer',
   },
-  { kind: 'wird', icon: 'menu_book', tint: 'tertiaryFixed', ink: 'tertiaryContainer' },
+  {
+    kind: 'wird',
+    icon: 'menu_book',
+    tint: 'tertiaryFixed',
+    ink: 'tertiaryContainer',
+  },
   {
     kind: 'sunan',
     icon: 'bedtime',

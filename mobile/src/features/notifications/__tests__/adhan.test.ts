@@ -68,7 +68,9 @@ describe('planAdhanNotifications', () => {
 
   it('uses the wording of the approved notifications centre (screen 02)', () => {
     expect(plan[0].title).toBe('حان الآن وقت أذان الظهر');
-    expect(plan[0].body).toMatch(/^حسب توقيت عمّان \([٠-٩]{2}:[٠-٩]{2} [صم]\)$/);
+    expect(plan[0].body).toMatch(
+      /^حسب توقيت عمّان \([٠-٩]{2}:[٠-٩]{2} [صم]\)$/,
+    );
     expect(plan.find(p => p.prayer === 'fajr')!.title).toBe(
       'حان الآن وقت أذان الفجر',
     );
@@ -104,6 +106,19 @@ describe('rescheduleAdhan', () => {
           AlarmType.SET_EXACT_AND_ALLOW_WHILE_IDLE,
       ),
     ).toBe(true);
+  });
+
+  it('plays the Makkah adhan on its own channel and retires the default-sound channel', async () => {
+    await rescheduleAdhan(NOW);
+    expect(notifee.deleteChannel).toHaveBeenCalledWith('adhan.v1');
+    expect(notifee.deleteChannel).toHaveBeenCalledWith('adhan.v2');
+    expect(notifee.createChannel).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 'adhan.v3', sound: 'adhan_makkah' }),
+    );
+    const { notification } = mock.__triggers()[0] as unknown as {
+      notification: { android: { channelId: string } };
+    };
+    expect(notification.android.channelId).toBe('adhan.v3');
   });
 
   it('falls back to inexact alarms when Android has not allowed exact ones', async () => {
