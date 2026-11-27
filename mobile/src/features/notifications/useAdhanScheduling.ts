@@ -1,0 +1,49 @@
+import { useEffect } from 'react';
+import { AppState } from 'react-native';
+import notifee from '@notifee/react-native';
+import { useLocation } from '../location/locationStore';
+import { usePrayerSettings } from '../prayer/prayerSettingsStore';
+import { handleNotificationEvent, rescheduleAdhan } from './adhanScheduler';
+import { useNotificationPrefs } from './notificationPrefsStore';
+
+/**
+ * Keeps adhan alarms in step with the app: on start, on returning to the foreground (the user may have
+ * granted exact alarms or crossed a time zone), and whenever location, prayer settings or toggles change.
+ */
+export function useAdhanScheduling(): void {
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const schedule = () => {
+      if (timer) {
+        clearTimeout(timer);
+      }
+      // Coalesce bursts (several settings changed together).
+      timer = setTimeout(() => {
+        rescheduleAdhan().catch(() => undefined);
+      }, 300);
+    };
+
+    schedule();
+    const subscriptions = [
+      AppState.addEventListener(
+        'change',
+        state => state === 'active' && schedule(),
+      ),
+      { remove: useLocation.subscribe(schedule) },
+      { remove: usePrayerSettings.subscribe(schedule) },
+      { remove: useNotificationPrefs.subscribe(schedule) },
+      {
+        remove: notifee.onForegroundEvent(event => {
+          handleNotificationEvent(event).catch(() => undefined);
+        }),
+      },
+    ];
+
+    return () => {
+      if (timer) {
+        clearTimeout(timer);
+      }
+      subscriptions.forEach(s => s.remove());
+    };
+  }, []);
+}

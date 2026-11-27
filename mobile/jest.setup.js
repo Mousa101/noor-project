@@ -47,3 +47,47 @@ jest.mock('@react-native-community/geolocation', () => {
     },
   };
 });
+
+// Notifee: in-memory trigger store. Tests read `__triggers()` and set permission with `__setSettings(...)`.
+jest.mock('@notifee/react-native', () => {
+  const triggers = new Map();
+  const AUTHORIZED = 1;
+  const DENIED = 0;
+  const ENABLED = 1;
+  const DISABLED = 0;
+  let settings = { authorizationStatus: AUTHORIZED, android: { alarm: ENABLED } };
+  const api = {
+    getNotificationSettings: jest.fn(async () => settings),
+    requestPermission: jest.fn(async () => settings),
+    createChannel: jest.fn(async channel => channel.id),
+    createTriggerNotification: jest.fn(async (notification, trigger) => {
+      triggers.set(notification.id, { notification, trigger });
+      return notification.id;
+    }),
+    getTriggerNotificationIds: jest.fn(async () => [...triggers.keys()]),
+    cancelTriggerNotifications: jest.fn(async ids => ids.forEach(id => triggers.delete(id))),
+    openAlarmPermissionSettings: jest.fn(async () => undefined),
+    onForegroundEvent: jest.fn(() => () => undefined),
+    onBackgroundEvent: jest.fn(),
+    __triggers: () => [...triggers.values()],
+    __reset: () => {
+      triggers.clear();
+      settings = { authorizationStatus: AUTHORIZED, android: { alarm: ENABLED } };
+    },
+    __setSettings: value => {
+      settings = value;
+    },
+  };
+  return {
+    __esModule: true,
+    default: api,
+    AuthorizationStatus: { DENIED, AUTHORIZED, PROVISIONAL: 2, NOT_DETERMINED: -1 },
+    AndroidNotificationSetting: { NOT_SUPPORTED: -1, DISABLED, ENABLED },
+    AndroidImportance: { DEFAULT: 3, HIGH: 4 },
+    AndroidVisibility: { PRIVATE: 0, PUBLIC: 1 },
+    AndroidCategory: { REMINDER: 'reminder', ALARM: 'alarm' },
+    AlarmType: { SET: 0, SET_AND_ALLOW_WHILE_IDLE: 1, SET_EXACT: 2, SET_EXACT_AND_ALLOW_WHILE_IDLE: 3, SET_ALARM_CLOCK: 4 },
+    TriggerType: { TIMESTAMP: 0, INTERVAL: 1 },
+    EventType: { UNKNOWN: -1, DISMISSED: 0, PRESS: 1, ACTION_PRESS: 2, DELIVERED: 3 },
+  };
+});

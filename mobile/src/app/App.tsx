@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import '../shared/i18n/i18n';
 import { authService } from '../features/auth/authService';
+import { useAdhanScheduling } from '../features/notifications/useAdhanScheduling';
 import { SplashScreen } from '../features/onboarding/SplashScreen';
 import { RootNavigator } from './navigation/RootNavigator';
 import { ThemeProvider, useTheme } from './theme/ThemeProvider';
@@ -23,6 +24,7 @@ const delay = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, m
 
 export default function App() {
   const [ready, setReady] = useState(false);
+  useAdhanScheduling();
 
   useEffect(() => {
     // restore() never rejects for expected failures (offline, expired session): it falls back to guest.

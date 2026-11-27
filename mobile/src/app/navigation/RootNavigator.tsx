@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { AuthScreen } from '../../features/auth/AuthScreen';
 import { useSession } from '../../features/auth/sessionStore';
 import { LocationOnboardingScreen } from '../../features/location/LocationOnboardingScreen';
+import { NotificationsOnboardingScreen } from '../../features/notifications/NotificationsOnboardingScreen';
 import { useOnboarding } from '../../features/onboarding/onboardingStore';
 import { SplashScreen } from '../../features/onboarding/SplashScreen';
 import { WelcomeScreen } from '../../features/onboarding/WelcomeScreen';
@@ -14,9 +15,9 @@ import type { RootStackParamList } from './types';
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 /**
- * First launch: Splash (28) → Welcome (29) → Auth (31) or straight in as a guest → Location (32) → Main.
- * Later launches go Splash → Main. Location (32) is also shown once to existing installs that never answered it.
- * Notification onboarding (30, step 2 of 2) joins when local alarm scheduling exists.
+ * First launch: Splash (28) → Welcome (29) → Auth (31) or straight in as a guest → Location (32, step 1/2)
+ * → Notifications (30, step 2/2) → Main. Later launches go Splash → Main. Each step is also shown once to
+ * existing installs that never answered it.
  * Guests never need an account to reach Main (ADR-004).
  */
 export function RootNavigator() {
@@ -25,6 +26,8 @@ export function RootNavigator() {
   const completeOnboarding = useOnboarding(s => s.complete);
   const locationStepDone = useOnboarding(s => s.locationStepDone);
   const completeLocationStep = useOnboarding(s => s.completeLocationStep);
+  const notificationStepDone = useOnboarding(s => s.notificationStepDone);
+  const completeNotificationStep = useOnboarding(s => s.completeNotificationStep);
   const { t } = useTranslation();
 
   if (status === 'restoring') {
@@ -33,6 +36,7 @@ export function RootNavigator() {
 
   const showOnboarding = !onboarded && status === 'guest';
   const showLocationStep = !showOnboarding && !locationStepDone;
+  const showNotificationStep = !showOnboarding && !showLocationStep && !notificationStepDone;
 
   return (
     <Stack.Navigator screenOptions={{ headerShown: false, animation: 'fade' }}>
@@ -64,6 +68,10 @@ export function RootNavigator() {
             {() => <PendingDesign gapRef="M14" />}
           </Stack.Screen>
         </>
+      ) : showNotificationStep ? (
+        <Stack.Screen name="NotificationsOnboarding">
+          {() => <NotificationsOnboardingScreen onDone={completeNotificationStep} />}
+        </Stack.Screen>
       ) : (
         <>
           <Stack.Screen name="Main" component={MainTabs} />

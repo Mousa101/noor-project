@@ -8,7 +8,7 @@ import { useLocation } from '../../features/location/locationStore';
 describe('first launch', () => {
   beforeEach(() => {
     jest.useFakeTimers();
-    useOnboarding.setState({ completed: false, locationStepDone: false });
+    useOnboarding.setState({ completed: false, locationStepDone: false, notificationStepDone: false });
     useLocation.setState({ location: null });
     useSession.setState({ status: 'restoring', user: null, accessToken: null, refreshToken: null });
   });
@@ -32,6 +32,8 @@ describe('first launch', () => {
 
     // Screen 32 comes next; location can be postponed.
     await fireEvent.press(await screen.findByTestId('location-later'));
+    // Then screen 30; notifications can be skipped too.
+    await fireEvent.press(await screen.findByTestId('notifications-skip'));
 
     expect(await screen.findByTestId('tab-Home')).toBeTruthy();
     expect(useLocation.getState().location).toBeNull();
