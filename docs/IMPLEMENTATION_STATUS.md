@@ -1,6 +1,6 @@
 # Implementation Status — NOOR
 
-Updated 2026-11-27 · Current phase: **Phase 1 complete; Phase 2 blocked on decisions**
+Updated 2026-11-27 · Current phase: **Phase 3 groundwork (Phase 2 waits for Quran data import)**
 Rule: update this file whenever a task starts, is blocked or completes.
 
 ## Phase summary
@@ -9,7 +9,7 @@ Rule: update this file whenever a task starts, is blocked or completes.
 | 0 Discovery & documentation | ✅ Done, approved 2026-11-26 | See below |
 | 1 Foundations | ✅ Done 2026-11-27 | P1-T1 to P1-T5 done; exit criteria met, all four CI workflows green on GitHub |
 | 2 Quran / Mushaf / Tafsir / Audio | ⏳ Not started | Blocked by D-02, D-12, D-13, D-15 |
-| 3 Adhkar / Prayer / Qibla / Tasbeeh | ⏳ Not started | Blocked by D-14, D-15, D-16 |
+| 3 Adhkar / Prayer / Qibla / Tasbeeh | 🔄 In progress | P3-T1 prayer engine done. Screens still need D-14 (cities), D-15 (adhan audio), D-16 (adhkar) and picker designs (M14) |
 | 4 Accounts & sync | ⏳ Not started | Needs designs M5–M10 |
 | 5 Shorts & moderation | ⏳ Not started | Needs designs M1–M4 + admin moderation screens; D-01, D-03, D-05 |
 | 6 Admin dashboard | ⏳ Not started | **No admin designs exist** |
@@ -34,6 +34,11 @@ Rule: update this file whenever a task starts, is blocked or completes.
 | P1-T4 Admin shell | ✅ Done, browser-verified | Vite + React 19 + Ant Design 6 (RTL, Arabic). Two-step sign-in (password → authenticator enrolment with QR / code verify), in-memory access token, HttpOnly cookie refresh with CSRF header, single-flight refresh, permission-filtered navigation (12 sections; Phase 5–6 sections open a "pending design" page), dashboard showing roles and permissions. **11/11 Vitest tests** (incl. permission catalogue = backend `Permissions.cs`), oxlint and `tsc -b` clean, production build OK. Verified in Chrome against the real API: bootstrap Super Admin, TOTP enrolment, reload-restore via cookie, sign-out revokes the session. No admin designs exist yet (UI_MAPPING §5.1). |
 | P1-T5 Content-import skeleton | ✅ Done | `tools/content-import`: standalone .NET 10 solution. Package format v1 (`FORMAT.md`, ADR-025): `manifest.json` + `data/`, per-file SHA-256 and size, package SHA-256 = SHA-256 of the manifest bytes. Dependency-free validator library (strict manifest schema, path safety, no links or unlisted files, strict UTF-8 without BOM, stable rule codes PKG001–PKG012/QRN001–QRN011, fail-closed for kinds without rules) and `noor-content` CLI (`seal`, `validate [--json]`, `inspect`; exit 0/1/2). `QuranText` rules: 114 surahs, ayah counts sum to 6236, VerseId 1–6236 in order, verse keys consistent with the surah table, text checks without normalisation; no Quranic data in the validator. **87/87 tests pass** on synthetic placeholder fixtures; warnings-as-errors build clean; CLI smoke-tested. CI workflow `content-import.yml`. **No Quran data committed** (D-02); `tools/content-import/packages/` is git-ignored. Not covered by an automated test: symbolic-link rejection (creating links on Windows needs extra privileges). |
 | Phase 1 exit check | ✅ Done 2026-11-27 | Repo pushed; first GitHub CI runs found two problems, both fixed: `mobile/android/gradlew` lacked the executable bit, and the Super Admin bootstrap integration test depended on test order. backend, mobile, admin and content-import workflows all green. All workflows also accept manual runs (`workflow_dispatch`). P1-T5 debug build installed on the physical phone. |
+
+## Phase 3 log
+| Task | Status | Result |
+|---|---|---|
+| P3-T1 Prayer engine | ✅ Done | `mobile/src/features/prayer/engine` (pure TS, no UI): prayer times per date and range, next prayer (sunrise skipped, after Isha → tomorrow's Fajr), countdown, per-time manual adjustments (±60 min), Umm al-Qura Ramadan Isha rule, high-latitude and polar handling, time-zone-aware "today" for a manually chosen city; Hijri date (Umm al-Qura via ICU, ±2-day offset) and Arabic formatting; Qibla bearing, distance to the Kaaba, signed turn for the compass. `usePrayerSettings` store (MMKV). ADR-028. **42 new tests (61 mobile total)**, lint and types clean, Metro bundles the engine for Android. Open: (1) compare against **official timetables for ≥ 10 cities** (ROADMAP Phase 3 exit), which needs sourced reference tables; (2) per-country default method; (3) Ramadan imsak offset (screen 03 imsakiya tab) is a product decision. |
 
 ## Code inventory
 | Area | State |
