@@ -518,9 +518,7 @@ export function HomeScreen() {
               tint={colors.surfaceContainer}
               ink={colors.primaryContainer}
               label={t('home.tileTasbeeh')}
-              onPress={() =>
-                openPending(t('home.tileTasbeeh'), 3, '24-digital-tasbeeh')
-              }
+              onPress={() => navigation.navigate('Tasbeeh')}
             />
             <Tile
               testID="tile-duas"

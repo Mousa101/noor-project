@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   AppState,
-  Image,
   PermissionsAndroid,
   Platform,
   Pressable,
@@ -21,6 +20,7 @@ import { useTheme } from '../../app/theme/ThemeProvider';
 import { AppText } from '../../shared/ui/AppText';
 import { Button } from '../../shared/ui/Button';
 import { Icon } from '../../shared/ui/Icon';
+import { DetailHeader } from '../../shared/ui/DetailHeader';
 import { Toggle } from '../../shared/ui/Toggle';
 import { arabicDigits } from '../home/homeModel';
 import { cityById, cityDisplayName, countryName } from '../location/cities';
@@ -85,35 +85,7 @@ export function QiblaScreen() {
       edges={['top']}
       testID="qibla-screen"
     >
-      <View style={[styles.header, { backgroundColor: colors.surface }]}>
-        <View style={styles.row}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('qibla.back')}
-            onPress={() => navigation.goBack()}
-            style={styles.headerButton}
-            testID="qibla-back"
-          >
-            <Icon name="arrow_forward" size={24} color={colors.primary} />
-          </Pressable>
-          <Image
-            source={require('../../assets/images/noor-emblem.png')}
-            style={styles.logo}
-            resizeMode="contain"
-          />
-          <AppText variant="headlineSm" color={colors.primary} numberOfLines={1}>
-            {t('qibla.title')}
-          </AppText>
-        </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('qibla.account')}
-          onPress={() => navigation.navigate('Main', { screen: 'Profile' } as never)}
-          style={styles.headerButton}
-        >
-          <Icon name="account_circle" size={32} color={colors.secondary} />
-        </Pressable>
-      </View>
+      <DetailHeader title={t('qibla.title')} />
 
       <ScrollView contentContainerStyle={styles.content}>
         {/* Status & location */}
@@ -575,15 +547,6 @@ const styles = StyleSheet.create({
     shadowRadius: 25,
     elevation: 12,
   },
-  header: {
-    height: 64,
-    paddingHorizontal: spacing.margin,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  headerButton: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  logo: { width: 28, height: 28 },
   content: { paddingHorizontal: spacing.margin, paddingBottom: spacing.xl + spacing.xs, gap: spacing.lg },
   card: { borderRadius: radii.md, padding: spacing.md },
   pill: {

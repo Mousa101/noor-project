@@ -17,6 +17,8 @@ export type RootStackParamList = {
   LocationSettings: undefined;
   /** Screen 23, Qibla compass. */
   Qibla: undefined;
+  /** Screen 24, Digital Tasbeeh. */
+  Tasbeeh: undefined;
   /** A screen whose approved design is built in a later task; shows the plain phase placeholder. */
   Pending: { title: string; phase: 2 | 3 | 4 | 5; designRef: string };
 };

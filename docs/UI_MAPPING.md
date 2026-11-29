@@ -269,7 +269,14 @@ Every admin screen is missing. The minimum set for the confirmed scope:
 | 16-point direction names | 23 | Only "WSW — غرب الجنوب" is designed. The rest follow its pattern (e.g. SSE "جنوب الشرق", NE "شمال شرق"). Confirm the Arabic list (`qiblaModel.ts`). |
 | "تحديد الموقع التلقائي" with a manually chosen city | 23 | Built as "مدينة مختارة يدوياً" with the edit-location icon. Confirm. |
 | Compass centre hub | 23 | In the mockup the hub sits inside the rotating dial, so "٢٤٧° الدرجة الحالية" turns upside down. Built upright (fixed) so it stays readable. Confirm. |
-| Share button in the header | 23 | What is shared is not designed. Hidden until it is. |
+| Share button in the header | 23, 24 | What is shared is not designed. Hidden until it is. |
+| Switching dhikr chips | 24 | The prototype resets the count to 0 on every chip change. Built: each dhikr keeps its own count, cycle and target, so a mis-tap loses nothing. Confirm. |
+| Harvest colours | 24 | Three tones are designed (primary, secondary, tertiary-fixed-dim). With more dhikr in a day, the tones repeat in order. Confirm or design more. |
+| "اليوم، بعد صلاة العصر" | 24 | Built as the last prayer that has begun today, from the saved location; "اليوم" before Fajr or without a location. Confirm. |
+| Latin vs Arabic-Indic digits | 24 | The design uses Latin digits on the counter and target pills ("32", "100") but Arabic-Indic in the harvest ("٧٤٢"). Kept as designed. Confirm. |
+| Editing / deleting a custom dhikr | 24 | Not designed; custom chips can only be added. Needs a design. |
+| Custom-sheet placeholders | 24 | "مثال: لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ" and "مثال: كنز من كنوز الجنة" are kept as designed hints; include them in the D-16 content review. |
+| "Digital Tasbeeh" title | 24 | English placeholder title (see §5.3); kept as designed. Arabic title needed. |
 | "Qibla Compass" title | 23 | English placeholder title (see §5.3); kept as designed, like "Al Raisiya". Arabic title needed. |
 
 ### 5.6 Designed features outside the confirmed list (do not build without approval)

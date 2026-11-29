@@ -8,6 +8,7 @@ import { useOnboarding } from '../../features/onboarding/onboardingStore';
 import { SplashScreen } from '../../features/onboarding/SplashScreen';
 import { WelcomeScreen } from '../../features/onboarding/WelcomeScreen';
 import { QiblaScreen } from '../../features/qibla/QiblaScreen';
+import { TasbeehScreen } from '../../features/tasbeeh/TasbeehScreen';
 import { PendingDesign } from '../../shared/ui/PendingDesign';
 import { PhasePlaceholder } from '../../shared/ui/PhasePlaceholder';
 import { useTranslation } from 'react-i18next';
@@ -92,6 +93,7 @@ export function RootNavigator() {
             {() => <PendingDesign gapRef="M14" />}
           </Stack.Screen>
           <Stack.Screen name="Qibla" component={QiblaScreen} options={{ animation: 'slide_from_left' }} />
+          <Stack.Screen name="Tasbeeh" component={TasbeehScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="Pending" options={({ route }) => ({ headerShown: true, title: route.params.title })}>
             {({ route }) => (
               <PhasePlaceholder title={route.params.title} phase={route.params.phase} designRef={route.params.designRef} />
