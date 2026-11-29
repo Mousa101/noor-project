@@ -422,8 +422,6 @@ export function HomeScreen() {
                       variant="headlineXlMobile"
                       color={HERO_INK}
                       numberOfLines={1}
-                      adjustsFontSizeToFit
-                      style={styles.shrink}
                       testID="home-next-name"
                     >
                       {t('home.prayerOf', {
@@ -512,9 +510,7 @@ export function HomeScreen() {
               detail={
                 qibla !== null ? `${arabicDigits(String(qibla))}°` : undefined
               }
-              onPress={() =>
-                openPending(t('home.tileQibla'), 3, '23-qibla-compass')
-              }
+              onPress={() => navigation.navigate('Qibla')}
             />
             <Tile
               testID="tile-tasbeeh"

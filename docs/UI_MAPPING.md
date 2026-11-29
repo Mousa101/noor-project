@@ -239,7 +239,7 @@ Every admin screen is missing. The minimum set for the confirmed scope:
 
 ### 5.4 Incomplete flows & missing states
 - No **offline / no-network** states. Shorts and tafsir need these. Quran must work offline.
-- No **location-permission-denied** or **no-compass-sensor** states (23, 32).
+- No **location-permission-denied** or **no-compass-sensor** states (23, 32). Built for 23 (P3-T5), needs design confirmation: no location → the location card shows the Home line and "تحديد الموقع" (reopens 32), compass hidden; no sensor → bearing and distance stay, the dial is static with "لا يتوفر مستشعر بوصلة في هذا الجهاز. استخدم زاوية القبلة أعلاه.", calibration and haptic cards hidden.
 - Home (01) has no **no-location** state. Built as the designed hero card with a short line and a "تحديد الموقع" button that reopens 32 (P3-T4); needs design confirmation.
 - No **loading / skeleton** states anywhere.
 - No **video processing / pending / rejected** states, because there is no creator UI at all (M1–M3).
@@ -265,6 +265,12 @@ Every admin screen is missing. The minimum set for the confirmed scope:
 | Count badge "٣" on "تنبيهات الصلاة" | 01 | Interpreted as the prayers still ahead today with adhan on (٣ when Asr is next, as in the mockup); the button opens 03. Confirm. |
 | "حان موعد التهيؤ والوضوء" | 01 | Shown only in the last 30 minutes before the next prayer. Confirm the window. |
 | "Al Raisiya" under the brand | 01 | Latin transliteration in an Arabic header; kept as designed. Confirm or replace with "الرئيسية". |
+| Accuracy pill "دقة عالية (±١°)" | 23 | Only the high state is designed. Built: high shows the sensor's own ± estimate when it gives one; "دقة متوسطة" (medium) and "تحتاج إلى معايرة" in error colours (low/unreliable). Confirm wording and colours. |
+| 16-point direction names | 23 | Only "WSW — غرب الجنوب" is designed. The rest follow its pattern (e.g. SSE "جنوب الشرق", NE "شمال شرق"). Confirm the Arabic list (`qiblaModel.ts`). |
+| "تحديد الموقع التلقائي" with a manually chosen city | 23 | Built as "مدينة مختارة يدوياً" with the edit-location icon. Confirm. |
+| Compass centre hub | 23 | In the mockup the hub sits inside the rotating dial, so "٢٤٧° الدرجة الحالية" turns upside down. Built upright (fixed) so it stays readable. Confirm. |
+| Share button in the header | 23 | What is shared is not designed. Hidden until it is. |
+| "Qibla Compass" title | 23 | English placeholder title (see §5.3); kept as designed, like "Al Raisiya". Arabic title needed. |
 
 ### 5.6 Designed features outside the confirmed list (do not build without approval)
 Series/playlists and editorial picks (18, 20, 21) · public reactions/counters (17) · group khatmah (02) · verse notes (17) · creator "awrad" (18) · custom series requests (20) · favourites export (21) · Warsh/Qalun (05) · phone and Apple sign-in (31) · Tasmee' (33–42). These are listed in REQUIREMENTS.md as **"design-present, awaiting confirmation"** with a recommended phase.

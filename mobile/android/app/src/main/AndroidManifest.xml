@@ -3,6 +3,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Approximate location only, foreground only (ADR-029): enough for prayer times and Qibla. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Qibla compass (23): a short vibration when the phone faces the Qibla. Normal permission, no prompt. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
 
     <application
       android:name=".MainApplication"
