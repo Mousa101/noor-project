@@ -8,6 +8,7 @@ import { useOnboarding } from '../../features/onboarding/onboardingStore';
 import { SplashScreen } from '../../features/onboarding/SplashScreen';
 import { WelcomeScreen } from '../../features/onboarding/WelcomeScreen';
 import { PendingDesign } from '../../shared/ui/PendingDesign';
+import { PhasePlaceholder } from '../../shared/ui/PhasePlaceholder';
 import { useTranslation } from 'react-i18next';
 import { MainTabs } from './MainTabs';
 import type { RootStackParamList } from './types';
@@ -75,6 +76,25 @@ export function RootNavigator() {
       ) : (
         <>
           <Stack.Screen name="Main" component={MainTabs} />
+          <Stack.Screen name="LocationSettings" options={{ animation: 'slide_from_left' }}>
+            {({ navigation }) => (
+              <LocationOnboardingScreen
+                onDone={() => navigation.goBack()}
+                onLater={() => navigation.goBack()}
+                onChooseCityManually={() => navigation.navigate('CityPicker')}
+              />
+            )}
+          </Stack.Screen>
+          <Stack.Screen
+            name="CityPicker"
+            options={{ headerShown: true, title: t('location.manual'), animation: 'slide_from_left' }}>
+            {() => <PendingDesign gapRef="M14" />}
+          </Stack.Screen>
+          <Stack.Screen name="Pending" options={({ route }) => ({ headerShown: true, title: route.params.title })}>
+            {({ route }) => (
+              <PhasePlaceholder title={route.params.title} phase={route.params.phase} designRef={route.params.designRef} />
+            )}
+          </Stack.Screen>
           <Stack.Screen name="Auth" options={{ presentation: 'modal', animation: 'slide_from_bottom' }}>
             {({ navigation }) => (
               <AuthScreen onAuthenticated={() => navigation.goBack()} onContinueAsGuest={() => navigation.goBack()} />

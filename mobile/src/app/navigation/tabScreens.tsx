@@ -11,10 +11,7 @@ import { PhasePlaceholder } from '../../shared/ui/PhasePlaceholder';
 // Each tab's approved design is implemented in a later phase (IMPLEMENTATION_ROADMAP). Until then the tabs show
 // a plain development placeholder that names the phase and the design it stands in for.
 
-export function HomeTab() {
-  const { t } = useTranslation();
-  return <PhasePlaceholder title={t('tabs.home')} phase={3} designRef="01-home" />;
-}
+export { HomeScreen as HomeTab } from '../../features/home/HomeScreen';
 
 export function QuranTab() {
   const { t } = useTranslation();

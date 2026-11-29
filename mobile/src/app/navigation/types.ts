@@ -13,6 +13,10 @@ export type RootStackParamList = {
   /** Manual city picker linked from 32/03/23/26: no approved design yet (UI_MAPPING gap M14). */
   CityPicker: undefined;
   Main: undefined;
+  /** Location step reopened from Home when no location is saved (same screen 32). */
+  LocationSettings: undefined;
+  /** A screen whose approved design is built in a later task; shows the plain phase placeholder. */
+  Pending: { title: string; phase: 2 | 3 | 4 | 5; designRef: string };
 };
 
 export type MainTabParamList = {

@@ -240,6 +240,7 @@ Every admin screen is missing. The minimum set for the confirmed scope:
 ### 5.4 Incomplete flows & missing states
 - No **offline / no-network** states. Shorts and tafsir need these. Quran must work offline.
 - No **location-permission-denied** or **no-compass-sensor** states (23, 32).
+- Home (01) has no **no-location** state. Built as the designed hero card with a short line and a "تحديد الموقع" button that reopens 32 (P3-T4); needs design confirmation.
 - No **loading / skeleton** states anywhere.
 - No **video processing / pending / rejected** states, because there is no creator UI at all (M1–M3).
 - No **error states** for audio streaming, failed downloads or failed reports.
@@ -260,6 +261,10 @@ Every admin screen is missing. The minimum set for the confirmed scope:
 | Riwayah options Warsh / Qalun | 05, 26 | Need other datasets with **different verse numbering**. v1 = Hafs only (D-22). |
 | Login with **phone** and **Apple** | 31, 26 | Phone needs an SMS/OTP provider. Apple is iOS-oriented. Recommend v1 = email + Google (D-20). |
 | "Contact us" | 26 | Is there a support channel (email link vs in-app tickets)? |
+| "عرض الكل" next to "المعالم اليومية" | 01 | No destination is designed. Hidden until one is (P3-T4). |
+| Count badge "٣" on "تنبيهات الصلاة" | 01 | Interpreted as the prayers still ahead today with adhan on (٣ when Asr is next, as in the mockup); the button opens 03. Confirm. |
+| "حان موعد التهيؤ والوضوء" | 01 | Shown only in the last 30 minutes before the next prayer. Confirm the window. |
+| "Al Raisiya" under the brand | 01 | Latin transliteration in an Arabic header; kept as designed. Confirm or replace with "الرئيسية". |
 
 ### 5.6 Designed features outside the confirmed list (do not build without approval)
 Series/playlists and editorial picks (18, 20, 21) · public reactions/counters (17) · group khatmah (02) · verse notes (17) · creator "awrad" (18) · custom series requests (20) · favourites export (21) · Warsh/Qalun (05) · phone and Apple sign-in (31) · Tasmee' (33–42). These are listed in REQUIREMENTS.md as **"design-present, awaiting confirmation"** with a recommended phase.

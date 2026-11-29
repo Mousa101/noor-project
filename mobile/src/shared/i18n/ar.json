@@ -161,5 +161,31 @@
     "enabling": "جاري ضبط التنبيهات...",
     "enabled": "تم تفعيل أوقات الطاعات",
     "skip": "المتابعة بدون تنبيهات وتخصيصها لاحقاً"
+  },
+  "home": {
+    "brand": "نُور | NOOR",
+    "screenLabel": "Al Raisiya",
+    "notifications": "الإشعارات",
+    "account": "حسابي",
+    "greeting": "السلام عليكم",
+    "greetingNamed": "السلام عليكم، {{name}}",
+    "prayerAlerts": "تنبيهات الصلاة",
+    "prayerTimes": "مواقيت الصلاة",
+    "changeCity": "تغيير المدينة",
+    "noLocation": "لم يُحدَّد الموقع",
+    "adhanOn": "أذان مفعّل",
+    "nextPrayer": "الصلاة القادمة",
+    "prayerOf": "صلاة {{prayer}}",
+    "prepare": "حان موعد التهيؤ والوضوء",
+    "remaining": "متبقي",
+    "unit_minutes": "دقيقة",
+    "unit_hours": "ساعة",
+    "locationNeeded": "حدّد موقعك لعرض مواقيت الصلاة واتجاه القبلة.",
+    "setLocation": "تحديد الموقع",
+    "dailyTitle": "المعالم اليومية",
+    "tileMushaf": "المصحف",
+    "tileQibla": "القبلة",
+    "tileTasbeeh": "المسبحة",
+    "tileDuas": "الأدعية"
   }
 }
