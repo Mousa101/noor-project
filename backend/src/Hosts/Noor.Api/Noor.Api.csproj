@@ -14,5 +14,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\BuildingBlocks\Noor.BuildingBlocks.Web\Noor.BuildingBlocks.Web.csproj" />
     <ProjectReference Include="..\..\Modules\Identity\Noor.Modules.Identity.Endpoints\Noor.Modules.Identity.Endpoints.csproj" />
+    <ProjectReference Include="..\..\Modules\Tafsir\Noor.Modules.Tafsir.Endpoints\Noor.Modules.Tafsir.Endpoints.csproj" />
   </ItemGroup>
 </Project>

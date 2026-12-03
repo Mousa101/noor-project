@@ -62,6 +62,15 @@ export function MushafReaderScreen() {
   const toggleBookmark = useQuran(s => s.toggleBookmarkPage);
   const cycleFont = useQuran(s => s.cycleFont);
 
+  const pager = useRef<FlatList<number>>(null);
+  // Other screens (Tafsir, Tasmee', audio) reopen the reader at a verse: follow the new page and selection.
+  useEffect(() => {
+    const target = Math.min(PAGE_COUNT, Math.max(1, params.page));
+    setPage(target);
+    setSelected(params.verseId ?? null);
+    pager.current?.scrollToIndex({ index: target - 1, animated: false });
+  }, [params.page, params.verseId]);
+
   const first = pageVerses(page)[0];
   const firstKey = verseKey(first);
 
@@ -136,6 +145,7 @@ export function MushafReaderScreen() {
       </View>
 
       <FlatList
+        ref={pager}
         data={PAGES}
         keyExtractor={p => String(p)}
         horizontal
@@ -168,7 +178,16 @@ export function MushafReaderScreen() {
         />
       </View>
 
-      <VerseSheet verseId={selected} visible={sheetOpen} onClose={() => setSheetOpen(false)} onToast={showToast} />
+      <VerseSheet
+        verseId={selected}
+        visible={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+        onToast={showToast}
+        onTafsir={id => {
+          setSheetOpen(false);
+          navigation.navigate('Tafsir', { verseId: id });
+        }}
+      />
 
       {toast && (
         <View style={[styles.toast, { backgroundColor: colors.primary }]} testID="mushaf-toast">
@@ -328,11 +347,13 @@ function VerseSheet({
   visible,
   onClose,
   onToast,
+  onTafsir,
 }: {
   verseId: number | null;
   visible: boolean;
   onClose: () => void;
   onToast: (message: string) => void;
+  onTafsir: (verseId: number) => void;
 }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -377,6 +398,17 @@ function VerseSheet({
           </Pressable>
         </View>
         <View style={styles.sheetActions}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => onTafsir(verseId)}
+            style={[styles.sheetAction, { backgroundColor: colors.surfaceContainerLow }]}
+            testID="verse-tafsir"
+          >
+            <Icon name="menu_book" size={24} color={colors.primary} />
+            <AppText variant="labelMd" color={colors.primary}>
+              {t('tafsir.action')}
+            </AppText>
+          </Pressable>
           <Pressable
             accessibilityRole="button"
             onPress={() => onToast(toggleSaved(verseId) ? t('quran.verseSaved') : t('quran.verseUnsaved'))}

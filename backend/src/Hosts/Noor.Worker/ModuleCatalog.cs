@@ -1,5 +1,6 @@
 using Noor.BuildingBlocks.Infrastructure.Modules;
 using Noor.Modules.Identity.Endpoints;
+using Noor.Modules.Tafsir.Endpoints;
 
 namespace Noor.Worker;
 
@@ -12,5 +13,6 @@ public static class ModuleCatalog
     public static IReadOnlyList<IModule> All { get; } =
     [
         new IdentityModule(),
+        new TafsirModule(),
     ];
 }

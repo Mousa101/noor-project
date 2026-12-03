@@ -1,7 +1,9 @@
 package app.noor.mobile
 
+import app.noor.mobile.clipboard.NoorClipboardModule
 import app.noor.mobile.compass.NoorCompassModule
 import app.noor.mobile.sound.NoorSoundModule
+import app.noor.mobile.specs.NativeNoorClipboardSpec
 import app.noor.mobile.specs.NativeNoorCompassSpec
 import app.noor.mobile.specs.NativeNoorSoundSpec
 import com.facebook.react.BaseReactPackage
@@ -17,11 +19,12 @@ class NoorPackage : BaseReactPackage() {
     when (name) {
       NativeNoorCompassSpec.NAME -> NoorCompassModule(reactContext)
       NativeNoorSoundSpec.NAME -> NoorSoundModule(reactContext)
+      NativeNoorClipboardSpec.NAME -> NoorClipboardModule(reactContext)
       else -> null
     }
 
   override fun getReactModuleInfoProvider() = ReactModuleInfoProvider {
-    listOf(NativeNoorCompassSpec.NAME, NativeNoorSoundSpec.NAME).associateWith { name ->
+    listOf(NativeNoorCompassSpec.NAME, NativeNoorSoundSpec.NAME, NativeNoorClipboardSpec.NAME).associateWith { name ->
       ReactModuleInfo(
         name,
         name,

@@ -23,6 +23,8 @@ export type RootStackParamList = {
   AdhkarReader: { wird: 'morning' | 'evening' };
   /** Screen 06, the Mushaf reader, opened at a Madani page (and optionally a selected verse). */
   MushafReader: { page: number; verseId?: number };
+  /** Screen 09, Tafsir for one verse (frozen VerseId, 1–6236). */
+  Tafsir: { verseId: number };
   /** Screen 14, Hisn al-Muslim index. */
   HisnIndex: undefined;
   /** Screen 13: one Hisn al-Muslim chapter, or a daily category's chapters (with its title) from 10. */

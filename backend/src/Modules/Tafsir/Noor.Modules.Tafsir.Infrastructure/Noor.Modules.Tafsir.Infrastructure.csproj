@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Noor.BuildingBlocks.Infrastructure\Noor.BuildingBlocks.Infrastructure.csproj" />
+    <ProjectReference Include="..\Noor.Modules.Tafsir.Application\Noor.Modules.Tafsir.Application.csproj" />
+    <!-- The same dependency-free validator as the noor-content CLI (ADR-025): packages are re-validated before import. -->
+    <ProjectReference Include="..\..\..\..\..\tools\content-import\src\Noor.ContentImport\Noor.ContentImport.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Noor.BuildingBlocks.Web\Noor.BuildingBlocks.Web.csproj" />
+    <ProjectReference Include="..\Noor.Modules.Tafsir.Infrastructure\Noor.Modules.Tafsir.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
