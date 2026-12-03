@@ -30,6 +30,8 @@ import {
   verseText,
 } from './quranData';
 import { MUSHAF_FONT_STEPS, useQuran } from './quranStore';
+import { currentRecordingId, useAudio } from '../audio/audioStore';
+import { playSurah } from '../audio/playerController';
 
 const num = (n: number) => arabicDigits(String(n));
 const PAGES = Array.from({ length: PAGE_COUNT }, (_, i) => i + 1);
@@ -186,6 +188,17 @@ export function MushafReaderScreen() {
         onTafsir={id => {
           setSheetOpen(false);
           navigation.navigate('Tafsir', { verseId: id });
+        }}
+        onListen={id => {
+          setSheetOpen(false);
+          const recordingId = currentRecordingId(useAudio.getState());
+          if (!recordingId) {
+            navigation.navigate('Reciters');
+            return;
+          }
+          const { surah: s, ayah } = verseKey(id);
+          playSurah(recordingId, s, ayah).catch(() => undefined);
+          navigation.navigate('Player');
         }}
       />
 
@@ -348,12 +361,14 @@ function VerseSheet({
   onClose,
   onToast,
   onTafsir,
+  onListen,
 }: {
   verseId: number | null;
   visible: boolean;
   onClose: () => void;
   onToast: (message: string) => void;
   onTafsir: (verseId: number) => void;
+  onListen: (verseId: number) => void;
 }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -398,6 +413,17 @@ function VerseSheet({
           </Pressable>
         </View>
         <View style={styles.sheetActions}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => onListen(verseId)}
+            style={[styles.sheetAction, { backgroundColor: colors.surfaceContainerLow }]}
+            testID="verse-listen"
+          >
+            <Icon name="play_circle" size={24} color={colors.primary} />
+            <AppText variant="labelMd" color={colors.primary}>
+              {t('audio.listenAction')}
+            </AppText>
+          </Pressable>
           <Pressable
             accessibilityRole="button"
             onPress={() => onTafsir(verseId)}

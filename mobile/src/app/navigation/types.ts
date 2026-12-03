@@ -25,6 +25,12 @@ export type RootStackParamList = {
   MushafReader: { page: number; verseId?: number };
   /** Screen 09, Tafsir for one verse (frozen VerseId, 1–6236). */
   Tafsir: { verseId: number };
+  /** Screen 07, reciters library. */
+  Reciters: undefined;
+  /** Screen 08, the audio player (what is playing now). */
+  Player: undefined;
+  /** Screen 33, Tasmee' hub (ADR-040). */
+  TasmeeHub: undefined;
   /** Screen 14, Hisn al-Muslim index. */
   HisnIndex: undefined;
   /** Screen 13: one Hisn al-Muslim chapter, or a daily category's chapters (with its title) from 10. */
@@ -33,9 +39,12 @@ export type RootStackParamList = {
   Pending: { title: string; phase: 2 | 3 | 4 | 5; designRef: string };
 };
 
+/** The four Quran experiences on screen 04 (القراءة / التفسير / التسميع / الاستماع). */
+export type QuranMode = 'reading' | 'tafsir' | 'tasmee' | 'listening';
+
 export type MainTabParamList = {
   Home: undefined;
-  Quran: undefined;
+  Quran: { mode?: QuranMode } | undefined;
   Shorts: undefined;
   Adhkar: undefined;
   Profile: undefined;

@@ -14,6 +14,8 @@ import { AdhkarReaderScreen } from '../../features/adhkar/AdhkarReaderScreen';
 import { HisnIndexScreen } from '../../features/adhkar/HisnIndexScreen';
 import { MushafReaderScreen } from '../../features/quran/MushafReaderScreen';
 import { TafsirScreen } from '../../features/tafsir/TafsirScreen';
+import { PlayerScreen } from '../../features/audio/PlayerScreen';
+import { RecitersScreen } from '../../features/audio/RecitersScreen';
 import { PendingDesign } from '../../shared/ui/PendingDesign';
 import { PhasePlaceholder } from '../../shared/ui/PhasePlaceholder';
 import { useTranslation } from 'react-i18next';
@@ -102,6 +104,8 @@ export function RootNavigator() {
           <Stack.Screen name="AdhkarReader" component={AdhkarReaderScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="MushafReader" component={MushafReaderScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="Tafsir" component={TafsirScreen} options={{ animation: 'slide_from_left' }} />
+          <Stack.Screen name="Reciters" component={RecitersScreen} options={{ animation: 'slide_from_left' }} />
+          <Stack.Screen name="Player" component={PlayerScreen} options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
           <Stack.Screen name="HisnIndex" component={HisnIndexScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="AdhkarChapter" component={AdhkarChapterScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="Pending" options={({ route }) => ({ headerShown: true, title: route.params.title })}>

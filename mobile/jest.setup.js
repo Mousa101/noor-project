@@ -92,3 +92,64 @@ jest.mock('@notifee/react-native', () => {
     EventType: { UNKNOWN: -1, DISMISSED: 0, PRESS: 1, ACTION_PRESS: 2, DELIVERED: 3 },
   };
 });
+
+// react-native-track-player (ADR-039): an in-memory queue so the player controller can be tested without native code.
+jest.mock('react-native-track-player', () => {
+  const state = { queue: [], index: undefined, playing: false, rate: 1, position: 0 };
+  const listeners = {};
+  const api = {
+    __state: state,
+    __reset: () => Object.assign(state, { queue: [], index: undefined, playing: false, rate: 1, position: 0 }),
+    setupPlayer: jest.fn(async () => {}),
+    updateOptions: jest.fn(async () => {}),
+    registerPlaybackService: jest.fn(),
+    addEventListener: jest.fn((event, fn) => {
+      listeners[event] = fn;
+      return { remove: jest.fn() };
+    }),
+    reset: jest.fn(async () => Object.assign(state, { queue: [], index: undefined, playing: false })),
+    add: jest.fn(async tracks => {
+      state.queue.push(...tracks);
+    }),
+    skip: jest.fn(async (index, position = 0) => {
+      state.index = index;
+      state.position = position;
+    }),
+    skipToNext: jest.fn(async () => {}),
+    skipToPrevious: jest.fn(async () => {}),
+    play: jest.fn(async () => {
+      state.playing = true;
+    }),
+    pause: jest.fn(async () => {
+      state.playing = false;
+    }),
+    seekBy: jest.fn(async s => {
+      state.position += s;
+    }),
+    seekTo: jest.fn(async s => {
+      state.position = s;
+    }),
+    setRate: jest.fn(async r => {
+      state.rate = r;
+    }),
+    getQueue: jest.fn(async () => state.queue),
+  };
+  return {
+    __esModule: true,
+    default: api,
+    Event: {
+      RemotePlay: 'remote-play',
+      RemotePause: 'remote-pause',
+      RemoteNext: 'remote-next',
+      RemotePrevious: 'remote-previous',
+      RemoteSeek: 'remote-seek',
+      PlaybackActiveTrackChanged: 'playback-active-track-changed',
+      PlaybackQueueEnded: 'playback-queue-ended',
+    },
+    Capability: { Play: 0, Pause: 1, SkipToNext: 2, SkipToPrevious: 3, SeekTo: 4 },
+    AppKilledPlaybackBehavior: { StopPlaybackAndRemoveNotification: 'stop-playback-and-remove-notification' },
+    useActiveTrack: () => (state.index === undefined ? undefined : state.queue[state.index]),
+    useIsPlaying: () => ({ playing: state.playing, bufferingDuringPlay: false }),
+    useProgress: () => ({ position: state.position, duration: 30, buffered: 30 }),
+  };
+});

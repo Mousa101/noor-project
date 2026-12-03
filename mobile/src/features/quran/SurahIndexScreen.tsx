@@ -1,15 +1,20 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, Image, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { type RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { fonts, radii, spacing } from '../../app/theme/tokens';
 import { useTheme } from '../../app/theme/ThemeProvider';
 import { AppText } from '../../shared/ui/AppText';
 import { Icon } from '../../shared/ui/Icon';
+import type { MainTabParamList, QuranMode } from '../../app/navigation/types';
+import { featureFlags } from '../../shared/config/config';
 import { countForm } from '../adhkar/adhkarData';
+import { currentRecordingId, useAudio } from '../audio/audioStore';
+import { playSurah } from '../audio/playerController';
+import { reciter as findReciter } from '../audio/reciters';
 import { arabicDigits } from '../home/homeModel';
-import { type Surah, searchSurahs, surah, surahStartPage, surahs, verseKey } from './quranData';
+import { type Surah, searchSurahs, surah, surahStartPage, surahs, verseIdOf, verseKey } from './quranData';
 import { type ReadingEntry, daysAgo, useQuran } from './quranStore';
 
 type Filter = 'all' | 'makki' | 'madani' | 'favourites' | 'recent';
@@ -50,6 +55,33 @@ export function SurahIndexScreen() {
     }
   }, [query, filter, favourites, history]);
 
+  const routeMode = useRoute<RouteProp<MainTabParamList, 'Quran'>>().params?.mode;
+  const [mode, setMode] = useState<QuranMode>(routeMode ?? 'reading');
+  useEffect(() => {
+    if (routeMode) {
+      setMode(routeMode);
+    }
+  }, [routeMode]);
+  const reciterId = useAudio(s => s.reciterId);
+  const recordingId = useAudio(s => currentRecordingId(s));
+  const listen = useCallback(
+    (surahNumber: number) => {
+      if (!recordingId) {
+        navigation.navigate('Reciters');
+        return;
+      }
+      playSurah(recordingId, surahNumber).catch(() => undefined);
+      navigation.navigate('Player');
+    },
+    [navigation, recordingId],
+  );
+  const modes: { key: QuranMode; label: string; icon: 'menu_book' | 'format_quote' | 'mic' | 'headphones' }[] = [
+    { key: 'reading', label: t('quran.modeReading'), icon: 'menu_book' },
+    { key: 'tafsir', label: t('quran.modeTafsir'), icon: 'format_quote' },
+    ...(featureFlags.tasmee ? [{ key: 'tasmee' as const, label: t('quran.modeTasmee'), icon: 'mic' as const }] : []),
+    { key: 'listening', label: t('quran.modeListening'), icon: 'headphones' },
+  ];
+
   const open = useCallback(
     (page: number, verseId?: number) => navigation.navigate('MushafReader', { page, verseId }),
     [navigation],
@@ -65,6 +97,42 @@ export function SurahIndexScreen() {
 
   const header = (
     <View style={styles.gapMd}>
+      <View style={[styles.segments, { backgroundColor: colors.surfaceContainerLow }]}>
+        {modes.map(m => {
+          const active = m.key === mode;
+          return (
+            <Pressable
+              key={m.key}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: active }}
+              onPress={() => (m.key === 'tasmee' ? navigation.navigate('TasmeeHub') : setMode(m.key))}
+              style={[styles.segment, active && { backgroundColor: colors.surfaceContainerLowest }]}
+              testID={`quran-mode-${m.key}`}
+            >
+              <Icon name={m.icon} size={18} color={active ? colors.primary : colors.onSurfaceVariant} />
+              <AppText variant="labelMd" color={active ? colors.primary : colors.onSurfaceVariant}>
+                {m.label}
+              </AppText>
+            </Pressable>
+          );
+        })}
+      </View>
+      {mode === 'listening' && (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => navigation.navigate('Reciters')}
+          style={[styles.reciterBar, { backgroundColor: colors.primary }]}
+          testID="quran-reciter-bar"
+        >
+          <Icon name="headphones" size={20} color={colors.tertiaryFixed} />
+          <AppText variant="bodyMd" color={colors.onPrimary} style={styles.shrink} numberOfLines={1}>
+            {t('audio.reciterLabel', { name: findReciter(reciterId)?.nameArabic ?? '' })}
+          </AppText>
+          <AppText variant="labelMd" color={colors.tertiaryFixed}>
+            {t('audio.changeReciter')}
+          </AppText>
+        </Pressable>
+      )}
       <View style={[styles.search, { backgroundColor: colors.surfaceContainerLow }]}>
         <Icon name="search" size={22} color={colors.onSurfaceVariant} />
         <TextInput
@@ -175,7 +243,19 @@ export function SurahIndexScreen() {
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
         initialNumToRender={12}
-        renderItem={({ item }) => <SurahRow surah={item} onPress={() => open(surahStartPage(item.number))} />}
+        renderItem={({ item }) => (
+          <SurahRow
+            surah={item}
+            onPress={() =>
+              mode === 'tafsir'
+                ? navigation.navigate('Tafsir', { verseId: verseIdOf(item.number, 1) })
+                : mode === 'listening'
+                  ? listen(item.number)
+                  : open(surahStartPage(item.number))
+            }
+            onPlay={mode === 'listening' ? () => listen(item.number) : undefined}
+          />
+        )}
         ListEmptyComponent={
           query.trim() !== '' ? (
             <View style={styles.empty} testID="surah-empty">
@@ -216,7 +296,7 @@ function useAyahCount() {
   return (n: number) => t(`quran.ayah${countForm(n, { one: 'One', two: 'Two', few: 'Few', many: 'Many' })}`, { n: num(n) });
 }
 
-function SurahRow({ surah: s, onPress }: { surah: Surah; onPress: () => void }) {
+function SurahRow({ surah: s, onPress, onPlay }: { surah: Surah; onPress: () => void; onPlay?: () => void }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const favourite = useQuran(st => st.favouriteSurahs.includes(s.number));
@@ -261,6 +341,18 @@ function SurahRow({ surah: s, onPress }: { surah: Surah; onPress: () => void }) 
       >
         <Icon name="bookmark" size={22} filled={favourite} color={favourite ? colors.tertiaryFixedDim : colors.outlineVariant} />
       </Pressable>
+      {onPlay && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('audio.playA11y')}
+          onPress={onPlay}
+          hitSlop={8}
+          style={[styles.playRow, { backgroundColor: colors.primary }]}
+          testID={`surah-play-${s.number}`}
+        >
+          <Icon name="play_arrow" size={20} color={colors.onPrimary} />
+        </Pressable>
+      )}
     </Pressable>
   );
 }
@@ -334,6 +426,10 @@ const styles = StyleSheet.create({
   },
   searchInput: { flex: 1, fontFamily: fonts.ui, fontSize: 14, textAlign: 'right', paddingVertical: 0 },
   chips: { gap: spacing.sm },
+  segments: { flexDirection: 'row', borderRadius: radii.full, padding: 4, gap: 4 },
+  segment: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, borderRadius: radii.full, height: 40 },
+  reciterBar: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, borderRadius: radii.lg, paddingHorizontal: spacing.md, height: 52 },
+  playRow: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   chip: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, borderRadius: radii.full, paddingHorizontal: spacing.md, height: 40 },
   pill: { borderRadius: radii.full, paddingHorizontal: spacing.sm + 2, paddingVertical: 2 },
   recentRow: { gap: spacing.md },
