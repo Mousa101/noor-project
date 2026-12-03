@@ -1,6 +1,6 @@
 # Implementation Status — NOOR
 
-Updated 2026-12-03 · Current phase: **Phase 3 groundwork (Phase 2 waits for Quran data import)**
+Updated 2026-12-03 · Current phase: **Phase 2 (Quran) and Phase 3 (Adhkar/Prayer) in progress**
 Rule: update this file whenever a task starts, is blocked or completes.
 
 ## Phase summary
@@ -8,7 +8,7 @@ Rule: update this file whenever a task starts, is blocked or completes.
 |---|---|---|
 | 0 Discovery & documentation | ✅ Done, approved 2026-11-26 | See below |
 | 1 Foundations | ✅ Done 2026-11-27 | P1-T1 to P1-T5 done; exit criteria met, all four CI workflows green on GitHub |
-| 2 Quran / Mushaf / Tafsir / Audio | ⏳ Not started | Blocked by D-02, D-12, D-13, D-15 |
+| 2 Quran / Mushaf / Tafsir / Audio | 🔄 In progress | P2-T1 Quran text + surah index (04) + page reader (06, interim) done. Still blocked: Mushaf line layout and KFGQPC font terms (ADR-027), tajweed source, D-13 (tafsir), D-15 (recitation), M11/M12 designs |
 | 3 Adhkar / Prayer / Qibla / Tasbeeh | 🔄 In progress | P3-T1 prayer engine, P3-T2 location onboarding, P3-T3 adhan notifications, P3-T4 Home (prayer part), P3-T5 Qibla compass, P3-T6 Tasbeeh and P3-T7 Adhkar (D-16 → ADR-036) done. Still open: adhkar reminders (15), D-15 (adhan audio rights), picker design (M14) |
 | 4 Accounts & sync | ⏳ Not started | Needs designs M5–M10 |
 | 5 Shorts & moderation | ⏳ Not started | Needs designs M1–M4 + admin moderation screens; D-01, D-03, D-05 |
@@ -34,6 +34,11 @@ Rule: update this file whenever a task starts, is blocked or completes.
 | P1-T4 Admin shell | ✅ Done, browser-verified | Vite + React 19 + Ant Design 6 (RTL, Arabic). Two-step sign-in (password → authenticator enrolment with QR / code verify), in-memory access token, HttpOnly cookie refresh with CSRF header, single-flight refresh, permission-filtered navigation (12 sections; Phase 5–6 sections open a "pending design" page), dashboard showing roles and permissions. **11/11 Vitest tests** (incl. permission catalogue = backend `Permissions.cs`), oxlint and `tsc -b` clean, production build OK. Verified in Chrome against the real API: bootstrap Super Admin, TOTP enrolment, reload-restore via cookie, sign-out revokes the session. No admin designs exist yet (UI_MAPPING §5.1). |
 | P1-T5 Content-import skeleton | ✅ Done | `tools/content-import`: standalone .NET 10 solution. Package format v1 (`FORMAT.md`, ADR-025): `manifest.json` + `data/`, per-file SHA-256 and size, package SHA-256 = SHA-256 of the manifest bytes. Dependency-free validator library (strict manifest schema, path safety, no links or unlisted files, strict UTF-8 without BOM, stable rule codes PKG001–PKG012/QRN001–QRN011, fail-closed for kinds without rules) and `noor-content` CLI (`seal`, `validate [--json]`, `inspect`; exit 0/1/2). `QuranText` rules: 114 surahs, ayah counts sum to 6236, VerseId 1–6236 in order, verse keys consistent with the surah table, text checks without normalisation; no Quranic data in the validator. **87/87 tests pass** on synthetic placeholder fixtures; warnings-as-errors build clean; CLI smoke-tested. CI workflow `content-import.yml`. **No Quran data committed** (D-02); `tools/content-import/packages/` is git-ignored. Not covered by an automated test: symbolic-link rejection (creating links on Windows needs extra privileges). |
 | Phase 1 exit check | ✅ Done 2026-11-27 | Repo pushed; first GitHub CI runs found two problems, both fixed: `mobile/android/gradlew` lacked the executable bit, and the Super Admin bootstrap integration test depended on test order. backend, mobile, admin and content-import workflows all green. All workflows also accept manual runs (`workflow_dispatch`). P1-T5 debug build installed on the physical phone. |
+
+## Phase 2 log
+| Task | Status | Result |
+|---|---|---|
+| P2-T1 Quran text, surah index (04), reader (06) | ✅ Done (device check pending) | **Tanzil Uthmani imported (ADR-037)** via `tools/quran` and `noor-content` (new optional `divisions`/`notice` roles, QRN012–QRN013; 5 new tests, 104 total); real package VALID, 6236 verses byte-identical to Tanzil, SHA-256 `d863b022…f4f8`, Tanzil's copyright notice carried in the package and the app. Quran tab (04) replaces its placeholder: search by Arabic/transliterated name or number, all/Makki/Madani/favourites/recent chips with real counts (114/86/28), "تابع تلاوتك" from the reading history, Mushaf-order list (type, ayat, start page), empty state. Reader (06): one Madani page per swipe (604), header surah/juz/hizb, page frame, surah header card and basmala line, verses with ayah medallions, tap a verse for "الآية المحددة" (save, share with attribution), page bookmark, text size. On the device (`noor.quran.v1`). 12 new tests (156 mobile total), lint and types clean. **Interim:** flowing text in Amiri, not the printed line layout. **Hidden:** tajweed, tafsir, audio, Tasmee', segments. **Not built:** 05, 07, 08, 09, 25, 43; M11 sheets. Open before release: two-person approval, scholarly review (R-01). |
 
 ## Phase 3 log
 | Task | Status | Result |

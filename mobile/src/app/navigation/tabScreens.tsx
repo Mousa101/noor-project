@@ -13,10 +13,7 @@ import { PhasePlaceholder } from '../../shared/ui/PhasePlaceholder';
 
 export { HomeScreen as HomeTab } from '../../features/home/HomeScreen';
 
-export function QuranTab() {
-  const { t } = useTranslation();
-  return <PhasePlaceholder title={t('tabs.quran')} phase={2} designRef="04-surah-index" />;
-}
+export { SurahIndexScreen as QuranTab } from '../../features/quran/SurahIndexScreen';
 
 export function ShortsTab() {
   const { t } = useTranslation();

@@ -182,4 +182,50 @@ public sealed class QuranTextRulesTests
 
         package.Validate().IsValid.ShouldBeTrue();
     }
+
+    // Synthetic divisions: increasing placeholder starts with the frozen counts, not real juz/page boundaries.
+    private static string Starts(int count, int step) => "[" + string.Join(",", Enumerable.Range(0, count).Select(i => 1 + (i * step))) + "]";
+
+    private static SyntheticPackage WithExtras(string? divisions, string notice = "Synthetic notice\n")
+    {
+        var package = SyntheticPackage.QuranText(seal: false);
+        package.WriteData("data/divisions.json", divisions ?? $$"""{"juz":{{Starts(30, 200)}},"hizbQuarters":{{Starts(240, 25)}},"pages":{{Starts(604, 10)}},"sajdas":[{"verseId":100,"type":"Recommended"},{"verseId":200,"type":"Obligatory"}]}""" + "\n");
+        package.WriteData("data/NOTICE.txt", notice);
+        package.WriteManifest("QuranText", "\"Hafs\"",
+        [
+            ("surahs", SyntheticPackage.SurahsPath),
+            ("verses", SyntheticPackage.VersesPath),
+            ("divisions", "data/divisions.json"),
+            ("notice", "data/NOTICE.txt"),
+        ]);
+        package.Seal();
+        return package;
+    }
+
+    [Fact]
+    public void Divisions_and_notice_roles_are_accepted()
+    {
+        using var package = WithExtras(null);
+
+        package.Validate().Issues.ShouldBeEmpty();
+    }
+
+    [Theory]
+    [InlineData("""{"juz":[1,2],"hizbQuarters":[1],"pages":[1],"sajdas":[]}""")]
+    [InlineData("""{"juz":[2],"hizbQuarters":[1],"pages":[1],"sajdas":[{"verseId":1,"type":"Recommended"}]}""")]
+    [InlineData("""{"juz":[],"hizbQuarters":[],"pages":[],"sajdas":[{"verseId":1,"type":"Sometimes"}]}""")]
+    public void Bad_divisions_are_QRN012(string divisions)
+    {
+        using var package = WithExtras(divisions + "\n");
+
+        ErrorCodes(package.Validate()).ShouldBe([IssueCodes.Divisions]);
+    }
+
+    [Fact]
+    public void Empty_notice_is_QRN013()
+    {
+        using var package = WithExtras(null, notice: "  \n");
+
+        ErrorCodes(package.Validate()).ShouldBe([IssueCodes.NoticeEmpty]);
+    }
 }

@@ -21,6 +21,8 @@ export type RootStackParamList = {
   Tasbeeh: undefined;
   /** Screens 12 (morning) and 11 (evening): the wird reader. */
   AdhkarReader: { wird: 'morning' | 'evening' };
+  /** Screen 06, the Mushaf reader, opened at a Madani page (and optionally a selected verse). */
+  MushafReader: { page: number; verseId?: number };
   /** Screen 14, Hisn al-Muslim index. */
   HisnIndex: undefined;
   /** Screen 13: one Hisn al-Muslim chapter, or a daily category's chapters (with its title) from 10. */

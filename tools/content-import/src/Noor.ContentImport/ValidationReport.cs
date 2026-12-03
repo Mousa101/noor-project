@@ -64,6 +64,8 @@ public static class IssueCodes
     public const string VerseKeyMismatch = "QRN008";
     public const string FileRoles = "QRN009";
     public const string VerseText = "QRN011";
+    public const string Divisions = "QRN012";
+    public const string NoticeEmpty = "QRN013";
 
     // Adhkar
     public const string AdhkarFileRoles = "ADH001";

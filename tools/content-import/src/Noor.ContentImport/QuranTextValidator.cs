@@ -15,6 +15,13 @@ internal sealed class QuranTextValidator : IKindValidator
     public const int ExpectedVerses = 6236;
     public const string SurahsRole = "surahs";
     public const string VersesRole = "verses";
+    public const string DivisionsRole = "divisions";
+    public const string NoticeRole = "notice";
+
+    // Frozen totals of the Madani Mushaf (Hafs) divisions.
+    public const int ExpectedJuz = 30;
+    public const int ExpectedHizbQuarters = 240;
+    public const int ExpectedPages = 604;
 
     public ContentKind Kind => ContentKind.QuranText;
 
@@ -27,16 +34,94 @@ internal sealed class QuranTextValidator : IKindValidator
         }
 
         var byRole = package.Manifest.Files.ToDictionary(f => f.Role, StringComparer.Ordinal);
-        var unexpected = byRole.Keys.Where(r => r is not SurahsRole and not VersesRole).ToList();
+        var unexpected = byRole.Keys.Where(r => r is not SurahsRole and not VersesRole and not DivisionsRole and not NoticeRole).ToList();
         if (!byRole.TryGetValue(SurahsRole, out var surahsFile) || !byRole.TryGetValue(VersesRole, out var versesFile) || unexpected.Count > 0)
         {
             var extra = unexpected.Count > 0 ? $" Unexpected roles: {string.Join(", ", unexpected)}." : string.Empty;
-            issues.Error(IssueCodes.FileRoles, $"QuranText needs exactly the roles \"{SurahsRole}\" and \"{VersesRole}\".{extra}", PackageManifest.FileName);
+            issues.Error(IssueCodes.FileRoles, $"QuranText needs the roles \"{SurahsRole}\" and \"{VersesRole}\" (optional: \"{DivisionsRole}\", \"{NoticeRole}\").{extra}", PackageManifest.FileName);
             return;
         }
 
         var expectedKeys = CheckSurahs(package.FullPath(surahsFile), surahsFile.Path, issues);
         CheckVerses(package.FullPath(versesFile), versesFile.Path, expectedKeys, issues);
+
+        if (byRole.TryGetValue(DivisionsRole, out var divisionsFile))
+        {
+            CheckDivisions(package.FullPath(divisionsFile), divisionsFile.Path, issues);
+        }
+
+        if (byRole.TryGetValue(NoticeRole, out var noticeFile) && string.IsNullOrWhiteSpace(File.ReadAllText(package.FullPath(noticeFile), Encoding.UTF8)))
+        {
+            issues.Error(IssueCodes.NoticeEmpty, "The notice file (the source's copyright/licence text) is empty.", noticeFile.Path);
+        }
+    }
+
+    /// <summary>
+    /// Juz, hizb-quarter and page starts as VerseIds (strictly increasing, starting at verse 1), and the sajda verses.
+    /// Only the frozen counts and the ordering are checked; the boundaries themselves come from the source.
+    /// </summary>
+    private static void CheckDivisions(string fullPath, string path, IssueCollector issues)
+    {
+        DivisionsRecord? d;
+        try
+        {
+            d = JsonSerializer.Deserialize<DivisionsRecord>(File.ReadAllBytes(fullPath), PackageJson.Options);
+        }
+        catch (JsonException ex)
+        {
+            issues.Error(IssueCodes.Divisions, $"The divisions file does not match the schema: {ex.Message}", path);
+            return;
+        }
+
+        if (d is null)
+        {
+            issues.Error(IssueCodes.Divisions, "The divisions file must be an object.", path);
+            return;
+        }
+
+        CheckStarts(d.Juz, "juz", ExpectedJuz, path, issues);
+        CheckStarts(d.HizbQuarters, "hizbQuarters", ExpectedHizbQuarters, path, issues);
+        CheckStarts(d.Pages, "pages", ExpectedPages, path, issues);
+
+        var last = 0;
+        foreach (var s in d.Sajdas)
+        {
+            if (s is null || s.VerseId <= last || s.VerseId > ExpectedVerses)
+            {
+                issues.Error(IssueCodes.Divisions, "sajdas must list VerseIds in increasing order within 1–6236.", path);
+                return;
+            }
+
+            last = s.VerseId;
+        }
+
+        if (d.Sajdas.Count == 0)
+        {
+            issues.Error(IssueCodes.Divisions, "sajdas is empty.", path);
+        }
+    }
+
+    private static void CheckStarts(List<int> starts, string field, int expected, string path, IssueCollector issues)
+    {
+        if (starts.Count != expected)
+        {
+            issues.Error(IssueCodes.Divisions, $"{field} has {Count(starts.Count)} entries; expected {Count(expected)}.", path);
+            return;
+        }
+
+        if (starts[0] != 1)
+        {
+            issues.Error(IssueCodes.Divisions, $"{field} must start at VerseId 1.", path);
+        }
+
+        for (var i = 1; i < starts.Count; i++)
+        {
+            if (starts[i] <= starts[i - 1] || starts[i] > ExpectedVerses)
+            {
+                issues.Error(IssueCodes.Divisions, $"{field}[{Count(i)}] = {Count(starts[i])} is not increasing within 1–{ExpectedVerses}.", path);
+                return;
+            }
+        }
     }
 
     /// <summary>Returns the expected (surah, ayah) for each VerseId, or null if the surah table is unusable.</summary>
@@ -219,6 +304,27 @@ internal sealed class QuranTextValidator : IKindValidator
         public required RevelationType RevelationType { get; init; }
         public int? RevelationOrder { get; init; }
         public required int AyahCount { get; init; }
+    }
+
+    internal enum SajdaType
+    {
+        Recommended,
+        Obligatory,
+    }
+
+    internal sealed record SajdaRecord
+    {
+        public required int VerseId { get; init; }
+        public required SajdaType Type { get; init; }
+    }
+
+    /// <summary><c>divisions.json</c>: start VerseIds of each juz, hizb quarter and Mushaf page, and the sajda verses.</summary>
+    internal sealed record DivisionsRecord
+    {
+        public required List<int> Juz { get; init; }
+        public required List<int> HizbQuarters { get; init; }
+        public required List<int> Pages { get; init; }
+        public required List<SajdaRecord> Sajdas { get; init; }
     }
 
     /// <summary>One line of <c>verses.jsonl</c>. Field names follow <c>quran.Verses</c>.</summary>

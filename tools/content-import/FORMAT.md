@@ -67,7 +67,7 @@ Parsing is strict: unknown properties, missing required properties, `null` in a 
 ## 4. Kind rules
 
 ### 4.1 `QuranText` (Hafs)
-Exactly two files, by role:
+Two required files, by role, and two optional ones (§4.1.1):
 
 **`surahs`**: a JSON array of 114 objects, in order (fields follow `quran.Surahs`):
 
@@ -95,7 +95,17 @@ Exactly two files, by role:
 
 The validator holds **no Quranic data of its own**. It checks the frozen totals (114 surahs, 6236 verses) and the package's internal consistency. It does not check that the text is correct. Correctness comes from the verified source (D-02), the two-person approval and the scholarly review (R-01).
 
-Juz/hizb/rub/sajda, words, Mushaf layout and tajweed are separate roles or kinds, added with their own rules in Phase 2.
+#### 4.1.1 Optional roles
+**`divisions`** (JSON object): start VerseIds of the Madani Mushaf divisions and the sajda verses.
+
+```json
+{"juz":[1,149,…],"hizbQuarters":[1,33,…],"pages":[1,8,…],"sajdas":[{"verseId":1160,"type":"Recommended"},…]}
+```
+`juz` has 30 entries, `hizbQuarters` 240, `pages` 604; each starts at 1 and increases strictly within 1–6236. `sajdas` is non-empty, increasing, `type` `Recommended` or `Obligatory`. Errors: QRN012.
+
+**`notice`** (text): the source's copyright and licence text, verbatim, where the licence requires it to travel with derived files (Tanzil). Must not be empty (QRN013).
+
+Words, Mushaf line layout and tajweed are separate roles or kinds, added with their own rules when their sources are chosen.
 
 ### 4.2 `Adhkar`
 Exactly two files, by role. The validator checks structure only; it holds no adhkar text and never judges wording, sources or grading.
@@ -152,8 +162,10 @@ Codes are stable: never renumber or reuse one. Errors make a package invalid; wa
 | QRN006 | Verse line count is not 6236 |
 | QRN007 | `verseId` out of sequence |
 | QRN008 | `surah:ayah` disagrees with the surah table |
-| QRN009 | QuranText file roles are not exactly `surahs` + `verses` |
+| QRN009 | QuranText roles missing `surahs`/`verses`, or a role other than those and `divisions`/`notice` |
 | QRN011 | Invalid verse text |
+| QRN012 | Invalid `divisions` (counts, order, range, sajda type) |
+| QRN013 | Empty `notice` file |
 | ADH001 | Adhkar file roles are not exactly `chapters` + `items` |
 | ADH002 | Malformed record (chapter table or item line), or CR line endings |
 | ADH003 | Invalid chapter field (`id`, `sortOrder`, `title`, `audioUrl`) |
