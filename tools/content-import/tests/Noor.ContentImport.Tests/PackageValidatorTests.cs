@@ -218,7 +218,6 @@ public sealed class PackageValidatorTests
     }
 
     [Theory]
-    [InlineData(ContentKind.Tafsir)]
     [InlineData(ContentKind.Mushaf)]
     [InlineData(ContentKind.Timings)]
     [InlineData(ContentKind.Translation)]

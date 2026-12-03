@@ -2,7 +2,7 @@
 
 NOOR is an Arabic-first Islamic mobile platform: Quran (Mushaf, Tafsir, Audio), Adhkar, Prayer Times, Qibla, Digital Tasbeeh, and moderated "Quran Shorts" from creators. A separate admin web app supports it.
 
-**Current phase: Phase 0 complete (documentation). Implementation has NOT started. Do not write application code until the user approves the first Phase 1 task (see `docs/PROJECT_OVERVIEW.md` §6).**
+**Current phase: Phases 2 (Quran) and 3 (Adhkar/Prayer) in progress; see `docs/IMPLEMENTATION_STATUS.md`.**
 
 ## Read first
 1. `docs/PROJECT_OVERVIEW.md`: index, document ownership, first task
@@ -28,7 +28,7 @@ NOOR/
 | Admin | **Separate React + TypeScript web app** → `/api/admin/v1`. Role- and permission-based. Roles: Super Admin, Content Moderator, Quran Content Manager, Audio Manager, User Manager. |
 | Infra | SQL Server, object storage, CDN, Firebase Cloud Messaging, background media processing (Worker host, Hangfire). |
 | Auth | **Guest Mode is first-class.** Guests have **no server identity**. Registration is optional. Essential Islamic features never require login. |
-| AI Tasmee' | **Postponed (Phase 7).** No AI code, no AI infrastructure. Its designs (screens 33–42) exist but their entry points stay hidden (`tasmee.enabled=false`). |
+| Tasmee' | **Enabled by ADR-040 (2026-12-03, product owner).** Screens 33–42 are built without grading: hidden text with manual reveal, repetition, random test, self-review recording on the device, and **on-device verse reveal** by `tarteel-ai/whisper-base-ar-quran` behind a `RecitationRecognizer` interface. **No tajweed/pronunciation grading or mistake classification** until a validated engine exists (Phase 7). |
 | Shorts | Registered users only may publish. Every upload goes through **validation, then pending moderation**. Only **approved/published** videos are public. Videos live in **object storage, never SQL Server**. Creators receive rejection reasons; reports, copyright claims and appeals are supported. |
 
 **Guest can:** read Quran, listen, Tafsir, Adhkar, prayer times, Qibla, Tasbeeh, watch published Shorts, local bookmarks/progress/preferences.

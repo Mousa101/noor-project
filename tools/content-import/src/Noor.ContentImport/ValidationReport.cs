@@ -77,4 +77,13 @@ public static class IssueCodes
     public const string AdhkarItemText = "ADH007";
     public const string AdhkarEmptyChapter = "ADH008";
     public const string AdhkarPaddedText = "ADH009";
+
+    // Tafsir
+    public const string TafsirFileRoles = "TFS001";
+    public const string TafsirRecordMalformed = "TFS002";
+    public const string TafsirBookField = "TFS003";
+    public const string TafsirRange = "TFS004";
+    public const string TafsirOrder = "TFS005";
+    public const string TafsirText = "TFS006";
+    public const string TafsirCoverage = "TFS007";
 }
