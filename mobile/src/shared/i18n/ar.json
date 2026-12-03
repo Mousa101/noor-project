@@ -260,5 +260,160 @@
   "common": {
     "back": "الرجوع",
     "account": "حسابي"
+  },
+  "adhkar": {
+    "title": "Al Adhkar",
+    "subtitle": "حصن المسلم والذكر اليومي",
+    "remindersA11y": "إعدادات تنبيهات الأذكار",
+    "dayTitle": "ورد الأذكار لليوم",
+    "dayPercent": "{{percent}}% منجز",
+    "statusDone": "مكتملة",
+    "statusNotStarted": "قيد البدء",
+    "statusInProgress": "قيد القراءة",
+    "dayLine": "{{wird}}: {{status}} ({{percent}}٪)",
+    "morning": "أذكار الصباح",
+    "evening": "أذكار المساء",
+    "morningTagline": "بركة ويمن ليومك",
+    "eveningTagline": "سكينة وحفظ لليلتك",
+    "read": "قراءة الورد",
+    "review": "مراجعة الورد",
+    "hisnTitle": "حصن المسلم كاملاً",
+    "hisnBadge": "١٣٠+ باباً",
+    "hisnBody": "الأدعية والأذكار الصحيحة المأثورة من الكتاب والسنّة النبوية المطهرة.",
+    "hisnBrowse": "تصفح الأبواب والأدعية",
+    "tasbeehTitle": "المسبحة الإلكترونية",
+    "tasbeehSubtitle": "الورد الحر المفتوح",
+    "tasbeehGoal": "الهدف اليومي: {{target}} تسبيحة",
+    "tasbeehOpen": "الورد الحر المفتوح",
+    "tasbeehUnit": "تسبيح",
+    "categoriesTitle": "أبواب الأذكار اليومية",
+    "categoriesCount": "{{n}} تصنيفات",
+    "categories": {
+      "sleep": {
+        "title": "أذكار النوم",
+        "subtitle": "سكينة وحصانة ليلية"
+      },
+      "waking": {
+        "title": "أذكار الاستيقاظ",
+        "subtitle": "الحمد لله الذي أحيانا"
+      },
+      "afterPrayer": {
+        "title": "بعد الصلاة",
+        "subtitle": "الأدعية المكتوبة"
+      },
+      "adhanMosque": {
+        "title": "الأذان والمسجد",
+        "subtitle": "إجابة المؤذن والدخول"
+      },
+      "home": {
+        "title": "المنزل والأسرة",
+        "subtitle": "الدخول والخروج والبركة"
+      },
+      "travel": {
+        "title": "السفر والركوب",
+        "subtitle": "دعاء السفر والعودة"
+      },
+      "food": {
+        "title": "الطعام والشراب",
+        "subtitle": "التسمية والشكر بعد الفراغ"
+      },
+      "distress": {
+        "title": "الكرب والاستغفار",
+        "subtitle": "تفريج الهموم وسيد الاستغفار"
+      }
+    },
+    "miscTitle": "أذكار متفرقة ومناسبات",
+    "miscSubtitle": "المرض، المطر، الريح، الرقية الشرعية",
+    "readerMorningTitle": "Morning Adhkar",
+    "readerEveningTitle": "Evening Adhkar",
+    "readerProgress": "الذكر {{index}} من {{total}}",
+    "readerGreetingMorning": "صباح مبارك",
+    "readerGreetingEvening": "مساء مبارك",
+    "fontA11y": "حجم الخط",
+    "bookmarkA11y": "إضافة إلى المفضلة",
+    "repeatRequired": "التكرار المطلوب",
+    "tapToCount": "المَس للتَّسبيح",
+    "repeatDone": "اكتمل التكرار",
+    "tapA11y": "عُدّ. {{current}} من {{repeat}}",
+    "hapticsOn": "اهتزاز مُفعّل",
+    "hapticsOff": "اهتزاز متوقف",
+    "restart": "إعادة البدء",
+    "previous": "الذِّكْرُ السَّابِق",
+    "next": "الذِّكْرُ التَّالِي",
+    "readerIndexMorning": "فهرس أذكار الصباح ({{label}})",
+    "readerIndexEvening": "فهرس أذكار المساء ({{label}})",
+    "indexSheetTitle": "فهرس الأذكار",
+    "indexSheetHint": "انقر للانتقال المباشر لأي ذكر",
+    "close": "إغلاق",
+    "rowDone": "{{times}} • أُنجز",
+    "rowCurrent": "الذكر الحالي • {{times}}",
+    "timesOne": "مرة واحدة",
+    "timesTwo": "مرتان",
+    "timesFew": "{{n}} مرات",
+    "timesMany": "{{n}} مرة",
+    "dhikrOne": "ذكر واحد",
+    "dhikrTwo": "ذكران",
+    "dhikrFew": "{{n}} أذكار",
+    "dhikrMany": "{{n}} ذكراً",
+    "babOne": "باب واحد",
+    "babTwo": "بابان",
+    "babFew": "{{n}} أبواب",
+    "babMany": "{{n}} باباً",
+    "indexTitle": "Hisn Al Muslim",
+    "searchPlaceholder": "ابحث في أبواب حصن المسلم أو نص الدعاء",
+    "chipAll": "الكل",
+    "chipFavourites": "المفضلة",
+    "chipRecent": "المقروءة مؤخراً",
+    "recentTitle": "تمت قراءتها مؤخراً",
+    "recentAll": "السجل كامل",
+    "sectionsTitle": "أبواب حصن المسلم",
+    "sectionsMeta": "{{sections}} أقسام رئيسية • {{chapters}}",
+    "sections": {
+      "dayNight": {
+        "title": "أذكار اليوم والليلة",
+        "subtitle": "الصباح والمساء، النوم والاستيقاظ"
+      },
+      "prayer": {
+        "title": "أحوال الصلاة والمساجد",
+        "subtitle": "الأذان، الاستفتاح، الركوع، السجود، والتشهد"
+      },
+      "hardship": {
+        "title": "الأدعية عند الشدائد والكرب",
+        "subtitle": "الهم والحزن، المرض وعيادة المريض، الديون"
+      },
+      "food": {
+        "title": "أذكار الطعام والضيافة والعطاس",
+        "subtitle": "قبل الطعام والفراغ منه، إفطار الصائم، والضيف"
+      },
+      "travel": {
+        "title": "أذكار السفر والتنقل",
+        "subtitle": "الركوب، السفر، دخول القرى، والرجوع"
+      },
+      "family": {
+        "title": "أذكار المعاملات والأحداث الأسرية",
+        "subtitle": "الزواج، تهنئة المولود، البيع، والمجالس"
+      },
+      "nature": {
+        "title": "أذكار الطبيعة والرياح والأمطار",
+        "subtitle": "الرياح، الرعد، نزول المطر، ورؤية الهلال"
+      },
+      "istighfar": {
+        "title": "الاستغفار والتوبة والتسبيح المطلق",
+        "subtitle": "فضائل الذكر، كفارة الذنوب، وجوامع الدعاء"
+      }
+    },
+    "emptyFavourites": "لم تُضف أي باب إلى المفضلة بعد.",
+    "emptyRecent": "لم تقرأ أي باب بعد.",
+    "noResults": "لا توجد نتائج.",
+    "dailyFromHisn": "وردك اليومي من الحصن",
+    "dailyDoneLine": "أتممت أذكار الصباح والمساء • بارك الله فيك",
+    "detailsTitle": "Dhikr Details",
+    "breadcrumb": "حصن المسلم • {{chapter}}",
+    "repeatSunnah": "التكرار المسنون",
+    "repeatSaid": "يُقال {{times}}",
+    "favouriteAdded": "تمت الإضافة إلى المفضلة بنجاح",
+    "favouriteRemoved": "أُزيل من المفضلة",
+    "favouriteA11y": "المفضلة",
+    "openChapterA11y": "فتح {{chapter}}"
   }
 }

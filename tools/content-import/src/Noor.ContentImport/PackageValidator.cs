@@ -20,7 +20,7 @@ public static partial class PackageValidator
     private static readonly UTF8Encoding StrictUtf8 = new(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true);
 
     private static readonly Dictionary<ContentKind, IKindValidator> KindValidators =
-        new IKindValidator[] { new QuranTextValidator() }.ToDictionary(v => v.Kind);
+        new IKindValidator[] { new QuranTextValidator(), new AdhkarValidator() }.ToDictionary(v => v.Kind);
 
     public static IReadOnlyCollection<ContentKind> SupportedKinds => KindValidators.Keys;
 

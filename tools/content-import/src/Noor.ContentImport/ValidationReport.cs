@@ -64,4 +64,15 @@ public static class IssueCodes
     public const string VerseKeyMismatch = "QRN008";
     public const string FileRoles = "QRN009";
     public const string VerseText = "QRN011";
+
+    // Adhkar
+    public const string AdhkarFileRoles = "ADH001";
+    public const string AdhkarRecordMalformed = "ADH002";
+    public const string AdhkarChapterField = "ADH003";
+    public const string AdhkarItemField = "ADH004";
+    public const string AdhkarUnknownChapter = "ADH005";
+    public const string AdhkarItemPosition = "ADH006";
+    public const string AdhkarItemText = "ADH007";
+    public const string AdhkarEmptyChapter = "ADH008";
+    public const string AdhkarPaddedText = "ADH009";
 }

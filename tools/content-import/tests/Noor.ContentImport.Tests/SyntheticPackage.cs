@@ -64,6 +64,10 @@ internal sealed class SyntheticPackage : IDisposable
         return package;
     }
 
+    /// <summary>An empty package folder; the caller writes the data files and the manifest.</summary>
+    public static SyntheticPackage Empty() =>
+        new(Directory.CreateTempSubdirectory("noor-content-test-").FullName);
+
     public static string DefaultSurah(int s, int ayahCount) =>
         $"{{\"number\": {s}, \"nameArabic\": \"synthetic-{s}\", \"revelationType\": \"Makki\", \"ayahCount\": {ayahCount}}}";
 

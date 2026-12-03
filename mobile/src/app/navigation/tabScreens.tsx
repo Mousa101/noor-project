@@ -23,10 +23,7 @@ export function ShortsTab() {
   return <PhasePlaceholder title={t('tabs.shorts')} phase={5} designRef="20-shorts-library" />;
 }
 
-export function AdhkarTab() {
-  const { t } = useTranslation();
-  return <PhasePlaceholder title={t('tabs.adhkar')} phase={3} designRef="10-adhkar-home" />;
-}
+export { AdhkarHomeScreen as AdhkarTab } from '../../features/adhkar/AdhkarHomeScreen';
 
 /**
  * Profile (27) and its guest variant (M5) are Phase 4. In development builds the placeholder offers sign-in /

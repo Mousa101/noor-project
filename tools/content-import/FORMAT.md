@@ -1,6 +1,6 @@
 # NOOR content package format, version 1
 
-Status: **v1, skeleton (P1-T5)**. Only the `QuranText` kind has content rules. Every other kind is rejected by the validator (fail-closed) until its rules are written and reviewed.
+Status: **v1 (P1-T5; `Adhkar` rules P3-T7)**. The `QuranText` and `Adhkar` kinds have content rules. Every other kind is rejected by the validator (fail-closed) until its rules are written and reviewed.
 
 A content package is the only way Quran text, word data, Mushaf layouts, tajweed, tafsir, translations, adhkar and recitation timings enter NOOR (CLAUDE.md rule 1, ADR-010). The data in a package comes from a licensed, verified source. It is never typed by hand, generated, or "corrected" by the tool.
 
@@ -97,6 +97,35 @@ The validator holds **no Quranic data of its own**. It checks the frozen totals 
 
 Juz/hizb/rub/sajda, words, Mushaf layout and tajweed are separate roles or kinds, added with their own rules in Phase 2.
 
+### 4.2 `Adhkar`
+Exactly two files, by role. The validator checks structure only; it holds no adhkar text and never judges wording, sources or grading.
+
+**`chapters`**: a JSON array, in display order (fields follow `adhkar.Categories`):
+
+| Field | Type | Rule |
+|---|---|---|
+| `id` | int | ≥ 1, unique (the source's chapter id; never renumbered) |
+| `title` | string | not empty; no control characters or U+FFFD |
+| `sortOrder` | int | equal to its position (1…n) |
+| `audioUrl` | string? | absolute http(s) URL when present |
+
+**`items`**: JSON Lines, one item per line (fields follow `adhkar.Items`):
+
+```json
+{"id":75,"chapterId":27,"position":1,"text":"…","repeat":1,"audioUrl":"…"}
+```
+
+| Field | Rule |
+|---|---|
+| `id` | ≥ 1, unique |
+| `chapterId` | must be in the chapter table |
+| `position` | 1, 2, 3… within each chapter, in file order |
+| `text` | not empty; no control characters other than `\n`, no U+FFFD. Leading/trailing whitespace is kept as the source has it and reported as a warning (ADH009). |
+| `repeat` | ≥ 1 |
+| `audioUrl` | optional; absolute http(s) URL |
+
+Every chapter must have at least one item.
+
 ## 5. Rule codes
 Codes are stable: never renumber or reuse one. Errors make a package invalid; warnings do not.
 
@@ -125,6 +154,15 @@ Codes are stable: never renumber or reuse one. Errors make a package invalid; wa
 | QRN008 | `surah:ayah` disagrees with the surah table |
 | QRN009 | QuranText file roles are not exactly `surahs` + `verses` |
 | QRN011 | Invalid verse text |
+| ADH001 | Adhkar file roles are not exactly `chapters` + `items` |
+| ADH002 | Malformed record (chapter table or item line), or CR line endings |
+| ADH003 | Invalid chapter field (`id`, `sortOrder`, `title`, `audioUrl`) |
+| ADH004 | Invalid item field (`id`, `repeat`, `audioUrl`) |
+| ADH005 | Item refers to a chapter that is not in the table |
+| ADH006 | Item positions are not 1, 2, 3… within a chapter |
+| ADH007 | Invalid item text |
+| ADH008 | Chapter without items |
+| ADH009 | (warning) Text has leading/trailing whitespace, kept as the source has it |
 
 ## 6. Lifecycle (where this tool stops)
 1. **Prepare** (tool, offline): convert the licensed source into the layout above with a reviewed, scripted converter. Never edit text by hand.

@@ -220,7 +220,6 @@ public sealed class PackageValidatorTests
     [Theory]
     [InlineData(ContentKind.Tafsir)]
     [InlineData(ContentKind.Mushaf)]
-    [InlineData(ContentKind.Adhkar)]
     [InlineData(ContentKind.Timings)]
     [InlineData(ContentKind.Translation)]
     public void Kinds_without_rules_are_rejected_PKG009(ContentKind kind)

@@ -19,6 +19,12 @@ export type RootStackParamList = {
   Qibla: undefined;
   /** Screen 24, Digital Tasbeeh. */
   Tasbeeh: undefined;
+  /** Screens 12 (morning) and 11 (evening): the wird reader. */
+  AdhkarReader: { wird: 'morning' | 'evening' };
+  /** Screen 14, Hisn al-Muslim index. */
+  HisnIndex: undefined;
+  /** Screen 13: one Hisn al-Muslim chapter, or a daily category's chapters (with its title) from 10. */
+  AdhkarChapter: { chapterIds: number[]; title?: string };
   /** A screen whose approved design is built in a later task; shows the plain phase placeholder. */
   Pending: { title: string; phase: 2 | 3 | 4 | 5; designRef: string };
 };
