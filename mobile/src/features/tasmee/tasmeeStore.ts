@@ -8,6 +8,7 @@ import {
   type SessionResult,
   completeAyah,
   finish,
+  isReviewed,
   isDone,
   pause,
   resume,
@@ -34,6 +35,8 @@ interface TasmeeState {
   /** Ends the session early ("إنهاء الجلسة"); null when no ayah was completed (nothing to record). */
   end: (now?: number) => SessionResult | null;
   toggleSaved: (id: string) => void;
+  /** "تحديد كمُراجَعة" / "إعادة لقائمة المراجعة" on 40. */
+  toggleReviewed: (id: string) => void;
 }
 
 function record(results: SessionResult[], result: SessionResult): SessionResult[] {
@@ -41,7 +44,7 @@ function record(results: SessionResult[], result: SessionResult): SessionResult[
 }
 
 /**
- * Tasmee' (screens 33–38). Everything stays on this device, for guests and registered users alike (cloud sync
+ * Tasmee' (screens 33–38, 40). Everything stays on this device, for guests and registered users alike (cloud sync
  * is D-09). No audio is stored here.
  */
 export const useTasmee = create<TasmeeState>()(
@@ -80,6 +83,7 @@ export const useTasmee = create<TasmeeState>()(
         return result;
       },
       toggleSaved: id => set(s => ({ results: s.results.map(r => (r.id === id ? { ...r, saved: !r.saved } : r)) })),
+      toggleReviewed: id => set(s => ({ results: s.results.map(r => (r.id === id ? { ...r, reviewed: !isReviewed(r) } : r)) })),
     }),
     {
       name: 'noor.tasmee.v1',

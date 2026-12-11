@@ -39,6 +39,8 @@ export type RootStackParamList = {
   TasmeeSession: undefined;
   /** Screen 38, the summary of a finished session. */
   TasmeeSummary: { resultId: string };
+  /** Screen 40, every finished session. */
+  TasmeeHistory: undefined;
   /** Screen 14, Hisn al-Muslim index. */
   HisnIndex: undefined;
   /** Screen 13: one Hisn al-Muslim chapter, or a daily category's chapters (with its title) from 10. */

@@ -16,6 +16,7 @@ import { MushafReaderScreen } from '../../features/quran/MushafReaderScreen';
 import { TafsirScreen } from '../../features/tafsir/TafsirScreen';
 import { PlayerScreen } from '../../features/audio/PlayerScreen';
 import { RecitersScreen } from '../../features/audio/RecitersScreen';
+import { TasmeeHistoryScreen } from '../../features/tasmee/TasmeeHistoryScreen';
 import { TasmeeHubScreen } from '../../features/tasmee/TasmeeHubScreen';
 import { TasmeeRangeScreen } from '../../features/tasmee/TasmeeRangeScreen';
 import { TasmeeSessionScreen } from '../../features/tasmee/TasmeeSessionScreen';
@@ -116,6 +117,7 @@ export function RootNavigator() {
           <Stack.Screen name="TasmeeSetup" component={TasmeeSetupScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="TasmeeSession" component={TasmeeSessionScreen} options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
           <Stack.Screen name="TasmeeSummary" component={TasmeeSummaryScreen} options={{ animation: 'fade' }} />
+          <Stack.Screen name="TasmeeHistory" component={TasmeeHistoryScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="HisnIndex" component={HisnIndexScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="AdhkarChapter" component={AdhkarChapterScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="Pending" options={({ route }) => ({ headerShown: true, title: route.params.title })}>

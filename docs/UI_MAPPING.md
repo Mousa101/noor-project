@@ -81,7 +81,7 @@ Bottom tabs (canonical, RTL order): الرئيسية Home · القرآن Quran 
  Quran (04: segments القراءة Reading · الاستماع Listening · التسميع Tasmee')
            ─► Mushaf reader (06/43) ─► Tafsir (09), Tajweed settings (05), Audio player (08)
            ─► Reciters library (07) ─► Audio player (08)
-           ─► [Tasmee' segment] Tasmee' hub (33) ─► 34…42   ADR-040 (33–36, 38 built)
+           ─► [Tasmee' segment] Tasmee' hub (33) ─► 34…42   ADR-040 (33–36, 38, 40 built)
  Shorts (17 feed: "متابعة" Following / "مختارات نور" NOOR picks)
            ─► Short details (16) ─► Creator profile (18) ─► Creator content list (19)
            ─► Library (20) ─► Saved & offline (21)
@@ -132,7 +132,7 @@ The navigation graph is **inferred from labels**. The exports contain no links.
 | 21 | Saved & offline | Bookmarks, Shorts | G,R | Tabs: saved shorts (34), **verse bookmarks (52)**, followed series (6), offline downloads (12) with storage use, collections/folders (create), multi-select, recent saved list (download state, delete, share), play all, **export favourites**, footer "synced with your cloud account" (R variant) | Bookmark sync (R). Offline video download needs a **download-entitled signed URL**. | R: `/api/v1/sync/changes`; `GET /api/v1/shorts/{id}/playback?purpose=download` | Local bookmarks/collections, downloaded files |
 | 22 | Content report | Moderation | **R** (inferred; see D-17) | Policy banner, reported short summary (timestamp, verse, creator), required reason (Quran text error = **high priority**, tafsir/attribution error, IP/misattributed recitation, inappropriate, other), details (≤400), attachment (PNG/JPG ≤5 MB) or link, submit, success toast | Create report, attachment upload, priority routing | `POST /api/v1/reports/attachments` (pre-signed), `POST /api/v1/reports` | Short ID, playback timestamp, reason catalogue |
 
-### Tasmee' (ADR-040, 2026-12-03): 33–36 and 38 built for the manual flow (P2-T4); voice reveal, 37 and 39–42 still to build
+### Tasmee' (ADR-040, 2026-12-03): 33–36 and 38 built for the manual flow (P2-T4), 40 (P2-T5); voice reveal, 37, 39, 41 and 42 still to build
 | # | Screen | Notes |
 |---|---|---|
 | 33 | Tasmee' hub (Quran tab › Tasmee' segment) | Daily goal, resume session, modes (from memory / repetition / random test), history, analytics |
@@ -301,6 +301,12 @@ Every admin screen is missing. The minimum set for the confirmed scope:
 | Daily goal | 33 | The design's "٢٠ دقيقة أو ٤٠ آية يومياً" is the fixed goal; no goal setting is designed. Done when either is reached; when done, "أتممت ورد اليوم" replaces the "متبقي" line (new copy). |
 | Resume card | 33 | Shown only when a session was left unfinished (closed with ✕); "إنهاء الجلسة" ends it and records what was recited. |
 | 34 tabs and quick pick | 34 | Only the surahs list is built; the juz / pages / range tabs (M12) and the "more" menu are hidden. The quick pick is the last range set up on 35. |
+| History header | 40 | Detail header titled "سجل التسميع" (the hub's name for it) instead of the copied "فهرس السور" line; the ⋮ menu is hidden (no menu designed). |
+| "أخطاء" on the history | 40 | ADR-040: nothing is judged. The row badge "٢ أخطاء / بدون أخطاء" shows revealed words ("كلمتان مكشوفتان" / "دون كشف"); the chip "بها أخطاء" is "بها كلمات مكشوفة"; the sheet's "الأخطاء" is "الكلمات المكشوفة"; "الإتقان" is the share of tested ayat recited without revealing a word; "تفاصيل الملاحظات" lists the ayat where words were revealed (no mistake types or notes); "لم يتم رصد أي أخطاء" is reworded "أتممت هذه الجلسة دون كشف أي كلمة". Confirm. |
+| History status | 40 | As in the design's script, "تحديد كمُراجَعة" toggles a session between "بحاجة لمراجعة" and "تمت المراجعة". A new session starts reviewed when nothing needed review. |
+| History summary card | 40 | "هذا الأسبوع" counts from Saturday. The ring (unlabelled in the design) is the share of every tested ayah recited without revealing a word. "إجمالي الوقت" covers all sessions. |
+| History search and empty | 40 | Search matches a surah name or number, or an ayah number inside the session's range. With no session at all the empty state reads "لا توجد جلسات بعد / ستظهر هنا كل جلسة تسميع تُتمّها." (new copy) without the reset button. |
+| History replay | 40 | The sheet's ▶ "استماع للتسجيل" is hidden until recording for self-review is built. |
 | 38 actions | 38 | "حفظ نتيجة الجلسة" marks the result for the history (40, not built yet); every finished session already counts towards 33 and 34. Ayah chips play that ayah alone with the chosen reciter. "مراجعة الآيات" opens the Mushaf at the first ayah to review. The recommendations card and "إعادة تسميع الأخطاء" appear only when there is something to review; the recommendation text is shortened to not mention similar words. |
 
 ### 5.6 Designed features outside the confirmed list (do not build without approval)

@@ -59,6 +59,11 @@ export interface SessionResult {
   finishedAt: number;
   /** "حفظ نتيجة الجلسة" on 38. */
   saved: boolean;
+  /**
+   * "تمت المراجعة" on 40: the user has gone over the ayat to review ("تحديد كمُراجَعة"). Set at the end of a
+   * session when nothing needs review. Missing in results saved before screen 40 existed; see `isReviewed`.
+   */
+  reviewed?: boolean;
 }
 
 /** Default daily goal as shown on screen 33 ("٢٠ دقيقة أو ٤٠ آية يومياً"). No goal-settings screen is designed. */
@@ -214,11 +219,17 @@ export function finish(s: ActiveSession, now: number): SessionResult | null {
     durationMs: elapsed(s, now),
     finishedAt: now,
     saved: false,
+    reviewed: !s.outcomes.includes('review'),
   };
 }
 
 export function reviewAyahs(r: SessionResult): number[] {
   return r.ayahs.filter((_, i) => r.outcomes[i] === 'review');
+}
+
+/** "تمت المراجعة" (true) or "بحاجة لمراجعة" (false) on 40. */
+export function isReviewed(r: SessionResult): boolean {
+  return r.reviewed ?? !r.outcomes.includes('review');
 }
 
 export function recitedCount(r: SessionResult): number {

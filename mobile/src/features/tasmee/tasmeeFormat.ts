@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
 import { countForm } from '../adhkar/adhkarData';
-import { arabicDigits } from '../home/homeModel';
+import { arabicDigits, formatClock } from '../home/homeModel';
 import { daysAgo } from '../quran/quranStore';
 
 export const num = (n: number) => arabicDigits(String(n));
@@ -58,4 +58,46 @@ export function ayahList(t: TFunction, ayahs: readonly number[]): string {
     return t('tasmee.recTwo', { a: num(ayahs[0]), b: num(ayahs[1]) });
   }
   return t('tasmee.recMany', { list: ayahs.map(num).join(' و') });
+}
+
+/** "٨ د ٢٤ ث" (design 40). */
+export function durationLabel(t: TFunction, ms: number): string {
+  const total = Math.max(0, Math.round(ms / 1000));
+  return t('tasmee.durationShort', { m: num(Math.floor(total / 60)), s: num(total % 60).padStart(2, '٠') });
+}
+
+const weekdayFormat = new Intl.DateTimeFormat('ar-u-nu-arab', { weekday: 'long' });
+const dateFormat = new Intl.DateTimeFormat('ar-u-ca-gregory-nu-arab', { day: 'numeric', month: 'long' });
+
+/** "اليوم • ٠٦:١٥ ص", "أمس • …", "السبت • …" within the week, then the date. */
+export function dayTimeLabel(t: TFunction, at: number, now = Date.now()): string {
+  const days = daysAgo(at, now);
+  const when = new Date(at);
+  const day =
+    days === 0 ? t('tasmee.today') : days === 1 ? t('tasmee.yesterday') : days < 7 ? weekdayFormat.format(when) : dateFormat.format(when);
+  return `${day} • ${formatClock(when)}`;
+}
+
+/** "كلمة مكشوفة", "كلمتان مكشوفتان", "٣ كلمات مكشوفة"… (design 40's error count; ADR-040: nothing is judged). */
+export function revealedLabel(t: TFunction, n: number): string {
+  return countForm(n, {
+    one: t('tasmee.revealedOne'),
+    two: t('tasmee.revealedTwo'),
+    few: t('tasmee.revealedFew', { n: num(n) }),
+    many: t('tasmee.revealedMany', { n: num(n) }),
+  });
+}
+
+/** "أتممت ٦ جلسات هذا الأسبوع". */
+export function weekSessionsLabel(t: TFunction, n: number): string {
+  if (n === 0) {
+    return t('tasmee.historyWeekNone');
+  }
+  const sessions = countForm(n, {
+    one: t('tasmee.sessionOne'),
+    two: t('tasmee.sessionTwo'),
+    few: t('tasmee.sessionFew', { n: num(n) }),
+    many: t('tasmee.sessionMany', { n: num(n) }),
+  });
+  return t('tasmee.historyWeek', { sessions });
 }

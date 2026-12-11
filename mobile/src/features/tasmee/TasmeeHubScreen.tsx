@@ -18,8 +18,8 @@ import { useTasmee } from './tasmeeStore';
  * Screen 33, the Tasmee' hub (design/mobile/screens/33-tasmee-hub), opened from the Tasmee' segment of the
  * Quran tab. Today's minutes and ayat, the daily goal (the design's default of 20 minutes or 40 ayat; no goal
  * settings are designed), "متابعة الجلسة السابقة" for a session left unfinished, and the four ways in. Only
- * "التسميع من الحفظ" is built in this task; repetition (39), random test (42), history (40) and analytics (41)
- * open the phase placeholder until they are built.
+ * "التسميع من الحفظ" and the history (40) are built; repetition (39), random test (42) and analytics (41) open
+ * the phase placeholder until they are built.
  */
 export function TasmeeHubScreen() {
   const { t } = useTranslation();
@@ -36,7 +36,7 @@ export function TasmeeHubScreen() {
     { key: 'memory', icon: 'record_voice_over', title: t('tasmee.modeMemory'), body: t('tasmee.modeMemoryBody'), tone: 'primary', onPress: () => navigation.navigate('TasmeeRange') },
     { key: 'repeat', icon: 'repeat', title: t('tasmee.modeRepeat'), body: t('tasmee.modeRepeatBody'), tone: 'sage', onPress: () => pending(t('tasmee.modeRepeat'), '39') },
     { key: 'random', icon: 'shuffle', title: t('tasmee.modeRandom'), body: t('tasmee.modeRandomBody'), tone: 'gold', onPress: () => pending(t('tasmee.modeRandom'), '42') },
-    { key: 'history', icon: 'history_edu', title: t('tasmee.modeHistory'), body: t('tasmee.modeHistoryBody'), tone: 'neutral', onPress: () => pending(t('tasmee.modeHistory'), '40') },
+    { key: 'history', icon: 'history_edu', title: t('tasmee.modeHistory'), body: t('tasmee.modeHistoryBody'), tone: 'neutral', onPress: () => navigation.navigate('TasmeeHistory') },
   ];
   const toneColors = {
     primary: { bg: colors.primaryContainer, fg: colors.tertiaryFixed },
