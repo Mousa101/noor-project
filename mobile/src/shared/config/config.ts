@@ -14,8 +14,11 @@ export const config = {
  * A flag only hides an approved design element whose feature is postponed or not configured; it never changes it.
  */
 export const featureFlags = {
-  /** AI Tasmee' is postponed to Phase 7: hides the Tasmee' segment (04), button (06/43) and profile section (27). */
-  tasmee: false,
+  /**
+   * Tasmee' (ADR-040): the segment on 04 and screens 33–38. The button on 06/43 and the profile section (27) stay
+   * hidden until they are built.
+   */
+  tasmee: true,
   /** Google sign-in on screen 31. Off until the OAuth client ids exist (Identity:Google:ClientIds). */
   googleSignIn: false,
   /** Apple sign-in on screen 31. Deferred to the iOS release (D-20). */

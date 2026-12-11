@@ -23,8 +23,8 @@ const num = (n: number) => arabicDigits(String(n));
 /**
  * Screen 04, the Quran tab (design/mobile/screens/04-surah-index), "القراءة" mode: search by name or number,
  * the all/Makki/Madani/favourites/recent chips, "تابع تلاوتك" from the reading history, the Mushaf-order list
- * and the empty state. Hidden (UI_MAPPING §5.5): the Reading/Listening/Tasmee' segments (listening needs
- * licensed audio, D-15; Tasmee' is Phase 7), the filter icon, and the per-surah play button.
+ * and the empty state. The Tasmee' segment opens the Tasmee' hub (33, ADR-040). Hidden (UI_MAPPING §5.5): the
+ * filter icon.
  */
 export function SurahIndexScreen() {
   const { t } = useTranslation();

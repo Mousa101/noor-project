@@ -81,7 +81,7 @@ Bottom tabs (canonical, RTL order): الرئيسية Home · القرآن Quran 
  Quran (04: segments القراءة Reading · الاستماع Listening · التسميع Tasmee')
            ─► Mushaf reader (06/43) ─► Tafsir (09), Tajweed settings (05), Audio player (08)
            ─► Reciters library (07) ─► Audio player (08)
-           ─► [Tasmee' segment] Tasmee' hub (33) ─► 34…42   ⏸ Phase 7
+           ─► [Tasmee' segment] Tasmee' hub (33) ─► 34…42   ADR-040 (33–36, 38 built)
  Shorts (17 feed: "متابعة" Following / "مختارات نور" NOOR picks)
            ─► Short details (16) ─► Creator profile (18) ─► Creator content list (19)
            ─► Library (20) ─► Saved & offline (21)
@@ -132,8 +132,8 @@ The navigation graph is **inferred from labels**. The exports contain no links.
 | 21 | Saved & offline | Bookmarks, Shorts | G,R | Tabs: saved shorts (34), **verse bookmarks (52)**, followed series (6), offline downloads (12) with storage use, collections/folders (create), multi-select, recent saved list (download state, delete, share), play all, **export favourites**, footer "synced with your cloud account" (R variant) | Bookmark sync (R). Offline video download needs a **download-entitled signed URL**. | R: `/api/v1/sync/changes`; `GET /api/v1/shorts/{id}/playback?purpose=download` | Local bookmarks/collections, downloaded files |
 | 22 | Content report | Moderation | **R** (inferred; see D-17) | Policy banner, reported short summary (timestamp, verse, creator), required reason (Quran text error = **high priority**, tafsir/attribution error, IP/misattributed recitation, inappropriate, other), details (≤400), attachment (PNG/JPG ≤5 MB) or link, submit, success toast | Create report, attachment upload, priority routing | `POST /api/v1/reports/attachments` (pre-signed), `POST /api/v1/reports` | Short ID, playback timestamp, reason catalogue |
 
-### ⏸ Designed, postponed: AI Tasmee' (Phase 7)
-| # | Screen | Notes for the Phase 7 boundary |
+### Tasmee' (ADR-040, 2026-12-03): 33–36 and 38 built for the manual flow (P2-T4); voice reveal, 37 and 39–42 still to build
+| # | Screen | Notes |
 |---|---|---|
 | 33 | Tasmee' hub (Quran tab › Tasmee' segment) | Daily goal, resume session, modes (from memory / repetition / random test), history, analytics |
 | 34 | Range picker | Surah / juz / page tabs, saved ranges, custom from-to, per-surah mastery % |
@@ -149,7 +149,7 @@ The navigation graph is **inferred from labels**. The exports contain no links.
 **Implications already reflected in the architecture:**
 1. Tasmee' needs **word-level identity**, so `WordKey = (VerseId, WordPosition)` is frozen now alongside `VerseId`.
 2. Recordings of the user's voice (37) are personal data and need a future privacy decision.
-3. Entry points in **04** (segment), **06/43** (`تسميع` button) and **27** (memorization section and reminder) must be **hidden in v1** behind a remote feature flag `tasmee.enabled = false`. This hides a postponed feature without redesigning the screens. It needs product confirmation (D-19).
+3. ~~Entry points hidden in v1~~ Superseded by ADR-040: the **04** segment is shown (`featureFlags.tasmee = true`); the **06/43** `تسميع` button and the **27** memorization section stay hidden until they are built. It needs product confirmation (D-19).
 
 ---
 
@@ -170,7 +170,7 @@ The navigation graph is **inferred from labels**. The exports contain no links.
 | **Upload a short** | — | 💡 **missing entirely** |
 | **Track my submission / rejection reason / appeal** | — | 💡 **missing entirely** |
 | **Guest → account migration** | 31 → ? | 💡 missing (merge confirmation and conflicts) |
-| Tasmee' | 04 → 33 → 34/35 → 36 → 37 → 38 | ⏸ Phase 7 |
+| Tasmee' | 04 → 33 → 34/35 → 36 → 37 → 38 | 🔄 ADR-040: manual flow built (37 and voice reveal pending) |
 
 ---
 
@@ -232,7 +232,7 @@ Every admin screen is missing. The minimum set for the confirmed scope:
 |---|---|---|
 | **Three different bottom bars.** Canonical: Home/Quran/Shorts/Adhkar/Profile (01, 10, 20, 21, 33, and DESIGN.md §Components 1). Variant A: Home/Quran/**Adhkar/Prayer/Settings** (04). Variant B: same labels as canonical but different icons (`cottage`, `prayer_times` labelled الأذكار, `person`) (27). | 04, 27 | Implement the **canonical** bar per DESIGN.md everywhere. Ask the design owner to confirm (D-21). |
 | Placeholder English titles in Arabic UI ("Prayer Notifications Settings" on both 02 and 03, "Evening Adhkar", "Qibla Compass", "Profile", "Application Settings", "Video Details & Tafsir", "Creator Profile", "Content Reporting", "Hisn Al Muslim", "Dhikr Details", "My Quran Journey", "Digital Tasbeeh", "Adhkar Reminder Settings") | many | Treat as placeholders. Arabic titles are needed from the design owner (string list in Phase 1). |
-| All Tasmee' screens (34–42) reuse the header "فهرس السور — تصفح السور والأجزاء" | 34–42 | Copy error in a postponed feature. Fix at Phase 7. |
+| All Tasmee' screens (34–42) reuse the header "فهرس السور — تصفح السور والأجزاء" | 34–42 | Copy error. Built with the detail header titled "التسميع" (§5.5). |
 | Back icon varies (`arrow_forward` vs `arrow_forward_ios`) | various | Use one platform back component. |
 | Shorts tab entry: 17 (feed, no bottom bar) vs 20/21 (library with bottom bar, header "المقاطع") | 17, 20, 21 | Inferred: the tab opens **20 (library)**, and the feed **17** opens full-screen from it. Needs confirmation (D-21). |
 | Saved verse bookmarks appear inside the Shorts tab (21) and in Profile/Journey (25, 27) | 21, 25, 27 | One Bookmarks store, shown in several places |
@@ -290,9 +290,18 @@ Every admin screen is missing. The minimum set for the confirmed scope:
 | Quran reader without layout, tajweed or audio | 06, 43 | Each swipe is one Madani page (Tanzil's 604 page starts) but the verses flow as text in Amiri, not the printed 15 lines (ADR-037). Hidden until their sources exist: tajweed toggle and legend (43), day/night switch, recitation and the play button (D-15), "التفسير" in the toolbar and sheet (D-13), Tasmee' (Phase 7). Frame header shows "الجزء ١٥" rather than the spelled ordinal "الجُزْءُ الخَامِسَ عَشَرَ". |
 | Reader toolbar sheets | 06 | "انتقال" and "الفواصل" open the pending-design page (M11); "الخط" steps the text size (22/26/30/34) instead of a sheet. |
 | Verse sheet | 06 | "حفظ الآية" saves on the device; "مشاركة" shares the verse verbatim with its reference and Tanzil's attribution (its terms). |
-| Surah index modes | 04 | The Reading/Listening/Tasmee' segments, the filter icon and the per-surah play button are hidden (D-15, Phase 7). The bookmark icon marks a favourite surah ("المفضلة"). Surah names and transliterations are Tanzil's metadata ("Al-Faatiha"), not the mockup's spellings; the "٣٠ جزءاً / ٦٠ حزباً" chips are labels until a juz/hizb index is designed (M12). |
+| Surah index modes | 04 | The four segments are shown; "التسميع" opens the Tasmee' hub (33). The filter icon is hidden. The bookmark icon marks a favourite surah ("المفضلة"). Surah names and transliterations are Tanzil's metadata ("Al-Faatiha"), not the mockup's spellings; the "٣٠ جزءاً / ٦٠ حزباً" chips are labels until a juz/hizb index is designed (M12). |
 | Mockup sample positions | 04, 06 | The design's "الحزب ٢٩" on Al-Kahf's page is sample text; Tanzil places Al-Kahf's start in hizb 30, which the app shows. |
 | Adhkar reminder settings | 10 | The header's tune icon opens a placeholder until screen 15 is built (local scheduling, like ADR-031). |
+| Tasmee' header | 33–38 | The designs repeat "فهرس السور — تصفح السور والأجزاء" (copy error, §5.3). Built with the shared detail header titled "التسميع"; 33's Quran-tab header and tab bar are not repeated because 33 is a stack screen opened from 04. Confirm. |
+| Copy that promises judging | 33, 35, 36, 38 | ADR-040 rules out mistake detection. 33's "ويكشف مواضع الخطأ" is reworded to "اقرأ من حفظك واكشف الآيات بنفسك عند الحاجة."; on 35 "القراءة مع التتبع", "تنبيهات الأخطاء" and "توقيت التصحيح" are hidden; on 36 the mismatch tile and "لم نتمكن من التحقق" card are not built; on 38 "غير مطابقة / زائدة" is hidden. Confirm the 33 wording. |
+| Manual reveal | 36 | Without voice: touching the gold hidden tile reveals the next word, shown in the design's "كلمة ناقصة" style; the centre button (✓ instead of the mic, labelled for screen readers) means "I recited this ayah" and reveals it whole. Status line "اتلُ الآية ٣ من حفظك..." and the yellow hint card are new copy. Confirm. |
+| What counts as "صحيح" | 36, 38 | Self-reported, not judged: an ayah is "متلوة بشكل صحيح" when finished without revealing a word, and "للمراجعة" otherwise; revealed words are the "متجاوزة / ناقصة" count. 34's mastery % is the share of a surah's ayat whose latest test was "صحيح". |
+| Visibility modes | 35, 36 | "إظهار تدريجي" is built as the first word of each ayah shown as a cue; "إخفاء كامل" hides every word; "إظهار كامل" shows the text. 36's switch toggles between the hiding that was set up and full text. Confirm the gradual meaning. |
+| Daily goal | 33 | The design's "٢٠ دقيقة أو ٤٠ آية يومياً" is the fixed goal; no goal setting is designed. Done when either is reached; when done, "أتممت ورد اليوم" replaces the "متبقي" line (new copy). |
+| Resume card | 33 | Shown only when a session was left unfinished (closed with ✕); "إنهاء الجلسة" ends it and records what was recited. |
+| 34 tabs and quick pick | 34 | Only the surahs list is built; the juz / pages / range tabs (M12) and the "more" menu are hidden. The quick pick is the last range set up on 35. |
+| 38 actions | 38 | "حفظ نتيجة الجلسة" marks the result for the history (40, not built yet); every finished session already counts towards 33 and 34. Ayah chips play that ayah alone with the chosen reciter. "مراجعة الآيات" opens the Mushaf at the first ayah to review. The recommendations card and "إعادة تسميع الأخطاء" appear only when there is something to review; the recommendation text is shortened to not mention similar words. |
 
 ### 5.6 Designed features outside the confirmed list (do not build without approval)
 Series/playlists and editorial picks (18, 20, 21) · public reactions/counters (17) · group khatmah (02) · verse notes (17) · creator "awrad" (18) · custom series requests (20) · favourites export (21) · Warsh/Qalun (05) · phone and Apple sign-in (31) · Tasmee' (33–42). These are listed in REQUIREMENTS.md as **"design-present, awaiting confirmation"** with a recommended phase.
