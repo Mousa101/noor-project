@@ -170,7 +170,7 @@ describe('tasmee screens', () => {
     await fireEvent.press(screen.getByTestId('tasmee-resume'));
     expect(mockNavigate).toHaveBeenCalledWith('TasmeeSession');
     await fireEvent.press(screen.getByTestId('tasmee-mode-random'));
-    expect(mockNavigate).toHaveBeenCalledWith('Pending', expect.objectContaining({ designRef: '42' }));
+    expect(mockNavigate).toHaveBeenCalledWith('TasmeeRandom');
   });
 
   it('setup (35): adjusts the range within the surah and starts the session', async () => {

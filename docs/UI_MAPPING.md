@@ -81,7 +81,7 @@ Bottom tabs (canonical, RTL order): الرئيسية Home · القرآن Quran 
  Quran (04: segments القراءة Reading · الاستماع Listening · التسميع Tasmee')
            ─► Mushaf reader (06/43) ─► Tafsir (09), Tajweed settings (05), Audio player (08)
            ─► Reciters library (07) ─► Audio player (08)
-           ─► [Tasmee' segment] Tasmee' hub (33) ─► 34…42   ADR-040 (33–36, 38–41 built)
+           ─► [Tasmee' segment] Tasmee' hub (33) ─► 34…42   ADR-040 (33–36, 38–42 built)
  Shorts (17 feed: "متابعة" Following / "مختارات نور" NOOR picks)
            ─► Short details (16) ─► Creator profile (18) ─► Creator content list (19)
            ─► Library (20) ─► Saved & offline (21)
@@ -132,7 +132,7 @@ The navigation graph is **inferred from labels**. The exports contain no links.
 | 21 | Saved & offline | Bookmarks, Shorts | G,R | Tabs: saved shorts (34), **verse bookmarks (52)**, followed series (6), offline downloads (12) with storage use, collections/folders (create), multi-select, recent saved list (download state, delete, share), play all, **export favourites**, footer "synced with your cloud account" (R variant) | Bookmark sync (R). Offline video download needs a **download-entitled signed URL**. | R: `/api/v1/sync/changes`; `GET /api/v1/shorts/{id}/playback?purpose=download` | Local bookmarks/collections, downloaded files |
 | 22 | Content report | Moderation | **R** (inferred; see D-17) | Policy banner, reported short summary (timestamp, verse, creator), required reason (Quran text error = **high priority**, tafsir/attribution error, IP/misattributed recitation, inappropriate, other), details (≤400), attachment (PNG/JPG ≤5 MB) or link, submit, success toast | Create report, attachment upload, priority routing | `POST /api/v1/reports/attachments` (pre-signed), `POST /api/v1/reports` | Short ID, playback timestamp, reason catalogue |
 
-### Tasmee' (ADR-040, 2026-12-03): 33–36 and 38 built for the manual flow (P2-T4), 40 (P2-T5), 41 (P2-T6), 39 (P2-T7); voice reveal, 37 and 42 still to build
+### Tasmee' (ADR-040, 2026-12-03): 33–36 and 38 built for the manual flow (P2-T4), 40 (P2-T5), 41 (P2-T6), 39 (P2-T7), 42 (P2-T8); voice reveal and 37 still to build
 | # | Screen | Notes |
 |---|---|---|
 | 33 | Tasmee' hub (Quran tab › Tasmee' segment) | Daily goal, resume session, modes (from memory / repetition / random test), history, analytics |
@@ -317,6 +317,10 @@ Every admin screen is missing. The minimum set for the confirmed scope:
 | Repetition counter | 39 | One repetition = one pass over the unit (the whole range, or one ayah) by the chosen reciter; the counter shows passes completed ("التكرار ٠ من ٥" before playing). After the last pass, playback pauses back at the unit's start and the status reads "أتممت التكرار، اضغط للإعادة" (new copy); play starts again from zero. Changing the unit stops the drill. The player's repeat-ayah setting (08) does not apply during a drill. |
 | Repetition player card | 39 | The reciter is the one chosen on 07; reciters have no photos (ADR-039), so an icon stands in for the portrait. Without a recording for that reciter, the status says so (new copy) and play opens 07. The times are the current ayah's position and length. |
 | Repetition and the stats | 39, 33, 40, 41 | Repetition is listening, not a test: it does not count towards the daily goal, the history or mastery. Confirm. |
+| Random test scope | 42 | "سور محددة" is read as the ayat the user has already tested in Tasmee' sessions: every mode draws from them only (no question about unmemorized ayat). With none, an empty state (new copy) offers "ابدأ التسميع" (34). Confirm. |
+| Random test modes | 42 | The design's script uses sample questions only. Built: "آيات عشوائية" shows the reference with the text hidden (recite the ayah); "بدايات" shows the opening ayah of a tested surah or a juz start among the tested ayat (continue with the next ayah); "أكمل" shows the first half of an ayah's words followed by "…"; "ابدأ التلاوة" shows a whole ayah (continue with the next). Hints are the design's per-question lines, except "استمع أو ابدأ التسميع لإكمال التلاوة" (no listening here), replaced for "آيات عشوائية" by "اتلُ هذه الآية من حفظك". Confirm. |
+| Random test answer | 42 | ADR-040, as on 36: the mic ("اضغط للتسميع") is replaced by a reveal button "اكشف الإجابة" (new copy) until voice reveal exists. The answer appears in the same box in the secondary colour: the ayah, its rest, or "الآية n" and the next ayah. Answers are not recorded in the history or mastery. |
+| Random test timer | 42 | 45 s per question, as in the design; it restarts with each new question, stops when the answer is revealed, and shows "انتهى الوقت" (new copy) at 00:00 without revealing anything. The "٤ أنماط" chip uses Arabic digits. |
 | 38 actions | 38 | "حفظ نتيجة الجلسة" marks the result for the history (40, not built yet); every finished session already counts towards 33 and 34. Ayah chips play that ayah alone with the chosen reciter. "مراجعة الآيات" opens the Mushaf at the first ayah to review. The recommendations card and "إعادة تسميع الأخطاء" appear only when there is something to review; the recommendation text is shortened to not mention similar words. |
 
 ### 5.6 Designed features outside the confirmed list (do not build without approval)

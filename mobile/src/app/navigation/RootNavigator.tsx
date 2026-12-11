@@ -19,6 +19,7 @@ import { RecitersScreen } from '../../features/audio/RecitersScreen';
 import { TasmeeAnalyticsScreen } from '../../features/tasmee/TasmeeAnalyticsScreen';
 import { TasmeeHistoryScreen } from '../../features/tasmee/TasmeeHistoryScreen';
 import { TasmeeHubScreen } from '../../features/tasmee/TasmeeHubScreen';
+import { TasmeeRandomScreen } from '../../features/tasmee/TasmeeRandomScreen';
 import { TasmeeRepeatScreen } from '../../features/tasmee/TasmeeRepeatScreen';
 import { TasmeeRangeScreen } from '../../features/tasmee/TasmeeRangeScreen';
 import { TasmeeSessionScreen } from '../../features/tasmee/TasmeeSessionScreen';
@@ -122,6 +123,7 @@ export function RootNavigator() {
           <Stack.Screen name="TasmeeHistory" component={TasmeeHistoryScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="TasmeeAnalytics" component={TasmeeAnalyticsScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="TasmeeRepeat" component={TasmeeRepeatScreen} options={{ animation: 'slide_from_left' }} />
+          <Stack.Screen name="TasmeeRandom" component={TasmeeRandomScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="HisnIndex" component={HisnIndexScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="AdhkarChapter" component={AdhkarChapterScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="Pending" options={({ route }) => ({ headerShown: true, title: route.params.title })}>

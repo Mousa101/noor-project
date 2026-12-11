@@ -48,6 +48,8 @@ export type RootStackParamList = {
   TasmeeAnalytics: undefined;
   /** Screen 39, memorization by repetition; without params, the last range used. */
   TasmeeRepeat: { surah: number; from: number; to: number } | undefined;
+  /** Screen 42, the random test. */
+  TasmeeRandom: undefined;
   /** Screen 14, Hisn al-Muslim index. */
   HisnIndex: undefined;
   /** Screen 13: one Hisn al-Muslim chapter, or a daily category's chapters (with its title) from 10. */

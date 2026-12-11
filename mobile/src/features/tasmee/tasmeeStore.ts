@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { zustandKvStorage } from '../../shared/storage/kvStorage';
+import type { RandomMode } from './tasmeeRandom';
 import {
   type ActiveSession,
   MAX_RESULTS,
@@ -41,6 +42,9 @@ interface TasmeeState {
   repeatChoice: RepeatChoice;
   /** The "مخصص" count, kept when another choice is picked. */
   customTimes: number;
+  /** The random test's mode and countdown switch (42). */
+  randomMode: RandomMode;
+  randomTimer: boolean;
 
   start: (config: SessionConfig, now?: number) => void;
   reveal: (now?: number) => void;
@@ -57,6 +61,8 @@ interface TasmeeState {
   setLastRepeat: (range: RepeatRange) => void;
   setRepeatChoice: (choice: RepeatChoice) => void;
   setCustomTimes: (times: number) => void;
+  setRandomMode: (mode: RandomMode) => void;
+  setRandomTimer: (on: boolean) => void;
 }
 
 /** How many passes the repetition mode makes with the current choice. */
@@ -69,7 +75,7 @@ function record(results: SessionResult[], result: SessionResult): SessionResult[
 }
 
 /**
- * Tasmee' (screens 33–41). Everything stays on this device, for guests and registered users alike (cloud sync
+ * Tasmee' (screens 33–42). Everything stays on this device, for guests and registered users alike (cloud sync
  * is D-09). No audio is stored here.
  */
 export const useTasmee = create<TasmeeState>()(
@@ -81,6 +87,8 @@ export const useTasmee = create<TasmeeState>()(
       lastRepeat: null,
       repeatChoice: 5,
       customTimes: CUSTOM_TIMES.initial,
+      randomMode: 'ayat',
+      randomTimer: false,
 
       start: (config, now = Date.now()) => set({ active: startSession(config, now), lastSetup: { ...config, ayahs: undefined } }),
       reveal: (now = Date.now()) => set(s => (s.active ? { active: revealWord(s.active, now) } : s)),
@@ -114,18 +122,22 @@ export const useTasmee = create<TasmeeState>()(
       setLastRepeat: lastRepeat => set({ lastRepeat }),
       setRepeatChoice: repeatChoice => set({ repeatChoice }),
       setCustomTimes: times => set({ customTimes: Math.min(CUSTOM_TIMES.max, Math.max(CUSTOM_TIMES.min, Math.round(times))) }),
+      setRandomMode: randomMode => set({ randomMode }),
+      setRandomTimer: randomTimer => set({ randomTimer }),
       toggleReviewed: id => set(s => ({ results: s.results.map(r => (r.id === id ? { ...r, reviewed: !isReviewed(r) } : r)) })),
     }),
     {
       name: 'noor.tasmee.v1',
       storage: createJSONStorage(() => zustandKvStorage),
-      partialize: ({ active, results, lastSetup, lastRepeat, repeatChoice, customTimes }) => ({
+      partialize: ({ active, results, lastSetup, lastRepeat, repeatChoice, customTimes, randomMode, randomTimer }) => ({
         active,
         results,
         lastSetup,
         lastRepeat,
         repeatChoice,
         customTimes,
+        randomMode,
+        randomTimer,
       }),
     },
   ),
