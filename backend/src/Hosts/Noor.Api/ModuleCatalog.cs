@@ -1,5 +1,7 @@
 using Noor.BuildingBlocks.Infrastructure.Modules;
+using Noor.Modules.Creators.Endpoints;
 using Noor.Modules.Identity.Endpoints;
+using Noor.Modules.Shorts.Endpoints;
 using Noor.Modules.Tafsir.Endpoints;
 
 namespace Noor.Api;
@@ -14,5 +16,7 @@ public static class ModuleCatalog
     [
         new IdentityModule(),
         new TafsirModule(),
+        new CreatorsModule(),
+        new ShortsModule(),
     ];
 }

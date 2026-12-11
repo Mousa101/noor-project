@@ -78,14 +78,14 @@ Owner: Backend lead · Updated 2026-11-26 · Status: **contract outline**. Reque
 |---|---|---|---|
 | GET `/shorts/feed?tab=picks|following&cursor=` | Public (`following` = R) | Published feed | 17, 01 |
 | GET `/shorts/{id}` | Public (published) / Owner / moderator | Detail incl. verse range, reciter, creator summary | 16 |
-| GET `/shorts/{id}/playback?purpose=stream|download` | Same as above | `{hlsUrl, posterUrl, expiresAt}` (signed) | 16, 17, 21 |
+| GET `/shorts/{id}/playback?purpose=stream|download` | Same as above | `{hlsUrl, posterUrl, expiresAt}` (signed, ≤ 10 min). Links are path-scoped: `…/media/s/{expires}/{signature}/{shortId}/master.m3u8`, so the playlist's relative segment URLs carry the same token (ADR-041; dev: served by the API, production: CDN per D-01). `download` is not built yet | 16, 17, 21 |
 | GET `/shorts/{id}/related` | Public | Related by verse | 16 |
 | GET `/shorts/by-verse/{verseKey}` | Public | Shorts covering a verse | 06, 09 (💡 entry) |
 | POST `/shorts/{id}/views` | Public (rate-limited) | View ping (dedup) | 16, 17 |
 | GET `/shorts/topics` | Public | Topic chips | 20 |
 | GET `/series?featured=&cursor=` · GET `/series/{id}` | Public | Series (D-23) | 18, 20 |
 | GET `/creators/{id}` | Public | Creator profile | 18 |
-| GET `/creators/{id}/shorts?sort=newest|popular&surah=&q=&cursor=` | Public | Creator shorts | 18, 19 |
+| GET `/creators/{id}/shorts?sort=newest|popular&fromVerse=&toVerse=&q=&cursor=` | Public | Creator shorts; the surah filter (19) sends the surah's VerseId range from the app's Quran data (the backend holds no Quran text or surah table, ADR-041) | 18, 19 |
 | GET `/creators/{id}/series` | Public | Creator series | 18 |
 | POST · DELETE `/creators/{id}/follow` | R | Follow / unfollow | 16, 17, 18 |
 | PUT `/creators/{id}/notifications` `{notifyOnPublish}` | R | Bell toggle | 18 |

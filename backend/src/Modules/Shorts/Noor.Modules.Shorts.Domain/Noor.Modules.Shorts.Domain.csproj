@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Noor.SharedKernel\Noor.SharedKernel.csproj" />
+    <ProjectReference Include="..\Noor.Modules.Shorts.Contracts\Noor.Modules.Shorts.Contracts.csproj" />
+  </ItemGroup>
+</Project>

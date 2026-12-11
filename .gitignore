@@ -43,3 +43,5 @@ Thumbs.db
 tools/content-import/packages/
 # The recitation model is a build artefact (tools/recitation-model/README.md)
 tools/recitation-model/out/
+# Synthetic Shorts test media and manifest (tools/shorts-dev-seed/README.md)
+tools/shorts-dev-seed/out/

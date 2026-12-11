@@ -40,6 +40,10 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         builder.UseSetting("Identity:Bootstrap:SuperAdminEmail", BootstrapAdminEmail);
         builder.UseSetting("Tafsir:ImportDirectory", SyntheticTafsir.CreateImportDirectory());
         builder.UseSetting("RecitationModel:File", RecitationModelTests.CreateModelFile());
+        builder.UseSetting("DevSeed:ShortsManifest", SyntheticShorts.CreateManifest());
+        builder.UseSetting("Media:Local:Root", SyntheticShorts.MediaRoot);
+        builder.UseSetting("Media:Local:SigningKey", SyntheticShorts.SigningKey);
+        builder.UseSetting("Media:Local:PublicBaseUrl", "http://localhost");
     }
 
     public override async ValueTask DisposeAsync()

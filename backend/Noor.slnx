@@ -19,6 +19,20 @@
     <Project Path="src/Modules/Identity/Noor.Modules.Identity.Endpoints/Noor.Modules.Identity.Endpoints.csproj" />
     <Project Path="src/Modules/Identity/Noor.Modules.Identity.Infrastructure/Noor.Modules.Identity.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/Creators/">
+    <Project Path="src/Modules/Creators/Noor.Modules.Creators.Application/Noor.Modules.Creators.Application.csproj" />
+    <Project Path="src/Modules/Creators/Noor.Modules.Creators.Contracts/Noor.Modules.Creators.Contracts.csproj" />
+    <Project Path="src/Modules/Creators/Noor.Modules.Creators.Domain/Noor.Modules.Creators.Domain.csproj" />
+    <Project Path="src/Modules/Creators/Noor.Modules.Creators.Endpoints/Noor.Modules.Creators.Endpoints.csproj" />
+    <Project Path="src/Modules/Creators/Noor.Modules.Creators.Infrastructure/Noor.Modules.Creators.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Shorts/">
+    <Project Path="src/Modules/Shorts/Noor.Modules.Shorts.Application/Noor.Modules.Shorts.Application.csproj" />
+    <Project Path="src/Modules/Shorts/Noor.Modules.Shorts.Contracts/Noor.Modules.Shorts.Contracts.csproj" />
+    <Project Path="src/Modules/Shorts/Noor.Modules.Shorts.Domain/Noor.Modules.Shorts.Domain.csproj" />
+    <Project Path="src/Modules/Shorts/Noor.Modules.Shorts.Endpoints/Noor.Modules.Shorts.Endpoints.csproj" />
+    <Project Path="src/Modules/Shorts/Noor.Modules.Shorts.Infrastructure/Noor.Modules.Shorts.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/src/Modules/Tafsir/">
     <Project Path="src/Modules/Tafsir/Noor.Modules.Tafsir.Application/Noor.Modules.Tafsir.Application.csproj" />
     <Project Path="src/Modules/Tafsir/Noor.Modules.Tafsir.Contracts/Noor.Modules.Tafsir.Contracts.csproj" />
