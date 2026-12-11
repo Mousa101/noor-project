@@ -18,7 +18,7 @@ import { useTasmee } from './tasmeeStore';
  * Screen 33, the Tasmee' hub (design/mobile/screens/33-tasmee-hub), opened from the Tasmee' segment of the
  * Quran tab. Today's minutes and ayat, the daily goal (the design's default of 20 minutes or 40 ayat; no goal
  * settings are designed), "متابعة الجلسة السابقة" for a session left unfinished, and the four ways in. Only
- * "التسميع من الحفظ" and the history (40) are built; repetition (39), random test (42) and analytics (41) open
+ * "التسميع من الحفظ", the history (40) and analytics (41) are built; repetition (39) and random test (42) open
  * the phase placeholder until they are built.
  */
 export function TasmeeHubScreen() {
@@ -175,7 +175,7 @@ export function TasmeeHubScreen() {
 
         <Pressable
           accessibilityRole="button"
-          onPress={() => pending(t('tasmee.analytics'), '41')}
+          onPress={() => navigation.navigate('TasmeeAnalytics')}
           style={[styles.analytics, { backgroundColor: colors.surfaceContainerLow }]}
           testID="tasmee-analytics"
         >

@@ -81,7 +81,7 @@ Bottom tabs (canonical, RTL order): الرئيسية Home · القرآن Quran 
  Quran (04: segments القراءة Reading · الاستماع Listening · التسميع Tasmee')
            ─► Mushaf reader (06/43) ─► Tafsir (09), Tajweed settings (05), Audio player (08)
            ─► Reciters library (07) ─► Audio player (08)
-           ─► [Tasmee' segment] Tasmee' hub (33) ─► 34…42   ADR-040 (33–36, 38, 40 built)
+           ─► [Tasmee' segment] Tasmee' hub (33) ─► 34…42   ADR-040 (33–36, 38, 40, 41 built)
  Shorts (17 feed: "متابعة" Following / "مختارات نور" NOOR picks)
            ─► Short details (16) ─► Creator profile (18) ─► Creator content list (19)
            ─► Library (20) ─► Saved & offline (21)
@@ -132,7 +132,7 @@ The navigation graph is **inferred from labels**. The exports contain no links.
 | 21 | Saved & offline | Bookmarks, Shorts | G,R | Tabs: saved shorts (34), **verse bookmarks (52)**, followed series (6), offline downloads (12) with storage use, collections/folders (create), multi-select, recent saved list (download state, delete, share), play all, **export favourites**, footer "synced with your cloud account" (R variant) | Bookmark sync (R). Offline video download needs a **download-entitled signed URL**. | R: `/api/v1/sync/changes`; `GET /api/v1/shorts/{id}/playback?purpose=download` | Local bookmarks/collections, downloaded files |
 | 22 | Content report | Moderation | **R** (inferred; see D-17) | Policy banner, reported short summary (timestamp, verse, creator), required reason (Quran text error = **high priority**, tafsir/attribution error, IP/misattributed recitation, inappropriate, other), details (≤400), attachment (PNG/JPG ≤5 MB) or link, submit, success toast | Create report, attachment upload, priority routing | `POST /api/v1/reports/attachments` (pre-signed), `POST /api/v1/reports` | Short ID, playback timestamp, reason catalogue |
 
-### Tasmee' (ADR-040, 2026-12-03): 33–36 and 38 built for the manual flow (P2-T4), 40 (P2-T5); voice reveal, 37, 39, 41 and 42 still to build
+### Tasmee' (ADR-040, 2026-12-03): 33–36 and 38 built for the manual flow (P2-T4), 40 (P2-T5), 41 (P2-T6); voice reveal, 37, 39 and 42 still to build
 | # | Screen | Notes |
 |---|---|---|
 | 33 | Tasmee' hub (Quran tab › Tasmee' segment) | Daily goal, resume session, modes (from memory / repetition / random test), history, analytics |
@@ -307,6 +307,11 @@ Every admin screen is missing. The minimum set for the confirmed scope:
 | History summary card | 40 | "هذا الأسبوع" counts from Saturday. The ring (unlabelled in the design) is the share of every tested ayah recited without revealing a word. "إجمالي الوقت" covers all sessions. |
 | History search and empty | 40 | Search matches a surah name or number, or an ayah number inside the session's range. With no session at all the empty state reads "لا توجد جلسات بعد / ستظهر هنا كل جلسة تسميع تُتمّها." (new copy) without the reset button. |
 | History replay | 40 | The sheet's ▶ "استماع للتسجيل" is hidden until recording for self-review is built. |
+| Summary header | 41 | Detail header titled "إحصائيات وتحليلات الحفظ" (the hub's link text); the ⋮ menu is hidden. |
+| What "mastered" means | 41 | ADR-040: an ayah is mastered when its latest test was recited without revealing a word. "١٢ سورة • ٣ أجزاء" and "الصفحات المتقنة" count surahs, juz and Madani pages whose every ayah is mastered; "ثبات" is the share of tested ayat whose latest test was recited without help; "ساعات التلاوة" is the time spent in Tasmee' sessions (minutes under an hour). Confirm. |
+| Activity periods | 41 | Daily bars are today's minutes by prayer period, from the saved location's prayer times: وتر = midnight to Fajr, فجر = Fajr to sunrise, ضحى = sunrise to Dhuhr, … عشاء = Isha to midnight. Without a location, the bars are replaced by "حدّد موقعك لعرض نشاط اليوم حسب أوقات الصلاة." (new copy). Weekly = Saturday to Friday. Monthly = weeks of the month (أسبوع ١…٥); the design's extra bars "إضافي / مراجعة / تثبيت" are sample data and dropped. The tallest bar is gold (the design's "peak"). A session counts when it ended. The "ممتاز" badge is hidden: no rule for it is designed. The period subtitles are the design's copy. |
+| Goals | 41 | The daily goal is 33's (20 minutes or 40 ayat), shown as minutes; "أوشكت على الإتمام" from half way, "أتممت ورد اليوم" when done, otherwise 33's remaining-ayat line. "مستوى المواظبة" = days in a row with a finished session, counted from today or yesterday; "مستقر" from 7 days; "مواظبة هادئة" shown when the streak is at least one day. "هدف السورة الحالية" follows the session in progress, else the latest session. Confirm. |
+| Needs attention | 41 | Up to five ayat whose latest test needed words revealed. Tags: "تحتاج تثبيت", or "تكرر الكشف" (replacing "أخطاء متكررة") when revealed in more than one session, with "كُشفت كلمات منها في جلستين" instead of "تكرار الخطأ: ٣ مرات في التشكيل" (no mistake types, ADR-040). "متشابهات" is not built: no verified similar-verses source exists (rule 1). "مراجعة وتثبيت" starts a hidden one-ayah session instead of toggling "تمت المراجعة" in place. When nothing needs attention, a card says so (new copy). Confirm. |
 | 38 actions | 38 | "حفظ نتيجة الجلسة" marks the result for the history (40, not built yet); every finished session already counts towards 33 and 34. Ayah chips play that ayah alone with the chosen reciter. "مراجعة الآيات" opens the Mushaf at the first ayah to review. The recommendations card and "إعادة تسميع الأخطاء" appear only when there is something to review; the recommendation text is shortened to not mention similar words. |
 
 ### 5.6 Designed features outside the confirmed list (do not build without approval)

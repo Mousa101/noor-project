@@ -101,3 +101,20 @@ export function weekSessionsLabel(t: TFunction, n: number): string {
   });
   return t('tasmee.historyWeek', { sessions });
 }
+
+type Unit = 'surah' | 'juz' | 'page' | 'minute' | 'hour' | 'day' | 'session';
+
+/** "سورتان", "٣ أجزاء", "١٢ صفحة"… for the counted units of 40 and 41. */
+export function countLabel(t: TFunction, unit: Unit, n: number): string {
+  return countForm(n, {
+    one: t(`tasmee.${unit}One`),
+    two: t(`tasmee.${unit}Two`),
+    few: t(`tasmee.${unit}Few`, { n: num(n) }),
+    many: t(`tasmee.${unit}Many`, { n: num(n) }),
+  });
+}
+
+/** Minutes below an hour, whole hours from there ("٢٥ دقيقة", "١٨ ساعة"). */
+export function timeAmount(t: TFunction, minutes: number): string {
+  return minutes < 60 ? countLabel(t, 'minute', minutes) : countLabel(t, 'hour', Math.floor(minutes / 60));
+}
