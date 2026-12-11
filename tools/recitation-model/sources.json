@@ -1,0 +1,33 @@
+{
+  "model": "tarteel-ai/whisper-base-ar-quran",
+  "revision": "fa07a8388b0a3969473357a48146320dd8cfbd36",
+  "license": "Apache-2.0",
+  "melFiltersCommit": "c5d42560760a05584c1c79546a098287e5a771eb",
+  "files": [
+    {
+      "name": "config.json",
+      "url": "https://huggingface.co/{model}/resolve/{revision}/config.json",
+      "sha256": "31e690221f47d7505f9d14c807a241c941aef7815ba1132654f1b7feea2cdbae"
+    },
+    {
+      "name": "vocab.json",
+      "url": "https://huggingface.co/{model}/resolve/{revision}/vocab.json",
+      "sha256": "e2aa043ef015641d363d8288e7c241c85e36a5c761fb303598e0710233344387"
+    },
+    {
+      "name": "added_tokens.json",
+      "url": "https://huggingface.co/{model}/resolve/{revision}/added_tokens.json",
+      "sha256": "5687ef031827f4c9fa3e7cbdd7fd915de0d6c7c6416463a28c63cbe1cf99a07a"
+    },
+    {
+      "name": "pytorch_model.bin",
+      "url": "https://huggingface.co/{model}/resolve/{revision}/pytorch_model.bin",
+      "sha256": "ec75894993a4570a237b2b1c19fd8a448f1e8f6e083cfab699574f7be53874fa"
+    },
+    {
+      "name": "mel_filters.npz",
+      "url": "https://raw.githubusercontent.com/openai/whisper/{melFiltersCommit}/whisper/assets/mel_filters.npz",
+      "sha256": "7450ae70723a5ef9d341e3cee628c7cb0177f36ce42c44b7ed2bf3325f0f6d4c"
+    }
+  ]
+}
