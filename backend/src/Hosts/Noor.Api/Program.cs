@@ -40,6 +40,7 @@ try
     app.UseAuthorization();
 
     app.MapNoorApi();
+    app.MapRecitationModel();
     app.MapNoorModules(modules);
 
     await app.RunAsync();

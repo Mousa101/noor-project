@@ -39,6 +39,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         builder.UseSetting("RateLimiting:AuthPermitLimit", "10000");
         builder.UseSetting("Identity:Bootstrap:SuperAdminEmail", BootstrapAdminEmail);
         builder.UseSetting("Tafsir:ImportDirectory", SyntheticTafsir.CreateImportDirectory());
+        builder.UseSetting("RecitationModel:File", RecitationModelTests.CreateModelFile());
     }
 
     public override async ValueTask DisposeAsync()

@@ -41,3 +41,5 @@ Thumbs.db
 
 # Local content packages (real Quran data is never committed; see tools/content-import/README.md)
 tools/content-import/packages/
+# The recitation model is a build artefact (tools/recitation-model/README.md)
+tools/recitation-model/out/
