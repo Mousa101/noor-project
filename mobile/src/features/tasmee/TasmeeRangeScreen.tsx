@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { type RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
+import type { RootStackParamList } from '../../app/navigation/types';
 import { radii, spacing } from '../../app/theme/tokens';
 import { useTheme } from '../../app/theme/ThemeProvider';
 import { AppText } from '../../shared/ui/AppText';
@@ -17,14 +18,17 @@ import { useTasmee } from './tasmeeStore';
  * Screen 34, choosing what to recite (design/mobile/screens/34-tasmee-range-picker), surahs only: search by
  * name or number, the quick pick (the last range set up on 35), and every surah with its mastery: the share of
  * its ayat whose latest test was recited without revealing a word, and when it was last tested. Hidden until
- * built: the juz/pages/range tabs (juz and page lists are gap M12) and the "more" menu.
+ * built: the juz/pages/range tabs (juz and page lists are gap M12) and the "more" menu. Also opened from the
+ * repetition mode (39) to choose its range (`purpose: 'repeat'`).
  */
 export function TasmeeRangeScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const navigation = useNavigation();
   const results = useTasmee(s => s.results);
-  const lastSetup = useTasmee(s => s.lastSetup);
+  const purpose = useRoute<RouteProp<RootStackParamList, 'TasmeeRange'>>().params?.purpose ?? 'session';
+  // The quick pick is the last range used for the same purpose.
+  const lastSetup = useTasmee(s => (purpose === 'repeat' ? s.lastRepeat : s.lastSetup));
   const [query, setQuery] = useState('');
   const list = useMemo(() => searchSurahs(query), [query]);
   const now = Date.now();
@@ -58,7 +62,7 @@ export function TasmeeRangeScreen() {
           </View>
           <Pressable
             accessibilityRole="button"
-            onPress={() => navigation.navigate('TasmeeSetup', { surah: lastSetup.surah, from: lastSetup.from, to: lastSetup.to })}
+            onPress={() => navigation.navigate('TasmeeSetup', { surah: lastSetup.surah, from: lastSetup.from, to: lastSetup.to, purpose })}
             style={[styles.quickButton, { backgroundColor: colors.primary }]}
             testID="tasmee-quick-start"
           >
@@ -86,7 +90,7 @@ export function TasmeeRangeScreen() {
             item={item}
             mastery={surahMastery(results, item.number)}
             now={now}
-            onPress={() => navigation.navigate('TasmeeSetup', { surah: item.number })}
+            onPress={() => navigation.navigate('TasmeeSetup', { surah: item.number, purpose })}
           />
         )}
       />

@@ -4,8 +4,8 @@ import TrackPlayer, {
   Event,
   type PlaybackActiveTrackChangedEvent,
 } from 'react-native-track-player';
-import { surah, verseKey } from '../quran/quranData';
-import { type SleepSetting, type VerseRange, afterAyah } from './audioModel';
+import { surah, verseIdOf, verseKey } from '../quran/quranData';
+import { type SleepSetting, type VerseRange, afterAyah, afterDrillAyah } from './audioModel';
 import { sourceFor, surahVerseIds } from './audioSource';
 import { useAudio } from './audioStore';
 import { recording as findRecording } from './reciters';
@@ -108,6 +108,54 @@ export function setSleep(setting: SleepSetting) {
   }
 }
 
+/**
+ * Starts a repetition drill (Tasmee' screen 39): ayat `fromAyah`…`toAyah` of a surah, `times` passes, then a
+ * pause back at the first ayah. Other playback (playSurah) ends the drill.
+ */
+export async function playDrill(recordingId: string, surahNumber: number, fromAyah: number, toAyah: number, times: number) {
+  await playSurah(recordingId, surahNumber, fromAyah);
+  useAudio.getState().setDrill({ from: verseIdOf(surahNumber, fromAyah), to: verseIdOf(surahNumber, toAyah), times, passes: 0 });
+}
+
+/** Changes how many passes the drill in progress makes; it stops after the current pass if already reached. */
+export function setDrillTimes(times: number) {
+  const { drill, setDrill } = useAudio.getState();
+  if (drill) {
+    setDrill({ ...drill, times });
+  }
+}
+
+export async function stopDrill() {
+  if (useAudio.getState().drill) {
+    useAudio.getState().setDrill(null);
+    await TrackPlayer.pause();
+  }
+}
+
+/** Applies the drill rules when an ayah ends; false when no drill is set. */
+async function drillStep(finished: number, queueEnded: boolean): Promise<boolean> {
+  const drill = useAudio.getState().drill;
+  if (!drill) {
+    return false;
+  }
+  const decision = afterDrillAyah(finished, drill);
+  if (decision.action === 'continue') {
+    return true;
+  }
+  plays = 1;
+  useAudio.getState().setDrill({ ...drill, passes: decision.passes });
+  if (decision.action === 'jump') {
+    await skipToVerse(decision.verseId);
+    if (queueEnded) {
+      await TrackPlayer.play();
+    }
+  } else {
+    await TrackPlayer.pause();
+    await skipToVerse(drill.from);
+  }
+  return true;
+}
+
 /** Track changes: count plays and apply repeat-ayah / range rules when an ayah ended by itself. */
 export async function onActiveTrackChanged(event: PlaybackActiveTrackChangedEvent) {
   const current = event.track?.id ? Number(event.track.id) : null;
@@ -118,6 +166,9 @@ export async function onActiveTrackChanged(event: PlaybackActiveTrackChangedEven
     return;
   }
   const finished = Number(event.lastTrack.id);
+  if (await drillStep(finished, false)) {
+    return;
+  }
   const queue = await TrackPlayer.getQueue();
   const lastVerse = Number(queue[queue.length - 1].id);
   const { repeatAyah, range } = useAudio.getState();
@@ -142,6 +193,9 @@ export async function onQueueEnded() {
     return;
   }
   const lastVerse = Number(queue[queue.length - 1].id);
+  if (await drillStep(lastVerse, true)) {
+    return;
+  }
   const { repeatAyah, range } = useAudio.getState();
   const decision = afterAyah(lastVerse, lastVerse, { repeatAyah, range, plays });
   if (decision.action === 'replay') {

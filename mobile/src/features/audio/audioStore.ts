@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { zustandKvStorage } from '../../shared/storage/kvStorage';
 import { verseKey } from '../quran/quranData';
-import type { RepeatCount, SleepSetting, VerseRange } from './audioModel';
+import type { Drill, RepeatCount, SleepSetting, VerseRange } from './audioModel';
 import { DEFAULT_RECITER, RECITERS } from './reciters';
 
 export interface ListenEntry {
@@ -30,6 +30,8 @@ interface AudioState {
   sleep: SleepSetting;
   /** The recording and surah being played this session. */
   nowPlaying: { recordingId: string; surah: number } | null;
+  /** Session only: the repetition drill of Tasmee' screen 39, while one is set. */
+  drill: Drill | null;
 
   selectReciter: (id: string) => void;
   selectRecording: (reciterId: string, recordingId: string) => void;
@@ -41,6 +43,7 @@ interface AudioState {
   setRepeatAyah: (count: RepeatCount) => void;
   setRange: (range: VerseRange | null) => void;
   setSleep: (setting: SleepSetting) => void;
+  setDrill: (drill: Drill | null) => void;
 }
 
 const toggle = <T>(list: readonly T[], value: T) => (list.includes(value) ? list.filter(v => v !== value) : [...list, value]);
@@ -68,13 +71,14 @@ export const useAudio = create<AudioState>()(
       range: null,
       sleep: null,
       nowPlaying: null,
+      drill: null,
 
       selectReciter: reciterId => set({ reciterId }),
       selectRecording: (reciterId, recordingId) =>
         set(s => ({ reciterId, recordingByReciter: { ...s.recordingByReciter, [reciterId]: recordingId } })),
       toggleFavouriteReciter: id => set(s => ({ favouriteReciters: toggle(s.favouriteReciters, id) })),
       toggleFavouriteSurah: n => set(s => ({ favouriteSurahs: toggle(s.favouriteSurahs, n) })),
-      startedSurah: (recordingId, surah) => set({ nowPlaying: { recordingId, surah }, range: null }),
+      startedSurah: (recordingId, surah) => set({ nowPlaying: { recordingId, surah }, range: null, drill: null }),
       listened: (verseId, _artist, now = Date.now()) => {
         const playing = get().nowPlaying;
         if (!playing) {
@@ -92,6 +96,7 @@ export const useAudio = create<AudioState>()(
       setRepeatAyah: repeatAyah => set({ repeatAyah }),
       setRange: range => set({ range }),
       setSleep: sleep => set({ sleep }),
+      setDrill: drill => set({ drill }),
     }),
     {
       name: 'noor.audio.v1',

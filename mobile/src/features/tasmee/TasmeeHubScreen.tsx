@@ -18,8 +18,8 @@ import { useTasmee } from './tasmeeStore';
  * Screen 33, the Tasmee' hub (design/mobile/screens/33-tasmee-hub), opened from the Tasmee' segment of the
  * Quran tab. Today's minutes and ayat, the daily goal (the design's default of 20 minutes or 40 ayat; no goal
  * settings are designed), "متابعة الجلسة السابقة" for a session left unfinished, and the four ways in. Only
- * "التسميع من الحفظ", the history (40) and analytics (41) are built; repetition (39) and random test (42) open
- * the phase placeholder until they are built.
+ * "التسميع من الحفظ", repetition (39; its last range, or 34 to choose one), the history (40) and analytics (41)
+ * are built; the random test (42) opens the phase placeholder until it is built.
  */
 export function TasmeeHubScreen() {
   const { t } = useTranslation();
@@ -27,6 +27,7 @@ export function TasmeeHubScreen() {
   const navigation = useNavigation();
   const results = useTasmee(s => s.results);
   const active = useTasmee(s => s.active);
+  const lastRepeat = useTasmee(s => s.lastRepeat);
   const now = Date.now();
   const today = todayStats(results, active, now);
   const percent = Math.round(today.progress * 100);
@@ -34,7 +35,7 @@ export function TasmeeHubScreen() {
   const pending = (title: string, designRef: string) => navigation.navigate('Pending', { title, phase: 2, designRef });
   const modes: { key: string; icon: IconName; title: string; body: string; tone: 'primary' | 'sage' | 'gold' | 'neutral'; onPress: () => void }[] = [
     { key: 'memory', icon: 'record_voice_over', title: t('tasmee.modeMemory'), body: t('tasmee.modeMemoryBody'), tone: 'primary', onPress: () => navigation.navigate('TasmeeRange') },
-    { key: 'repeat', icon: 'repeat', title: t('tasmee.modeRepeat'), body: t('tasmee.modeRepeatBody'), tone: 'sage', onPress: () => pending(t('tasmee.modeRepeat'), '39') },
+    { key: 'repeat', icon: 'repeat', title: t('tasmee.modeRepeat'), body: t('tasmee.modeRepeatBody'), tone: 'sage', onPress: () => (lastRepeat ? navigation.navigate('TasmeeRepeat') : navigation.navigate('TasmeeRange', { purpose: 'repeat' })) },
     { key: 'random', icon: 'shuffle', title: t('tasmee.modeRandom'), body: t('tasmee.modeRandomBody'), tone: 'gold', onPress: () => pending(t('tasmee.modeRandom'), '42') },
     { key: 'history', icon: 'history_edu', title: t('tasmee.modeHistory'), body: t('tasmee.modeHistoryBody'), tone: 'neutral', onPress: () => navigation.navigate('TasmeeHistory') },
   ];

@@ -1,3 +1,6 @@
+/** Why 34 and 35 are choosing a range: a Tasmee' session (default) or the repetition mode (39). */
+export type TasmeePurpose = 'session' | 'repeat';
+
 export type RootStackParamList = {
   Splash: undefined;
   Welcome: undefined;
@@ -32,9 +35,9 @@ export type RootStackParamList = {
   /** Screen 33, Tasmee' hub (ADR-040). */
   TasmeeHub: undefined;
   /** Screen 34, choosing what to recite (surahs tab). */
-  TasmeeRange: undefined;
+  TasmeeRange: { purpose?: TasmeePurpose } | undefined;
   /** Screen 35, session setup for a surah (and optionally a range in it). */
-  TasmeeSetup: { surah?: number; from?: number; to?: number } | undefined;
+  TasmeeSetup: { surah?: number; from?: number; to?: number; purpose?: TasmeePurpose } | undefined;
   /** Screen 36, the session in progress (the store's active session). */
   TasmeeSession: undefined;
   /** Screen 38, the summary of a finished session. */
@@ -43,6 +46,8 @@ export type RootStackParamList = {
   TasmeeHistory: undefined;
   /** Screen 41, the memorization summary. */
   TasmeeAnalytics: undefined;
+  /** Screen 39, memorization by repetition; without params, the last range used. */
+  TasmeeRepeat: { surah: number; from: number; to: number } | undefined;
   /** Screen 14, Hisn al-Muslim index. */
   HisnIndex: undefined;
   /** Screen 13: one Hisn al-Muslim chapter, or a daily category's chapters (with its title) from 10. */

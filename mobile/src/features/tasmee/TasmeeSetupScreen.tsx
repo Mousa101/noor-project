@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { type RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import { type RouteProp, StackActions, useNavigation, useRoute } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { radii, spacing } from '../../app/theme/tokens';
@@ -23,6 +23,8 @@ const PREVIEW_WORDS = 4;
  * another on 34), the ayah range with steppers, and how the text is shown: hidden, gradual (the first word of
  * each ayah as a cue) or full. Hidden by ADR-040: "القراءة مع التتبع" (it needs voice tracking, a later task)
  * and the correction settings ("تنبيهات الأخطاء", "توقيت التصحيح"), since NOOR does not judge recitation.
+ * With `purpose: 'repeat'` it sets the range of the repetition mode (39): the recitation style and visibility
+ * sections do not apply there and are not shown, and the button reads "ابدأ التكرار".
  */
 export function TasmeeSetupScreen() {
   const { t } = useTranslation();
@@ -31,6 +33,7 @@ export function TasmeeSetupScreen() {
   const params = useRoute<RouteProp<RootStackParamList, 'TasmeeSetup'>>().params;
   const lastSetup = useTasmee(s => s.lastSetup);
   const start = useTasmee(s => s.start);
+  const purpose = params?.purpose ?? 'session';
 
   const surahNumber = params?.surah ?? lastSetup?.surah ?? 1;
   const s = findSurah(surahNumber);
@@ -54,6 +57,11 @@ export function TasmeeSetupScreen() {
   ];
 
   const begin = () => {
+    if (purpose === 'repeat') {
+      // Back to the repetition screen with the new range (pushed if it was not open).
+      navigation.dispatch(StackActions.popTo('TasmeeRepeat', { surah: surahNumber, from: range.from, to: range.to }));
+      return;
+    }
     start({ surah: surahNumber, from: range.from, to: range.to, visibility });
     navigation.navigate('TasmeeSession');
   };
@@ -93,7 +101,7 @@ export function TasmeeSetupScreen() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('tasmee.changeSurah')}
-          onPress={() => navigation.navigate('TasmeeRange')}
+          onPress={() => navigation.navigate('TasmeeRange', { purpose })}
           style={[styles.card, styles.surahCard, { backgroundColor: colors.surfaceCard, borderColor: colors.border }]}
           testID="tasmee-setup-surah"
         >
@@ -160,46 +168,56 @@ export function TasmeeSetupScreen() {
           </View>
         </View>
 
-        <AppText variant="labelMd" color={colors.onSurfaceVariant}>
-          {t('tasmee.styleTitle')}
-        </AppText>
-        <View style={[styles.card, styles.styleCard, { backgroundColor: colors.primaryContainer }]}>
-          <View style={[styles.circle, { backgroundColor: colors.primary }]}>
-            <Icon name="psychology" size={22} color={colors.tertiaryFixed} />
-          </View>
-          <AppText variant="headlineSm" color={colors.onPrimary}>
-            {t('tasmee.modeMemory')}
-          </AppText>
-          <AppText variant="bodyMd" color={colors.onPrimaryContainer}>
-            {t('tasmee.memoryCardBody')}
-          </AppText>
-        </View>
+        {purpose === 'session' && (
+          <>
+            <AppText variant="labelMd" color={colors.onSurfaceVariant}>
+              {t('tasmee.styleTitle')}
+            </AppText>
+            <View style={[styles.card, styles.styleCard, { backgroundColor: colors.primaryContainer }]}>
+              <View style={[styles.circle, { backgroundColor: colors.primary }]}>
+                <Icon name="psychology" size={22} color={colors.tertiaryFixed} />
+              </View>
+              <AppText variant="headlineSm" color={colors.onPrimary}>
+                {t('tasmee.modeMemory')}
+              </AppText>
+              <AppText variant="bodyMd" color={colors.onPrimaryContainer}>
+                {t('tasmee.memoryCardBody')}
+              </AppText>
+            </View>
 
-        <AppText variant="labelMd" color={colors.onSurfaceVariant}>
-          {t('tasmee.visibilityTitle')}
-        </AppText>
-        <View style={[styles.segments, { backgroundColor: colors.surfaceCard, borderColor: colors.border }]}>
-          {visibilities.map(v => {
-            const active = v.key === visibility;
-            return (
-              <Pressable
-                key={v.key}
-                accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
-                onPress={() => setVisibility(v.key)}
-                style={[styles.segment, active && { backgroundColor: colors.secondaryContainer }]}
-                testID={`tasmee-visibility-${v.key}`}
-              >
-                <Icon name={v.icon} size={22} color={active ? colors.primary : colors.onSurfaceVariant} />
-                <AppText variant="labelMd" color={active ? colors.primary : colors.onSurfaceVariant}>
-                  {v.label}
-                </AppText>
-              </Pressable>
-            );
-          })}
-        </View>
+            <AppText variant="labelMd" color={colors.onSurfaceVariant}>
+              {t('tasmee.visibilityTitle')}
+            </AppText>
+            <View style={[styles.segments, { backgroundColor: colors.surfaceCard, borderColor: colors.border }]}>
+              {visibilities.map(v => {
+                const active = v.key === visibility;
+                return (
+                  <Pressable
+                    key={v.key}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: active }}
+                    onPress={() => setVisibility(v.key)}
+                    style={[styles.segment, active && { backgroundColor: colors.secondaryContainer }]}
+                    testID={`tasmee-visibility-${v.key}`}
+                  >
+                    <Icon name={v.icon} size={22} color={active ? colors.primary : colors.onSurfaceVariant} />
+                    <AppText variant="labelMd" color={active ? colors.primary : colors.onSurfaceVariant}>
+                      {v.label}
+                    </AppText>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </>
+        )}
 
-        <Button label={t('tasmee.start')} icon="mic" iconColor={colors.tertiaryFixed} onPress={begin} testID="tasmee-start" />
+        <Button
+          label={purpose === 'repeat' ? t('tasmee.startRepeat') : t('tasmee.start')}
+          icon={purpose === 'repeat' ? 'repeat' : 'mic'}
+          iconColor={colors.tertiaryFixed}
+          onPress={begin}
+          testID="tasmee-start"
+        />
       </ScrollView>
     </SafeAreaView>
   );

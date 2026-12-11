@@ -61,3 +61,26 @@ export function clock(seconds: number): string {
   const m = Math.floor(s / 60);
   return `${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }
+
+/**
+ * A repetition drill (Tasmee' screen 39): play `from`…`to` (VerseIds; one ayah or a connected range) `times`
+ * times, one pass after another, then stop. Repeat-ayah and range-loop settings do not apply during a drill.
+ */
+export interface Drill {
+  from: number;
+  to: number;
+  times: number;
+  /** Passes completed so far. */
+  passes: number;
+}
+
+export type AfterDrillAyah = { action: 'continue' } | { action: 'jump'; verseId: number; passes: number } | { action: 'done'; passes: number };
+
+/** What to do when `finished` ends naturally during a drill. */
+export function afterDrillAyah(finished: number, drill: Drill): AfterDrillAyah {
+  if (finished < drill.to) {
+    return { action: 'continue' };
+  }
+  const passes = drill.passes + 1;
+  return passes >= drill.times ? { action: 'done', passes } : { action: 'jump', verseId: drill.from, passes };
+}
