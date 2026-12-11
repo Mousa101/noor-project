@@ -15,10 +15,14 @@ Use a new, empty folder for every download. Nothing here is committed: the model
 ```bash
 python -I tools/recitation-model/fetch.py /path/to/new-empty-folder      # standard library only
 python tools/recitation-model/convert.py /path/to/new-empty-folder ggml-whisper-base-ar-quran-f16.bin   # needs numpy
-sha256sum ggml-whisper-base-ar-quran-f16.bin
+whisper-quantize ggml-whisper-base-ar-quran-f16.bin ggml-whisper-base-ar-quran-q8_0.bin q8_0             # whisper.cpp b5907
+sha256sum ggml-whisper-base-ar-quran-q8_0.bin
 ```
-2026-12-11: 245 tensors, f16, **147,951,465 bytes** (the same size as whisper.cpp's own `ggml-base.bin`, as
+2026-12-11: f16 has 245 tensors, **147,951,465 bytes** (the same size as whisper.cpp's own `ggml-base.bin`, as
 expected for a fine-tuned base model).
+
+**Shipped file: `ggml-whisper-base-ar-quran-q8_0.bin`, 81,768,585 bytes, SHA-256
+`72194195f7d280adebec57acf2c6e01e209484322ec1cec21c275a3c0b1e3d77`.** The app checks this hash after download.
 
 ## What the converter does
 The same as whisper.cpp's `models/convert-h5-to-ggml.py` (v1.9.6), with two differences:
@@ -27,11 +31,17 @@ The same as whisper.cpp's `models/convert-h5-to-ggml.py` (v1.9.6), with two diff
 - **Decoder context = `max_target_positions` (448).** whisper.cpp's script writes `max_length`, which is 1024 in
   this model's config and would not match its 448 positional embeddings.
 
-## Checked so far
-Transcribed with whisper.cpp `b5907` (`whisper-cli -l ar`) on everyayah.com per-ayah recordings (Husary and
-al-Muaiqly), 16 kHz mono: 67:1, 67:2, 78:1, 112:1 verbatim; 2:255 with three slips (two words run
-together, one wrong letter, one extra word at the end). Those transcripts are the fixture
-`mobile/src/features/tasmee/__tests__/fixtures/recitationTranscripts.json` that the app's matcher is tested on.
+## Checked so far (2026-12-11)
+whisper.cpp `b5907` (`whisper-cli -l ar`) on everyayah.com per-ayah recordings, 16 kHz mono, 19 clips:
+Husary 1:4, 2:1, 2:2, 2:3, 2:255, 19:1, 20:1, 36:1, 38:1, 42:2, 67:1, 67:2, 78:1, 112:1 and al-Muaiqly 2:255,
+67:1, 67:2, 78:1, 112:1.
+- Verbatim apart from 2:255 (both reciters): two words run together, one wrong letter, Husary with one extra word.
+- The disconnected letters come out **as letters** (الم, كهيعص, يس, طه, عسق), not as their names.
+- Uthmani spellings are no problem: the model writes ordinary spelling (مالك, الكتاب, الصلاة).
+- **q8_0 gives exactly the f16 output on all 19 clips** at 55% of the size; q5_1 (59,707,625 bytes) adds one slip
+  in 2:255. Hence q8_0.
 
-Still to check: the disconnected letters (الٓمٓ, كٓهيعٓصٓ, يسٓ, طه: does the model write letters or names?), more
-reciters and ordinary voices, a quantized model (smaller download, faster on the phone) against the f16 one.
+The q8_0 transcripts are the fixture `mobile/src/features/tasmee/__tests__/fixtures/recitationTranscripts.json`
+that the app's matcher is tested on (each accepted for its own ayah, every other ayah refused).
+
+Still to check on the phone: ordinary voices and phone microphones, background noise, speed.

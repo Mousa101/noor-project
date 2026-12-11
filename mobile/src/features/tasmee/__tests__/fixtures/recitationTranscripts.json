@@ -1,5 +1,5 @@
 {
-  "source": "tarteel-ai/whisper-base-ar-quran @ fa07a8388b0a3969473357a48146320dd8cfbd36, converted by tools/recitation-model (f16), run with whisper.cpp b5907 whisper-cli -l ar on everyayah.com per-ayah MP3s resampled to 16 kHz mono. Verbatim model output, captured 2026-12-11.",
+  "source": "tarteel-ai/whisper-base-ar-quran @ fa07a8388b0a3969473357a48146320dd8cfbd36, converted by tools/recitation-model and quantized to q8_0 (identical output to f16 on every clip here), run with whisper.cpp b5907 whisper-cli -l ar on everyayah.com per-ayah MP3s resampled to 16 kHz mono. Verbatim model output, captured 2026-12-11.",
   "transcripts": [
     {
       "reciter": "Husary_128kbps",
@@ -60,6 +60,60 @@
       "surah": 112,
       "ayah": 1,
       "text": "قُلْ هُوَ اللَّهُ أَحَدٌ"
+    },
+    {
+      "reciter": "Husary_128kbps",
+      "surah": 1,
+      "ayah": 4,
+      "text": "مَالِكِ يَوْمِ الدِّينِ"
+    },
+    {
+      "reciter": "Husary_128kbps",
+      "surah": 2,
+      "ayah": 1,
+      "text": "الم"
+    },
+    {
+      "reciter": "Husary_128kbps",
+      "surah": 2,
+      "ayah": 2,
+      "text": "ذَلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ هُدًى لِلْمُتَّقِينَ"
+    },
+    {
+      "reciter": "Husary_128kbps",
+      "surah": 2,
+      "ayah": 3,
+      "text": "الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ وَيُقِيمُونَ الصَّلَاةَ وَمِمَّا رَزَقْنَاهُمْ يُنْفِقُونَ"
+    },
+    {
+      "reciter": "Husary_128kbps",
+      "surah": 19,
+      "ayah": 1,
+      "text": "كهيعص"
+    },
+    {
+      "reciter": "Husary_128kbps",
+      "surah": 20,
+      "ayah": 1,
+      "text": "طه"
+    },
+    {
+      "reciter": "Husary_128kbps",
+      "surah": 36,
+      "ayah": 1,
+      "text": "يس"
+    },
+    {
+      "reciter": "Husary_128kbps",
+      "surah": 38,
+      "ayah": 1,
+      "text": "ص وَالْقُرْآنِ ذِي الذِّكْرِ"
+    },
+    {
+      "reciter": "Husary_128kbps",
+      "surah": 42,
+      "ayah": 2,
+      "text": "عسق"
     }
   ]
 }

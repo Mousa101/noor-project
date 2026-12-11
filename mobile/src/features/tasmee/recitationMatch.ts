@@ -135,11 +135,35 @@ export function revealThreshold(skeletonLength: number): number {
   return skeletonLength <= 15 ? 0.85 : 0.8;
 }
 
-/** "This ayah was recited": the transcript contains the whole ayah, closely enough. */
+/** Longest skeleton that must be found as whole words: inside a longer word, two or three letters match anything. */
+const WHOLE_WORDS_UP_TO = 6;
+
+/** True when the transcript has these words, in this order, as whole words (compared by skeleton). */
+function containsWords(form: string, transcript: string): boolean {
+  const want = form.split(/\s+/).map(skeleton).filter(Boolean);
+  const heard = transcript.split(/\s+/).map(skeleton).filter(Boolean);
+  for (let i = 0; i + want.length <= heard.length; i++) {
+    if (want.every((w, k) => heard[i + k] === w)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * "This ayah was recited": the transcript contains the whole ayah, closely enough. Very short ayat
+ * (alif-lam-mim, "qul huwa Allahu ahad") must appear as whole words.
+ */
 export function isAyahRecited(words: readonly string[], transcript: string, opensWithDisconnectedLetters = false): boolean {
   return expectedForms(words, opensWithDisconnectedLetters).some(form => {
     const length = skeleton(form).length;
-    return length > 0 && similarity(form, transcript) >= revealThreshold(length);
+    if (length === 0) {
+      return false;
+    }
+    if (length <= WHOLE_WORDS_UP_TO) {
+      return containsWords(form, transcript);
+    }
+    return similarity(form, transcript) >= revealThreshold(length);
   });
 }
 
