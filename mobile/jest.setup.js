@@ -153,3 +153,14 @@ jest.mock('react-native-track-player', () => {
     useProgress: () => ({ position: state.position, duration: 30, buffered: 30 }),
   };
 });
+
+// whisper.rn (ADR-040 voice reveal): native only. Tests drive the recogniser through its listener instead.
+jest.mock('whisper.rn/index', () => ({
+  initWhisper: jest.fn(async () => ({
+    transcribeData: jest.fn(() => ({
+      stop: jest.fn(),
+      promise: Promise.resolve({ result: '', language: 'ar', segments: [], isAborted: false }),
+    })),
+    release: jest.fn(),
+  })),
+}));

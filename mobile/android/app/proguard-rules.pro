@@ -8,3 +8,6 @@
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
 # Add any project specific keep options here:
+
+# whisper.rn (Tasmee' voice reveal, ADR-040): JNI classes looked up by name
+-keep class com.rnwhisper.** { *; }

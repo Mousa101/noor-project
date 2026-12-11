@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable } from '../../shared/ui/Pressable';
 import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -15,6 +16,11 @@ import { ayahWords, clock } from './tasmeeModel';
 import { QUESTION_SECONDS, type Question, RANDOM_MODES, type RandomMode, answerOf, pickQuestion, secondsLeft, testedVerses } from './tasmeeRandom';
 import { num } from './tasmeeFormat';
 import { useTasmee } from './tasmeeStore';
+import { opensWithLetters } from './recitationMatch';
+import { useVoiceReveal, voiceErrorKey } from './voice/useVoiceReveal';
+import { VoiceSetupSheet } from './voice/VoiceSetupSheet';
+
+const NO_WORDS: readonly string[] = [];
 
 const MODE_CARDS: Record<RandomMode, { icon: IconName; title: string; badge: string; hint: string }> = {
   ayat: { icon: 'menu_book', title: 'tasmee.randomAyat', badge: 'tasmee.badgeAyat', hint: 'tasmee.hintAyat' },
@@ -26,8 +32,10 @@ const MODE_CARDS: Record<RandomMode, { icon: IconName; title: string; badge: str
 /**
  * Screen 42, the random test (design/mobile/screens/42-tasmee-random-test): four kinds of question, an optional
  * 45-second countdown with reset, and "سؤال عشوائي جديد". Questions come only from ayat already tested in
- * Tasmee'. ADR-040: the design's mic ("اضغط للتسميع") would need voice reveal (a later task), so the centre
- * button reveals the answer by hand, as on 36; nothing is judged or recorded. Not built: the ⋮ menu.
+ * Tasmee'. ADR-040: with the recitation model on the phone the centre button is the design's mic ("اضغط
+ * للتسميع"): it listens for the answer and reveals it once heard, and "اكشف الإجابة" below it reveals it by hand.
+ * Without the model the centre button reveals the answer by hand, as on 36. Nothing is judged or recorded. Not
+ * built: the ⋮ menu.
  * Interpretations in UI_MAPPING §5.5.
  */
 export function TasmeeRandomScreen() {
@@ -81,6 +89,17 @@ export function TasmeeRandomScreen() {
       setFrozen(secondsLeft(deadline, Date.now()));
     }
   };
+
+  const [setupOpen, setSetupOpen] = useState(false);
+  const answer = question ? answerOf(question) : null;
+  const voice = useVoiceReveal({
+    active: question !== null && !revealed,
+    words: answer?.words ?? NO_WORDS,
+    // The disconnected letters are only heard when the answer starts at the beginning of their ayah.
+    opensWithLetters:
+      question !== null && answer !== null && (answer.verseId !== question.verseId || question.cue === 0) && opensWithLetters(answer.verseId),
+    onRecited: reveal,
+  });
 
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: colors.surface }]} edges={['top']} testID="tasmee-random">
@@ -159,7 +178,7 @@ export function TasmeeRandomScreen() {
         </View>
 
         {question ? (
-          <QuestionCard question={question} revealed={revealed} onReveal={reveal} />
+          <QuestionCard question={question} revealed={revealed} onReveal={reveal} voice={voice} onEnableVoice={() => setSetupOpen(true)} />
         ) : (
           <View style={[styles.card, styles.empty, { backgroundColor: colors.surfaceContainerLowest, borderColor: colors.border }]} testID="tasmee-random-empty">
             <Icon name="menu_book" size={32} color={colors.primary} />
@@ -196,11 +215,31 @@ export function TasmeeRandomScreen() {
           </Pressable>
         )}
       </ScrollView>
+      <VoiceSetupSheet
+        visible={setupOpen}
+        onClose={() => setSetupOpen(false)}
+        onStart={() => {
+          setSetupOpen(false);
+          voice.toggle();
+        }}
+      />
     </SafeAreaView>
   );
 }
 
-function QuestionCard({ question, revealed, onReveal }: { question: Question; revealed: boolean; onReveal: () => void }) {
+function QuestionCard({
+  question,
+  revealed,
+  onReveal,
+  voice,
+  onEnableVoice,
+}: {
+  question: Question;
+  revealed: boolean;
+  onReveal: () => void;
+  voice: ReturnType<typeof useVoiceReveal>;
+  onEnableVoice: () => void;
+}) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const key = verseKey(question.verseId);
@@ -271,7 +310,33 @@ function QuestionCard({ question, revealed, onReveal }: { question: Question; re
         </AppText>
       </View>
 
-      {!revealed && (
+      {!revealed && voice.available && (
+        <View style={styles.revealWrap}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={voice.listening ? t('tasmee.micStopA11y') : t('tasmee.micStartA11y')}
+            accessibilityState={{ selected: voice.listening }}
+            onPress={voice.toggle}
+            style={[
+              styles.revealButton,
+              { backgroundColor: voice.listening ? colors.primary : colors.primaryContainer },
+              voice.listening && { transform: [{ scale: 1 + Math.min(0.12, voice.level * 2) }] },
+            ]}
+            testID="tasmee-random-mic"
+          >
+            <Icon name="mic" size={30} color={colors.onPrimary} filled={voice.listening} />
+          </Pressable>
+          <AppText variant="bodyMd" color={voice.error ? colors.error : colors.onSurfaceVariant} testID="tasmee-random-mic-status">
+            {voice.error ? t(voiceErrorKey(voice.error)) : voice.listening ? t('tasmee.statusListening') : t('tasmee.micHint')}
+          </AppText>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('tasmee.revealAnswerA11y')} onPress={onReveal} testID="tasmee-random-reveal">
+            <AppText variant="labelMd" color={colors.secondary}>
+              {t('tasmee.revealAnswer')}
+            </AppText>
+          </Pressable>
+        </View>
+      )}
+      {!revealed && !voice.available && (
         <View style={styles.revealWrap}>
           <Pressable
             accessibilityRole="button"
@@ -285,6 +350,14 @@ function QuestionCard({ question, revealed, onReveal }: { question: Question; re
           <AppText variant="bodyMd" color={colors.onSurfaceVariant}>
             {t('tasmee.revealAnswer')}
           </AppText>
+          {voice.supported && (
+            <Pressable accessibilityRole="button" onPress={onEnableVoice} style={styles.enable} testID="tasmee-random-voice-enable">
+              <Icon name="mic" size={18} color={colors.secondary} />
+              <AppText variant="labelMd" color={colors.secondary}>
+                {t('tasmee.voiceEnable')}
+              </AppText>
+            </Pressable>
+          )}
         </View>
       )}
     </View>
@@ -315,6 +388,7 @@ const styles = StyleSheet.create({
   hidden: { alignItems: 'center', paddingVertical: spacing.md },
   nextAyah: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: spacing.sm, gap: spacing.xs, alignItems: 'center' },
   revealWrap: { alignItems: 'center', gap: spacing.xs },
+  enable: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginTop: spacing.xs },
   revealButton: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center' },
   empty: { alignItems: 'center' },
   pill: { paddingHorizontal: spacing.lg, paddingVertical: spacing.sm + 2, borderRadius: radii.full },

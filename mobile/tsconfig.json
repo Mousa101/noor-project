@@ -1,5 +1,12 @@
 {
   "extends": "@react-native/typescript-config",
+  "compilerOptions": {
+    "paths": {
+      // whisper.rn's `react-native` export condition points at its TypeScript sources, which do not type-check
+      // under these settings; use the declarations it ships instead (runtime resolution is unchanged).
+      "whisper.rn/index": ["./node_modules/whisper.rn/lib/typescript/index.d.ts"]
+    }
+  },
   "include": ["**/*.ts", "**/*.tsx"],
   "exclude": ["**/node_modules", "**/Pods"]
 }

@@ -1,5 +1,6 @@
-import React, { useCallback, useEffect } from 'react';
-import { AppState, Pressable, ScrollView, StyleSheet, Vibration, View } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState, ScrollView, StyleSheet, Vibration, View } from 'react-native';
+import { Pressable } from '../../shared/ui/Pressable';
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -8,22 +9,28 @@ import { useTheme } from '../../app/theme/ThemeProvider';
 import { AppText } from '../../shared/ui/AppText';
 import { Icon } from '../../shared/ui/Icon';
 import { Toggle } from '../../shared/ui/Toggle';
-import { surah as findSurah } from '../quran/quranData';
+import { surah as findSurah, verseIdOf } from '../quran/quranData';
 import { type ActiveSession, cueCount, visibleWords, wordsOf } from './tasmeeModel';
 import { num } from './tasmeeFormat';
 import { useTasmee } from './tasmeeStore';
+import { opensWithLetters } from './recitationMatch';
+import { useVoiceReveal, voiceErrorKey } from './voice/useVoiceReveal';
+import { VoiceSetupSheet } from './voice/VoiceSetupSheet';
+
+const NO_WORDS: readonly string[] = [];
 
 /** Completed ayahs kept on screen above the current one ("الآيات ١ – ٣" in the design). */
 const WINDOW_BEFORE = 2;
 
 /**
- * Screen 36, the session in progress (design/mobile/screens/36-tasmee-live-session), manual flow (ADR-040):
- * the user recites the current ayah from memory, touches the hidden position to reveal the next word when
- * needed (shown in the design's "كلمة ناقصة" style), and presses the centre button once the ayah is recited,
- * which shows it whole and moves on. NOOR does not listen or judge in this task: the design's mismatch tile,
- * "لم نتمكن من التحقق" card and "جاري الاستماع" state belong to voice reveal (a later task), and mismatch
- * marking is ruled out by ADR-040. The clock stops while paused, when the screen is left and when the app goes
- * to the background; leaving with the close button keeps the session for "استئناف" on 33.
+ * Screen 36, the session in progress (design/mobile/screens/36-tasmee-live-session) (ADR-040): the user recites
+ * the current ayah from memory and touches the hidden position to reveal the next word when needed (shown in the
+ * design's "كلمة ناقصة" style). Without the recitation model the centre button means "recited" and moves on.
+ * With it (voice reveal, P2-T9) the centre button is the design's mic: while it listens ("جاري الاستماع
+ * لتلاوتك..."), the ayah is revealed as soon as it is heard, and revealing its last word by hand also completes
+ * it. Nothing is judged: the design's mismatch tile and "لم نتمكن من التحقق" card stay out (ADR-040). The clock
+ * stops while paused, when the screen is left and when the app goes to the background; leaving with the close
+ * button keeps the session for "استئناف" on 33.
  */
 export function TasmeeSessionScreen() {
   const { t } = useTranslation();
@@ -31,11 +38,25 @@ export function TasmeeSessionScreen() {
   const navigation = useNavigation();
   const active = useTasmee(s => s.active);
   const { reveal, complete, pause, resume, end, setShowAll } = useTasmee.getState();
+  const [focused, setFocused] = useState(true);
+  const [setupOpen, setSetupOpen] = useState(false);
+  const onRecitedRef = useRef<() => void>(() => undefined);
+  const currentAyah = active && active.index < active.ayahs.length ? active.ayahs[active.index] : null;
+  const voice = useVoiceReveal({
+    active: focused && active !== null && active.runningSince !== null,
+    words: active && currentAyah !== null ? wordsOf(active.config.surah, currentAyah) : NO_WORDS,
+    opensWithLetters: active !== null && currentAyah !== null && opensWithLetters(verseIdOf(active.config.surah, currentAyah)),
+    onRecited: () => onRecitedRef.current(),
+  });
 
   useFocusEffect(
     useCallback(() => {
       useTasmee.getState().resume();
-      return () => useTasmee.getState().pause();
+      setFocused(true);
+      return () => {
+        setFocused(false);
+        useTasmee.getState().pause();
+      };
     }, []),
   );
   useEffect(() => {
@@ -66,6 +87,16 @@ export function TasmeeSessionScreen() {
       toSummary(result.id);
     }
   };
+  onRecitedRef.current = onRecited;
+  /** With voice on there is no "recited" button: revealing the ayah's last word by hand completes it. */
+  const onReveal = () => {
+    reveal();
+    const now = useTasmee.getState().active;
+    if (voice.available && now && now.index < now.ayahs.length && visibleWords(now) >= wordsOf(now.config.surah, now.ayahs[now.index]).length) {
+      onRecited();
+    }
+  };
+  const voiceError = voice.error ? t(voiceErrorKey(voice.error)) : null;
   const onEnd = () => {
     const result = end();
     if (result) {
@@ -154,7 +185,7 @@ export function TasmeeSessionScreen() {
           </View>
           <View style={styles.words}>
             {active.ayahs.slice(first, active.index + 1).map((ayah, i) => (
-              <AyahTiles key={ayah} session={active} position={first + i} onReveal={reveal} disabled={paused} />
+              <AyahTiles key={ayah} session={active} position={first + i} onReveal={onReveal} disabled={paused} />
             ))}
           </View>
           {!showAll && (
@@ -171,8 +202,10 @@ export function TasmeeSessionScreen() {
       <View style={[styles.controls, { backgroundColor: colors.surfaceContainerLow }]}>
         <View style={styles.row}>
           <View style={[styles.dot, { backgroundColor: paused ? colors.outline : colors.secondary }]} />
-          <AppText variant="bodyMd" color={colors.onSurfaceVariant} testID="tasmee-status">
-            {paused ? t('tasmee.statusPaused') : t('tasmee.statusReciting', { n: num(current) })}
+          <AppText variant="bodyMd" color={voiceError ? colors.error : colors.onSurfaceVariant} testID="tasmee-status">
+            {paused
+              ? t('tasmee.statusPaused')
+              : voiceError ?? (voice.listening ? t('tasmee.statusListening') : t('tasmee.statusReciting', { n: num(current) }))}
           </AppText>
         </View>
         <View style={styles.controlRow}>
@@ -183,20 +216,55 @@ export function TasmeeSessionScreen() {
             onPress={() => (paused ? resume() : pause())}
             testID="tasmee-pause"
           />
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('tasmee.recitedA11y')}
-            accessibilityState={{ disabled: paused }}
-            disabled={paused}
-            onPress={onRecited}
-            style={[styles.mainButton, { backgroundColor: colors.secondarySage }, paused && styles.dimmed]}
-            testID="tasmee-recited"
-          >
-            <Icon name="check" size={40} color={colors.tertiaryFixed} />
-          </Pressable>
+          {voice.available ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={voice.listening ? t('tasmee.micStopA11y') : t('tasmee.micStartA11y')}
+              accessibilityState={{ disabled: paused, selected: voice.listening }}
+              disabled={paused}
+              onPress={voice.toggle}
+              style={[
+                styles.mainButton,
+                { backgroundColor: voice.listening ? colors.primaryContainer : colors.secondarySage },
+                voice.listening && { transform: [{ scale: 1 + Math.min(0.12, voice.level * 2) }] },
+                paused && styles.dimmed,
+              ]}
+              testID="tasmee-mic"
+            >
+              <Icon name="mic" size={40} color={colors.tertiaryFixed} filled={voice.listening} />
+            </Pressable>
+          ) : (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t('tasmee.recitedA11y')}
+              accessibilityState={{ disabled: paused }}
+              disabled={paused}
+              onPress={onRecited}
+              style={[styles.mainButton, { backgroundColor: colors.secondarySage }, paused && styles.dimmed]}
+              testID="tasmee-recited"
+            >
+              <Icon name="check" size={40} color={colors.tertiaryFixed} />
+            </Pressable>
+          )}
           <ControlButton icon="stop_circle" label={t('tasmee.end')} color={colors.error} onPress={onEnd} testID="tasmee-end" />
         </View>
+        {voice.supported && !voice.available && (
+          <Pressable accessibilityRole="button" onPress={() => setSetupOpen(true)} style={styles.row} testID="tasmee-voice-enable">
+            <Icon name="mic" size={18} color={colors.secondary} />
+            <AppText variant="labelMd" color={colors.secondary}>
+              {t('tasmee.voiceEnable')}
+            </AppText>
+          </Pressable>
+        )}
       </View>
+      <VoiceSetupSheet
+        visible={setupOpen}
+        onClose={() => setSetupOpen(false)}
+        onStart={() => {
+          setSetupOpen(false);
+          voice.toggle();
+        }}
+      />
     </SafeAreaView>
   );
 }
