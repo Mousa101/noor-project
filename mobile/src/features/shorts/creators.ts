@@ -90,6 +90,15 @@ export async function fetchCreatorSeries(id: string): Promise<Series[]> {
   return data.map(toSeries);
 }
 
+/** The creators the signed-in user follows, most recent first. */
+export async function fetchFollowing(): Promise<Pick<Creator, 'id' | 'displayName' | 'headline' | 'isVerified'>[]> {
+  const { data, error } = await api.GET('/api/v1/me/following');
+  if (!data) {
+    throw apiFailure(error, 'creators.following_failed');
+  }
+  return data.map(c => ({ id: c.id, displayName: c.displayName, headline: c.headline, isVerified: c.isVerified }));
+}
+
 export async function fetchCreatorVerseRanges(id: string): Promise<VerseRangeCount[]> {
   const { data, error } = await api.GET('/api/v1/creators/{id}/shorts/verses', { params: { path: { id } } });
   if (!data) {
@@ -140,6 +149,7 @@ export function useFollow(creatorId: string) {
         old?.creator?.id === creatorId ? { ...old, creator: { ...old.creator, isFollowing: state.isFollowing } } : old,
       );
       client.invalidateQueries({ queryKey: ['shorts', 'feed', 'following'] });
+      client.invalidateQueries({ queryKey: ['creators', 'following'] });
     },
   });
 }

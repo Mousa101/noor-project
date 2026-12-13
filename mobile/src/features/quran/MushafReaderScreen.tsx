@@ -1,5 +1,6 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
 import {
+  AppState,
   FlatList,
   Modal,
   Pressable,
@@ -30,6 +31,7 @@ import {
   verseText,
 } from './quranData';
 import { MUSHAF_FONT_STEPS, useQuran } from './quranStore';
+import { READ_AFTER_MS, useReadingLog } from './readingLog';
 import { currentRecordingId, useAudio } from '../audio/audioStore';
 import { playSurah } from '../audio/playerController';
 
@@ -80,6 +82,15 @@ export function MushafReaderScreen() {
   useEffect(() => {
     read({ surah: firstKey.surah, verseId: first, page });
   }, [read, first, firstKey.surah, page]);
+  // The reading log (25, 27): a page counts once it has stayed on screen, with the app open.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (AppState.currentState === 'active') {
+        useReadingLog.getState().pageRead(page);
+      }
+    }, READ_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, [page]);
   useEffect(
     () => () => {
       if (toastTimer.current) {

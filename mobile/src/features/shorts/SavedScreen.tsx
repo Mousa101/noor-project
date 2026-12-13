@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { FlatList, Image, ScrollView, Share, StyleSheet, TextInput, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { type RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
+import type { RootStackParamList } from '../../app/navigation/types';
 import { palette, radii, spacing, typography } from '../../app/theme/tokens';
 import { useTheme } from '../../app/theme/ThemeProvider';
 import { AppText } from '../../shared/ui/AppText';
@@ -39,7 +40,7 @@ export function SavedScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const navigation = useNavigation();
-  const [tab, setTab] = useState<Tab>('shorts');
+  const [tab, setTab] = useState<Tab>(useRoute<RouteProp<RootStackParamList, 'Saved'>>().params?.tab ?? 'shorts');
   const [query, setQuery] = useState('');
   const [oldest, setOldest] = useState(false);
   /** Ids chosen for removal; null when not choosing. */

@@ -63,7 +63,7 @@ export type RootStackParamList = {
   /** Screen 22, reporting a short, with where it was playing. Registered users only. */
   Report: { shortId: string; positionSec?: number };
   /** Screen 21, saved shorts, verses and series. */
-  Saved: undefined;
+  Saved: { tab?: 'shorts' | 'verses' | 'series' } | undefined;
   /** Screen 14, Hisn al-Muslim index. */
   HisnIndex: undefined;
   /** Screen 13: one Hisn al-Muslim chapter, or a daily category's chapters (with its title) from 10. */
