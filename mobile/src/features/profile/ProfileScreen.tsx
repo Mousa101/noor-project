@@ -57,7 +57,6 @@ export function ProfileScreen() {
 
   const reciters = RECITERS.filter(r => favourites.includes(r.id) && isAvailable(r));
   const card = { backgroundColor: colors.surfaceCard };
-  const toPending = (title: string, designRef: string, phase: 3 | 4) => navigation.navigate('Pending', { title, designRef, phase });
   const signOut = () =>
     Alert.alert(t('profile.signOut'), t('profile.signOutBody'), [
       { text: t('profile.cancel'), style: 'cancel' },
@@ -137,10 +136,10 @@ export function ProfileScreen() {
           </AppText>
         </View>
         <View style={styles.rowXs}>
-          <Pressable accessibilityRole="button" accessibilityLabel={t('home.notifications')} onPress={() => toPending(t('home.notifications'), '02-notifications-center', 3)} style={styles.iconButton} testID="profile-notifications">
+          <Pressable accessibilityRole="button" accessibilityLabel={t('home.notifications')} onPress={() => navigation.navigate('Pending', { title: t('home.notifications'), designRef: '02-notifications-center', phase: 3 })} style={styles.iconButton} testID="profile-notifications">
             <Icon name="notifications" size={22} color={colors.onSurfaceVariant} />
           </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel={t('profile.settings')} onPress={() => toPending(t('profile.settings'), '26-app-settings', 4)} style={styles.iconButton} testID="profile-settings">
+          <Pressable accessibilityRole="button" accessibilityLabel={t('profile.settings')} onPress={() => navigation.navigate('Settings')} style={styles.iconButton} testID="profile-settings">
             <Icon name="settings" size={22} color={colors.onSurfaceVariant} />
           </Pressable>
         </View>

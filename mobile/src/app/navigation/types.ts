@@ -64,6 +64,8 @@ export type RootStackParamList = {
   Report: { shortId: string; positionSec?: number };
   /** Screen 21, saved shorts, verses and series. */
   Saved: { tab?: 'shorts' | 'verses' | 'series' } | undefined;
+  /** Screen 26, settings. */
+  Settings: undefined;
   /** Screen 14, Hisn al-Muslim index. */
   HisnIndex: undefined;
   /** Screen 13: one Hisn al-Muslim chapter, or a daily category's chapters (with its title) from 10. */

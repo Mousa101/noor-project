@@ -29,6 +29,7 @@ interface QuranState {
   toggleSavedVerse: (verseId: number) => boolean;
   toggleBookmarkPage: (page: number) => boolean;
   cycleFont: () => void;
+  setFontStep: (step: number) => void;
 }
 
 export function pushHistory(history: readonly ReadingEntry[], entry: ReadingEntry): ReadingEntry[] {
@@ -60,6 +61,7 @@ export const useQuran = create<QuranState>()(
         set(s => ({ bookmarkedPages: toggle(s.bookmarkedPages, page) }));
         return on;
       },
+      setFontStep: step => set({ fontStep: Math.max(0, Math.min(MUSHAF_FONT_STEPS.length - 1, step)) }),
       cycleFont: () => set(s => ({ fontStep: (s.fontStep + 1) % MUSHAF_FONT_STEPS.length })),
     }),
     { name: 'noor.quran.v1', storage: createJSONStorage(() => zustandKvStorage) },
