@@ -164,3 +164,15 @@ jest.mock('whisper.rn/index', () => ({
     release: jest.fn(),
   })),
 }));
+
+// react-native-video (ADR-042): a host view that exposes its props, with a seek that tests can read.
+jest.mock('react-native-video', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  const seek = jest.fn();
+  const Video = React.forwardRef((props, ref) => {
+    React.useImperativeHandle(ref, () => ({ seek }));
+    return React.createElement(View, props);
+  });
+  return { __esModule: true, default: Video, __seek: seek };
+});

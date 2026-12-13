@@ -15,10 +15,7 @@ export { HomeScreen as HomeTab } from '../../features/home/HomeScreen';
 
 export { SurahIndexScreen as QuranTab } from '../../features/quran/SurahIndexScreen';
 
-export function ShortsTab() {
-  const { t } = useTranslation();
-  return <PhasePlaceholder title={t('tabs.shorts')} phase={5} designRef="20-shorts-library" />;
-}
+export { ShortsLibraryScreen as ShortsTab } from '../../features/shorts/ShortsLibraryScreen';
 
 export { AdhkarHomeScreen as AdhkarTab } from '../../features/adhkar/AdhkarHomeScreen';
 

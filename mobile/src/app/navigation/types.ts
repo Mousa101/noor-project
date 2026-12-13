@@ -1,3 +1,5 @@
+import type { NavigatorScreenParams } from '@react-navigation/native';
+
 /** Why 34 and 35 are choosing a range: a Tasmee' session (default) or the repetition mode (39). */
 export type TasmeePurpose = 'session' | 'repeat';
 
@@ -15,7 +17,7 @@ export type RootStackParamList = {
   NotificationsOnboarding: undefined;
   /** Manual city picker linked from 32/03/23/26: no approved design yet (UI_MAPPING gap M14). */
   CityPicker: undefined;
-  Main: undefined;
+  Main: NavigatorScreenParams<MainTabParamList> | undefined;
   /** Location step reopened from Home when no location is saved (same screen 32). */
   LocationSettings: undefined;
   /** Screen 23, Qibla compass. */
@@ -50,6 +52,8 @@ export type RootStackParamList = {
   TasmeeRepeat: { surah: number; from: number; to: number } | undefined;
   /** Screen 42, the random test. */
   TasmeeRandom: undefined;
+  /** Screen 17, the full-screen Shorts feed: a tab, or one series from the library (20). */
+  ShortsFeed: { tab?: 'picks' | 'following'; seriesId?: string } | undefined;
   /** Screen 14, Hisn al-Muslim index. */
   HisnIndex: undefined;
   /** Screen 13: one Hisn al-Muslim chapter, or a daily category's chapters (with its title) from 10. */
@@ -64,7 +68,8 @@ export type QuranMode = 'reading' | 'tafsir' | 'tasmee' | 'listening';
 export type MainTabParamList = {
   Home: undefined;
   Quran: { mode?: QuranMode } | undefined;
-  Shorts: undefined;
+  /** Screen 20. `focusSearch` (a new value each time) puts the cursor in the search box, from the feed. */
+  Shorts: { focusSearch?: number } | undefined;
   Adhkar: undefined;
   Profile: undefined;
 };

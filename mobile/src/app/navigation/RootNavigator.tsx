@@ -25,6 +25,7 @@ import { TasmeeRangeScreen } from '../../features/tasmee/TasmeeRangeScreen';
 import { TasmeeSessionScreen } from '../../features/tasmee/TasmeeSessionScreen';
 import { TasmeeSetupScreen } from '../../features/tasmee/TasmeeSetupScreen';
 import { TasmeeSummaryScreen } from '../../features/tasmee/TasmeeSummaryScreen';
+import { ShortsFeedScreen } from '../../features/shorts/ShortsFeedScreen';
 import { PendingDesign } from '../../shared/ui/PendingDesign';
 import { PhasePlaceholder } from '../../shared/ui/PhasePlaceholder';
 import { useTranslation } from 'react-i18next';
@@ -124,6 +125,7 @@ export function RootNavigator() {
           <Stack.Screen name="TasmeeAnalytics" component={TasmeeAnalyticsScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="TasmeeRepeat" component={TasmeeRepeatScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="TasmeeRandom" component={TasmeeRandomScreen} options={{ animation: 'slide_from_left' }} />
+          <Stack.Screen name="ShortsFeed" component={ShortsFeedScreen} options={{ animation: 'slide_from_bottom' }} />
           <Stack.Screen name="HisnIndex" component={HisnIndexScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="AdhkarChapter" component={AdhkarChapterScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="Pending" options={({ route }) => ({ headerShown: true, title: route.params.title })}>
