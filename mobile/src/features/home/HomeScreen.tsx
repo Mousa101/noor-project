@@ -1,6 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import {
-  AppState,
   Image,
   Pressable,
   ScrollView,
@@ -14,6 +13,7 @@ import Svg, { Circle, Polygon, Rect } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 import { palette, radii, spacing } from '../../app/theme/tokens';
 import { useTheme } from '../../app/theme/ThemeProvider';
+import { useNow } from '../../shared/hooks/useNow';
 import { AppText } from '../../shared/ui/AppText';
 import { Button } from '../../shared/ui/Button';
 import { Icon } from '../../shared/ui/Icon';
@@ -54,33 +54,6 @@ const HERO_INK = palette.light.surfaceContainerLowest;
 function withAlpha(hex: string, a: number): string {
   const channel = (i: number) => parseInt(hex.slice(i, i + 2), 16);
   return `rgba(${channel(1)}, ${channel(3)}, ${channel(5)}, ${a})`;
-}
-
-/** Ticks every second while the app is in the foreground. */
-function useNow(): Date {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    let timer: ReturnType<typeof setInterval> | null = null;
-    const start = () => {
-      setNow(new Date());
-      timer = timer ?? setInterval(() => setNow(new Date()), 1000);
-    };
-    const stop = () => {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
-    };
-    start();
-    const sub = AppState.addEventListener('change', s =>
-      s === 'active' ? start() : stop(),
-    );
-    return () => {
-      stop();
-      sub.remove();
-    };
-  }, []);
-  return now;
 }
 
 /**
@@ -139,8 +112,7 @@ export function HomeScreen() {
     phase: 2 | 3 | 4 | 5,
     designRef: string,
   ) => navigation.navigate('Pending', { title, phase, designRef });
-  const openPrayerTimes = () =>
-    openPending(t('home.prayerTimes'), 3, '03-prayer-times');
+  const openPrayerTimes = () => navigation.navigate('PrayerTimes');
   const goTab = (tab: 'Quran' | 'Adhkar' | 'Profile') =>
     navigation.navigate('Main', { screen: tab } as never);
 

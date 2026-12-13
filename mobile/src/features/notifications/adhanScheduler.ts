@@ -35,6 +35,8 @@ const ANDROID_LOOK = {
  * ADR-032). Ship a new sound only together with a new id.
  */
 export const ADHAN_CHANNEL_ID = 'adhan.v3';
+/** The reminders around the adhan: the phone's own notification sound, never the adhan. */
+export const REMINDER_CHANNEL_ID = 'prayer-reminder.v1';
 const RETIRED_CHANNEL_IDS = ['adhan.v1', 'adhan.v2'];
 /** Resource name in android/app/src/main/res/raw (no extension). */
 const ADHAN_SOUND = 'adhan_makkah';
@@ -92,6 +94,9 @@ async function doReschedule(now: Date): Promise<ScheduleOutcome> {
     placeName: city ? cityDisplayName(city) : '',
     timeZone: location.timeZone,
     now,
+    muted: prefs.muted,
+    before: prefs.before,
+    iqamah: prefs.iqamah,
   });
 
   for (const item of plan) {
@@ -100,10 +105,10 @@ async function doReschedule(now: Date): Promise<ScheduleOutcome> {
         id: item.id,
         title: item.title,
         body: item.body,
-        data: { kind: 'adhan', prayer: item.prayer },
+        data: { kind: item.kind, prayer: item.prayer },
         android: {
           ...ANDROID_LOOK,
-          channelId: ADHAN_CHANNEL_ID,
+          channelId: item.kind === 'adhan' ? ADHAN_CHANNEL_ID : REMINDER_CHANNEL_ID,
           category: AndroidCategory.REMINDER,
           showTimestamp: true,
           timestamp: item.time.getTime(),
@@ -141,6 +146,13 @@ async function ensureAdhanChannel(): Promise<void> {
     visibility: AndroidVisibility.PUBLIC,
     sound: ADHAN_SOUND,
     vibration: true,
+  });
+  await notifee.createChannel({
+    id: REMINDER_CHANNEL_ID,
+    name: i18n.t('adhan.reminderChannel'),
+    importance: AndroidImportance.HIGH,
+    visibility: AndroidVisibility.PUBLIC,
+    sound: 'default',
   });
 }
 

@@ -66,6 +66,24 @@ describe('planAdhanNotifications', () => {
     expect(plan[0].id).toBe('adhan:2026-11-27:dhuhr');
   });
 
+  it('leaves out silenced prayers and adds the reminders in time order', () => {
+    const custom = planAdhanNotifications({
+      point: AMMAN,
+      settings: DEFAULT_PRAYER_SETTINGS,
+      placeName: 'عمّان',
+      timeZone: 'Asia/Amman',
+      now: NOW,
+      days: 1,
+      muted: ['asr'],
+      before: true,
+      iqamah: true,
+    });
+    expect(custom.slice(0, 4).map(p => `${p.prayer}:${p.kind}`)).toEqual(['dhuhr:before', 'dhuhr:adhan', 'dhuhr:iqamah', 'maghrib:before']);
+    expect(custom[1].time.getTime() - custom[0].time.getTime()).toBe(15 * 60_000);
+    expect(custom[2].time.getTime() - custom[1].time.getTime()).toBe(20 * 60_000);
+    expect(new Set(custom.map(p => p.id)).size).toBe(custom.length);
+  });
+
   it('uses the wording of the approved notifications centre (screen 02)', () => {
     expect(plan[0].title).toBe('حان الآن وقت أذان الظهر');
     expect(plan[0].body).toMatch(

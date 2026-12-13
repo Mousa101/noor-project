@@ -68,6 +68,8 @@ export type RootStackParamList = {
   Settings: undefined;
   /** Screen 25, the Quran journey. */
   Journey: undefined;
+  /** Screen 03, prayer times. */
+  PrayerTimes: undefined;
   /** Screen 14, Hisn al-Muslim index. */
   HisnIndex: undefined;
   /** Screen 13: one Hisn al-Muslim chapter, or a daily category's chapters (with its title) from 10. */

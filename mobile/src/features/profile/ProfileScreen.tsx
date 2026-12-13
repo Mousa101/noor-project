@@ -305,7 +305,7 @@ export function ProfileScreen() {
           <View style={styles.row}>
             {tool('touch_app', t('profile.tasbeeh'), t('profile.tasbeehHint'), () => navigation.navigate('Tasbeeh'), 'profile-tasbeeh')}
             {tool('explore', t('profile.qibla'), t('profile.qiblaHint'), () => navigation.navigate('Qibla'), 'profile-qibla')}
-            {tool('schedule', t('home.prayerTimes'), t('profile.prayerHint'), () => navigation.navigate('Main', { screen: 'Home' }), 'profile-prayer')}
+            {tool('schedule', t('home.prayerTimes'), t('profile.prayerHint'), () => navigation.navigate('PrayerTimes'), 'profile-prayer')}
           </View>
         </View>
 

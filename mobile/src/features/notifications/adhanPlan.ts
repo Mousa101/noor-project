@@ -11,9 +11,16 @@ import {
 /** How far ahead alarms are kept. Topped up on every app start and every delivered adhan. */
 export const ADHAN_PLAN_DAYS = 14;
 export const ADHAN_ID_PREFIX = 'adhan:';
+/** The design's reminders (03): before the adhan, and after it at the usual time of the iqamah. */
+export const BEFORE_MINUTES = 15;
+export const IQAMAH_MINUTES = 20;
+const MINUTE = 60_000;
+
+export type AdhanKind = 'adhan' | 'before' | 'iqamah';
 
 export interface PlannedAdhan {
   id: string;
+  kind: AdhanKind;
   prayer: PrayerName;
   time: Date;
   title: string;
@@ -29,6 +36,10 @@ interface PlanInput {
   timeZone: string | null;
   now: Date;
   days?: number;
+  /** Prayers to leave out, and the reminders to add. */
+  muted?: readonly PrayerName[];
+  before?: boolean;
+  iqamah?: boolean;
 }
 
 /**
@@ -43,6 +54,9 @@ export function planAdhanNotifications({
   timeZone,
   now,
   days = ADHAN_PLAN_DAYS,
+  muted = [],
+  before = false,
+  iqamah = false,
 }: PlanInput): PlannedAdhan[] {
   const zone = timeZone ?? undefined;
   const clock = new Intl.DateTimeFormat('ar-u-nu-arab', {
@@ -60,23 +74,27 @@ export function planAdhanNotifications({
       '0',
     )}-${String(day.date.day).padStart(2, '0')}`;
     for (const prayer of PRAYER_ORDER) {
-      const time = day.times[prayer];
-      if (time.getTime() <= now.getTime()) {
+      if (muted.includes(prayer)) {
         continue;
       }
-      plan.push({
-        id: `${ADHAN_ID_PREFIX}${key}:${prayer}`,
-        prayer,
-        time,
-        title: i18n.t('adhan.title', { prayer: i18n.t(`prayers.${prayer}`) }),
-        body: i18n.t('adhan.body', {
-          place: placeName,
-          time: clock.format(time),
-        }),
-      });
+      const adhan = day.times[prayer];
+      const id = `${ADHAN_ID_PREFIX}${key}:${prayer}`;
+      const words = { prayer: i18n.t(`prayers.${prayer}`), place: placeName, time: clock.format(adhan) };
+      const entries: PlannedAdhan[] = [
+        { id, kind: 'adhan', prayer, time: adhan, title: i18n.t('adhan.title', words), body: i18n.t('adhan.body', words) },
+      ];
+      if (before) {
+        const time = new Date(adhan.getTime() - BEFORE_MINUTES * MINUTE);
+        entries.push({ id: `${id}:before`, kind: 'before', prayer, time, title: i18n.t('adhan.beforeTitle', words), body: i18n.t('adhan.beforeBody', words) });
+      }
+      if (iqamah) {
+        const time = new Date(adhan.getTime() + IQAMAH_MINUTES * MINUTE);
+        entries.push({ id: `${id}:iqamah`, kind: 'iqamah', prayer, time, title: i18n.t('adhan.iqamahTitle', words), body: i18n.t('adhan.iqamahBody', words) });
+      }
+      plan.push(...entries.filter(e => e.time.getTime() > now.getTime()));
     }
   }
 
   const horizon = now.getTime() + days * 24 * 60 * 60 * 1000;
-  return plan.filter(p => p.time.getTime() <= horizon);
+  return plan.filter(p => p.time.getTime() <= horizon).sort((a, b) => a.time.getTime() - b.time.getTime());
 }
