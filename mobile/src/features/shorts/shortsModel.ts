@@ -14,6 +14,16 @@ export function countForm(n: number): 'One' | 'Two' | 'Few' | 'Many' {
   return rest >= 3 && rest <= 10 ? 'Few' : 'Many';
 }
 
+/** A view counts after this much playback (or at the end of a shorter clip). */
+export const VIEW_SECONDS = 3;
+
+/** "٩٥٠", "١٤٫٢ ألف", "٣ مليون": one decimal at most, rounded down so a count is never overstated. */
+export function compactCount(n: number): string {
+  const [unit, name] = n >= 1_000_000 ? [1_000_000, ' مليون'] : n >= 1000 ? [1000, ' ألف'] : [1, ''];
+  const value = unit === 1 ? n : Math.floor((n * 10) / unit) / 10;
+  return arabicDigits(String(value).replace('.', '٫')) + name;
+}
+
 /** Whole minutes, rounded, at least one. */
 export const minutes = (ms: number) => Math.max(1, Math.round(ms / 60_000));
 

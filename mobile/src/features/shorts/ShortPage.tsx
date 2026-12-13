@@ -11,33 +11,15 @@ import { Icon } from '../../shared/ui/Icon';
 import type { IconName } from '../../shared/ui/iconCodepoints';
 import { Pressable } from '../../shared/ui/Pressable';
 import { arabicDigits } from '../home/homeModel';
-import { hizbOf, pageOf, quranSource, splitBasmala, surah, verseKey, verseText } from '../quran/quranData';
+import { hizbOf, pageOf, quranSource, splitBasmala, verseKey, verseText } from '../quran/quranData';
 import { useQuran } from '../quran/quranStore';
-import { cachedBooks, fetchTafsir, splitNotes } from '../tafsir/tafsirApi';
-import { useTafsirPrefs } from '../tafsir/tafsirStore';
 import { type Short, fetchPlayback, recordView } from './shortsApi';
-import { clock, timelineRatio } from './shortsModel';
+import { VIEW_SECONDS, clock, timelineRatio } from './shortsModel';
 import { useToast } from './useToast';
+import { useCommentary, useVerseReference, verseIds } from './verses';
 
 const num = (n: number) => arabicDigits(String(n));
 const c = palette.light;
-/** A view counts after this much playback (or at the end of a shorter clip). */
-const VIEW_SECONDS = 3;
-
-/** "سورة البقرة • الآية ١٨٦", or a range within or across surahs. */
-function useVerseReference(from: number, to: number) {
-  const { t } = useTranslation();
-  const a = verseKey(from);
-  const b = verseKey(to);
-  const name = surah(a.surah).nameArabic;
-  if (from === to) {
-    return t('shorts.verse', { name, n: num(a.ayah) });
-  }
-  return a.surah === b.surah
-    ? t('shorts.verses', { name, from: num(a.ayah), to: num(b.ayah) })
-    : t('shorts.versesAcross', { name, from: num(a.ayah), name2: surah(b.surah).nameArabic, to: num(b.ayah) });
-}
-
 interface PageProps {
   short: Short;
   height: number;
@@ -71,7 +53,7 @@ export function ShortPage({ short, height, top, bottom, active, focused, repeat,
   const [barWidth, setBarWidth] = useState(0);
   const [toast, showToast] = useToast(1200);
 
-  const verses = Array.from({ length: short.toVerseId - short.fromVerseId + 1 }, (_, i) => short.fromVerseId + i);
+  const verses = verseIds(short.fromVerseId, short.toVerseId);
   const page = pageOf(short.fromVerseId);
   const saved = useQuran(s => verses.every(v => s.savedVerses.includes(v)));
 
@@ -98,23 +80,7 @@ export function ShortPage({ short, height, top, bottom, active, focused, repeat,
     }
   }, [active]);
 
-  const sourceId = useTafsirPrefs(s => s.sourceId);
-  const tafsir = useQuery({
-    queryKey: ['tafsir', sourceId, short.fromVerseId],
-    queryFn: () => fetchTafsir(sourceId, short.fromVerseId),
-    enabled: active,
-    retry: 1,
-    staleTime: Infinity,
-  });
-  const book = cachedBooks().find(b => b.id === sourceId);
-  const commentary =
-    tafsir.data?.kind === 'entry'
-      ? splitNotes(tafsir.data.entry.text)
-          .filter(p => !p.note)
-          .map(p => p.text)
-          .join('')
-          .trim()
-      : '';
+  const commentary = useCommentary(short.fromVerseId, active);
 
   const onError = () => {
     // Most often an expired link: ask for a new one once, then offer a retry.
@@ -299,18 +265,18 @@ export function ShortPage({ short, height, top, bottom, active, focused, repeat,
               </ScrollView>
             </View>
 
-            {commentary !== '' && book && (
-              <View style={styles.tafsirCard} testID={`tafsir-${short.id}`}>
+            {commentary && (
+              <Pressable accessibilityRole="button" onPress={() => navigation.navigate('Tafsir', { verseId: short.fromVerseId })} style={styles.tafsirCard} testID={`tafsir-${short.id}`}>
                 <Icon name="lightbulb" size={18} color={c.tertiaryFixed} />
                 <View style={styles.flex}>
                   <AppText variant="labelMd" color={c.tertiaryFixed} numberOfLines={1}>
-                    {t('shorts.tafsirFrom', { author: book.author })}
+                    {t('shorts.tafsirFrom', { author: commentary.author })}
                   </AppText>
                   <AppText variant="labelMd" color={c.surfaceContainerHighest} numberOfLines={2} style={styles.tafsirText}>
-                    {commentary}
+                    {commentary.text}
                   </AppText>
                 </View>
-              </View>
+              </Pressable>
             )}
 
             <View style={styles.actions}>
@@ -320,7 +286,7 @@ export function ShortPage({ short, height, top, bottom, active, focused, repeat,
                   {t('shorts.readInMushaf', { n: num(page) })}
                 </AppText>
               </Pressable>
-              <Pressable accessibilityRole="button" onPress={() => navigation.navigate('Tafsir', { verseId: short.fromVerseId })} style={[styles.action, styles.actionGlass]} testID={`open-tafsir-${short.id}`}>
+              <Pressable accessibilityRole="button" onPress={() => navigation.navigate('ShortDetails', { shortId: short.id })} style={[styles.action, styles.actionGlass]} testID={`open-details-${short.id}`}>
                 <Icon name="auto_stories" size={18} color={c.tertiaryFixed} />
                 <AppText variant="labelMd" color={c.onPrimary} align="center" style={[styles.actionText, styles.shrink]} numberOfLines={1}>
                   {t('shorts.tafsirAction')}

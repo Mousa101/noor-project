@@ -254,12 +254,12 @@ describe('shorts feed (17)', () => {
     expect(message).toContain('Tanzil');
   });
 
-  it('opens the Mushaf and the tafsir at the verse', async () => {
+  it('opens the Mushaf at the verse and the details of the short', async () => {
     await openSeries();
     await fireEvent.press(screen.getByTestId('mushaf-a1'));
     expect(mockNavigate).toHaveBeenCalledWith('MushafReader', { page: 1, verseId: 1 });
-    await fireEvent.press(screen.getByTestId('open-tafsir-a1'));
-    expect(mockNavigate).toHaveBeenCalledWith('Tafsir', { verseId: 1 });
+    await fireEvent.press(screen.getByTestId('open-details-a1'));
+    expect(mockNavigate).toHaveBeenCalledWith('ShortDetails', { shortId: 'a1' });
   });
 
   it('asks guests to sign in for the following tab without calling the API', async () => {

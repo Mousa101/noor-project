@@ -10,6 +10,7 @@ export interface ShortCreator {
   displayName: string;
   headline: string | null;
   isVerified: boolean;
+  isFollowing: boolean;
 }
 
 export interface Short {
@@ -20,6 +21,10 @@ export interface Short {
   reciterName: string | null;
   riwayah: string | null;
   durationMs: number;
+  width: number;
+  height: number;
+  publishedAt: string;
+  viewCount: number;
   posterUrl: string | null;
   creator: ShortCreator | null;
 }
@@ -55,12 +60,17 @@ const toShort = (s: Schemas['ShortDto']): Short => ({
   reciterName: s.reciterName,
   riwayah: s.riwayah,
   durationMs: Number(s.durationMs),
+  width: Number(s.width),
+  height: Number(s.height),
+  publishedAt: s.publishedAt,
+  viewCount: Number(s.viewCount),
   posterUrl: s.posterUrl,
   creator: s.creator && {
     id: s.creator.id,
     displayName: s.creator.displayName,
     headline: s.creator.headline,
     isVerified: s.creator.isVerified,
+    isFollowing: s.creator.isFollowing,
   },
 });
 
@@ -82,6 +92,32 @@ export async function fetchFeed(tab: FeedTab, cursor: string | null): Promise<{ 
     throw fail(error, 'shorts.feed_failed');
   }
   return { items: data.items.map(toShort), nextCursor: data.nextCursor };
+}
+
+export async function fetchShort(id: string): Promise<Short> {
+  const { data, error } = await api.GET('/api/v1/shorts/{id}', { params: { path: { id } } });
+  if (!data) {
+    throw fail(error, 'shorts.short_failed');
+  }
+  return toShort(data);
+}
+
+export async function fetchRelated(id: string): Promise<Short[]> {
+  const { data, error } = await api.GET('/api/v1/shorts/{id}/related', { params: { path: { id } } });
+  if (!data) {
+    throw fail(error, 'shorts.related_failed');
+  }
+  return data.map(toShort);
+}
+
+/** Follows or unfollows a creator (registered users); resolves to the state the server now has. */
+export async function setFollowing(creatorId: string, on: boolean): Promise<boolean> {
+  const init = { params: { path: { id: creatorId } } };
+  const { data, error } = on ? await api.POST('/api/v1/creators/{id}/follow', init) : await api.DELETE('/api/v1/creators/{id}/follow', init);
+  if (!data) {
+    throw fail(error, 'creators.follow_failed');
+  }
+  return data.isFollowing;
 }
 
 export async function fetchSeriesList(): Promise<Series[]> {

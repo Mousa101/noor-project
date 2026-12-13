@@ -41,6 +41,17 @@ describe('first launch', () => {
     expect(useOnboarding.getState().completed).toBe(true);
   });
 
+  it('opens the shorts feed with one touch on its tab (ADR-043)', async () => {
+    await launch();
+    await fireEvent.press(await screen.findByTestId('welcome-guest'));
+    await fireEvent.press(await screen.findByTestId('location-later'));
+    await fireEvent.press(await screen.findByTestId('notifications-skip'));
+
+    await fireEvent.press(await screen.findByTestId('tab-Shorts'));
+
+    expect(await screen.findByTestId('shorts-feed')).toBeTruthy();
+  });
+
   it('walks the welcome steps to the sign-in screen, which also offers guest access', async () => {
     await launch();
 

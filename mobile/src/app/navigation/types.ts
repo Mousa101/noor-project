@@ -54,6 +54,8 @@ export type RootStackParamList = {
   TasmeeRandom: undefined;
   /** Screen 17, the full-screen Shorts feed: a tab, or one series from the library (20). */
   ShortsFeed: { tab?: 'picks' | 'following'; seriesId?: string } | undefined;
+  /** Screen 16, one short with its verse, commentary, creator and related shorts. */
+  ShortDetails: { shortId: string };
   /** Screen 14, Hisn al-Muslim index. */
   HisnIndex: undefined;
   /** Screen 13: one Hisn al-Muslim chapter, or a daily category's chapters (with its title) from 10. */

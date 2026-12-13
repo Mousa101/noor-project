@@ -75,8 +75,15 @@ function NoorTabBar({ state, navigation }: BottomTabBarProps) {
             accessibilityLabel={label}
             onPress={() => {
               const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-              if (!focused && !event.defaultPrevented) {
+              if (event.defaultPrevented) {
+                return;
+              }
+              if (!focused) {
                 navigation.navigate(route.name);
+              }
+              if (name === 'Shorts') {
+                // One touch to the videos (ADR-043): the feed (17) opens over the library (20), which Back returns to.
+                navigation.navigate('ShortsFeed');
               }
             }}
             style={styles.item}>
