@@ -82,6 +82,7 @@ Owner: Backend lead · Updated 2026-11-26 · Status: **contract outline**. Reque
 | GET `/shorts/{id}/related` | Public | Related by verse | 16 |
 | GET `/shorts/by-verse/{verseKey}` | Public | Shorts covering a verse | 06, 09 (💡 entry) |
 | POST `/shorts/{id}/views` | Public (rate-limited) | View ping (dedup) | 16, 17 |
+| GET `/shorts/lookup?ids=&ids=` | Public | The published ones among up to 50 ids, in their order; the others are left out | 21 |
 | GET `/shorts/topics` | Public | Topic chips | 20 |
 | GET `/series?featured=&cursor=` · GET `/series/{id}` | Public | Series (D-23) | 18, 20 |
 | GET `/creators/{id}` | Public | Creator profile | 18 |

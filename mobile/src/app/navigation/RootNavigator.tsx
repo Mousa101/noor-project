@@ -28,6 +28,7 @@ import { TasmeeSummaryScreen } from '../../features/tasmee/TasmeeSummaryScreen';
 import { CreatorScreen } from '../../features/shorts/CreatorScreen';
 import { CreatorShortsScreen } from '../../features/shorts/CreatorShortsScreen';
 import { ReportScreen } from '../../features/shorts/ReportScreen';
+import { SavedScreen } from '../../features/shorts/SavedScreen';
 import { ShortDetailsScreen } from '../../features/shorts/ShortDetailsScreen';
 import { ShortsFeedScreen } from '../../features/shorts/ShortsFeedScreen';
 import { PendingDesign } from '../../shared/ui/PendingDesign';
@@ -134,6 +135,7 @@ export function RootNavigator() {
           <Stack.Screen name="Creator" component={CreatorScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="CreatorShorts" component={CreatorShortsScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="Report" component={ReportScreen} options={{ animation: 'slide_from_left' }} />
+          <Stack.Screen name="Saved" component={SavedScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="HisnIndex" component={HisnIndexScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="AdhkarChapter" component={AdhkarChapterScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="Pending" options={({ route }) => ({ headerShown: true, title: route.params.title })}>

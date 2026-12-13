@@ -53,6 +53,11 @@ internal static class ShortsEndpoints
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status401Unauthorized);
 
+        shorts.MapGet("/lookup", async (Guid[] ids, HttpContext http, ISender sender, CancellationToken ct) =>
+                NoCache(http, (await sender.Send(new LookupShortsQuery(ids), ct)).ToOk()))
+            .Produces<IReadOnlyList<ShortDto>>()
+            .ProducesValidationProblem();
+
         shorts.MapGet("/topics", async (ISender sender, CancellationToken ct) =>
                 (await sender.Send(new GetShortTopicsQuery(), ct)).ToOk())
             .Produces<IReadOnlyList<TopicDto>>();

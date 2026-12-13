@@ -52,8 +52,8 @@ export type RootStackParamList = {
   TasmeeRepeat: { surah: number; from: number; to: number } | undefined;
   /** Screen 42, the random test. */
   TasmeeRandom: undefined;
-  /** Screen 17, the full-screen Shorts feed: a tab, or one series from the library (20). */
-  ShortsFeed: { tab?: 'picks' | 'following'; seriesId?: string } | undefined;
+  /** Screen 17, the full-screen Shorts feed: a tab, or one series from the library (20), or given shorts (21). */
+  ShortsFeed: { tab?: 'picks' | 'following'; seriesId?: string; shortIds?: string[] } | undefined;
   /** Screen 16, one short with its verse, commentary, creator and related shorts. */
   ShortDetails: { shortId: string };
   /** Screen 18, a creator's profile. */
@@ -62,6 +62,8 @@ export type RootStackParamList = {
   CreatorShorts: { creatorId: string };
   /** Screen 22, reporting a short, with where it was playing. Registered users only. */
   Report: { shortId: string; positionSec?: number };
+  /** Screen 21, saved shorts, verses and series. */
+  Saved: undefined;
   /** Screen 14, Hisn al-Muslim index. */
   HisnIndex: undefined;
   /** Screen 13: one Hisn al-Muslim chapter, or a daily category's chapters (with its title) from 10. */

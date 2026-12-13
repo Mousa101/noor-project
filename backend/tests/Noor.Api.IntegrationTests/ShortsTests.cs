@@ -174,6 +174,16 @@ public sealed class ShortsTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task Lookup_returns_the_published_ones_in_the_order_asked()
+    {
+        static string Url(params Guid[] ids) => "/api/v1/shorts/lookup?" + string.Join('&', ids.Select(i => $"ids={i}"));
+
+        Ids(await GetJsonAsync(Url(B1, Removed, A1, Pending, Guid.NewGuid(), B1))).ShouldBe([B1, A1]);
+        await GetJsonAsync("/api/v1/shorts/lookup", HttpStatusCode.BadRequest);
+        await GetJsonAsync(Url([.. Enumerable.Range(0, 51).Select(_ => Guid.NewGuid())]), HttpStatusCode.BadRequest);
+    }
+
+    [Fact]
     public async Task A_view_counts_once_per_viewer_and_day()
     {
         var before = (await GetJsonAsync($"/api/v1/shorts/{B2}")).GetProperty("viewCount").GetInt64();

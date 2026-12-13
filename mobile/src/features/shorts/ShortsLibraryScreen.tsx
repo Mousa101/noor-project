@@ -103,7 +103,7 @@ export function ShortsLibraryScreen() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t('shorts.savedA11y')}
-            onPress={() => navigation.navigate('Pending', { title: t('shorts.savedA11y'), phase: 5, designRef: '21-saved-and-offline' })}
+            onPress={() => navigation.navigate('Saved')}
             style={styles.iconButton}
             testID="shorts-saved-button">
             <Icon name="bookmark_border" size={22} color={colors.onSurfaceVariant} />

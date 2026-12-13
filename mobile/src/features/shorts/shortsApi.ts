@@ -103,6 +103,24 @@ export async function fetchShort(id: string): Promise<Short> {
   return toShort(data);
 }
 
+/** Most ids the server looks up in one request. */
+const LOOKUP_LIMIT = 50;
+
+/** The published shorts among these ids, in their order; removed ones are missing from the result. */
+export async function fetchShortsByIds(ids: readonly string[]): Promise<Short[]> {
+  const parts = Array.from({ length: Math.ceil(ids.length / LOOKUP_LIMIT) }, (_, i) => ids.slice(i * LOOKUP_LIMIT, (i + 1) * LOOKUP_LIMIT));
+  const found = await Promise.all(
+    parts.map(async part => {
+      const { data, error } = await api.GET('/api/v1/shorts/lookup', { params: { query: { ids: part } } });
+      if (!data) {
+        throw apiFailure(error, 'shorts.lookup_failed');
+      }
+      return data.map(toShort);
+    }),
+  );
+  return found.flat();
+}
+
 export async function fetchRelated(id: string): Promise<Short[]> {
   const { data, error } = await api.GET('/api/v1/shorts/{id}/related', { params: { path: { id } } });
   if (!data) {

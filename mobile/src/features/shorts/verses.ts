@@ -23,9 +23,9 @@ export function useVerseReference(from: number, to: number): string {
 }
 
 /** "اليوم", "الأمس", "منذ يومين", "منذ ٣ أيام". */
-export function useShortAge(publishedAt: string): string {
+export function useShortAge(when: string | number): string {
   const { t } = useTranslation();
-  const days = daysAgo(Date.parse(publishedAt));
+  const days = daysAgo(typeof when === 'number' ? when : Date.parse(when));
   if (days <= 2) {
     return t(['quran.today', 'quran.yesterday', 'quran.twoDaysAgo'][days]);
   }

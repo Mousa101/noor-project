@@ -13,7 +13,7 @@ import { Pressable } from '../../shared/ui/Pressable';
 import { togglePlay } from '../audio/playerController';
 import { useSession } from '../auth/sessionStore';
 import { ShortPage } from './ShortPage';
-import { type FeedTab, type Short, fetchFeed, fetchSeriesShorts } from './shortsApi';
+import { type FeedTab, type Short, fetchFeed, fetchSeriesShorts, fetchShortsByIds } from './shortsApi';
 
 /** The feed is dark in both themes, so it keeps the design's (light) roles. */
 const c = palette.light;
@@ -22,7 +22,7 @@ const VIEWABILITY = { itemVisiblePercentThreshold: 60 };
 
 /**
  * Screen 17, the Shorts feed (design/mobile/screens/17-shorts-feed): one full-screen short per swipe, on NOOR's picks,
- * the followed creators, or one series from the library (20). At a short's end the next one starts, unless "تكرار"
+ * the followed creators, one series from the library (20), or the saved shorts (21). At a short's end the next one starts, unless "تكرار"
  * is on. Hidden (UI_MAPPING §5.5): "تدبر الآية" (D-27) and the header's recitation chip (repeats the reciter chip).
  */
 export function ShortsFeedScreen() {
@@ -33,7 +33,10 @@ export function ShortsFeedScreen() {
   const window = useWindowDimensions();
   const focused = useIsFocused();
   const registered = useSession(s => s.status === 'registered');
+  /** A fixed list to play instead of a tab: one series, or the saved shorts (21). */
   const [seriesId, setSeriesId] = useState(params?.seriesId ?? null);
+  const [shortIds, setShortIds] = useState(params?.shortIds ?? null);
+  const fixed = seriesId !== null || shortIds !== null;
   const [tab, setTab] = useState<FeedTab>(params?.tab ?? 'picks');
   const [height, setHeight] = useState(window.height);
   const [index, setIndex] = useState(0);
@@ -41,21 +44,21 @@ export function ShortsFeedScreen() {
   const pager = useRef<FlatList<Short>>(null);
   const position = useRef({ id: '', seconds: 0 });
 
-  const needsAccount = !seriesId && tab === 'following' && !registered;
+  const needsAccount = !fixed && tab === 'following' && !registered;
   const series = useQuery({
-    queryKey: ['shorts', 'series', seriesId],
-    queryFn: () => fetchSeriesShorts(seriesId!),
-    enabled: seriesId !== null,
+    queryKey: shortIds ? ['shorts', 'lookup', shortIds] : ['shorts', 'series', seriesId],
+    queryFn: () => (shortIds ? fetchShortsByIds(shortIds) : fetchSeriesShorts(seriesId!)),
+    enabled: fixed,
   });
   const feed = useInfiniteQuery({
     queryKey: ['shorts', 'feed', tab, registered],
     queryFn: ({ pageParam }) => fetchFeed(tab, pageParam),
     initialPageParam: null as string | null,
     getNextPageParam: last => last.nextCursor,
-    enabled: seriesId === null && !needsAccount,
+    enabled: !fixed && !needsAccount,
   });
-  const source = seriesId ? series : feed;
-  const items: Short[] = seriesId ? series.data ?? [] : feed.data?.pages.flatMap(p => p.items) ?? [];
+  const source = fixed ? series : feed;
+  const items: Short[] = fixed ? series.data ?? [] : feed.data?.pages.flatMap(p => p.items) ?? [];
 
   useEffect(() => {
     // A recitation playing in the background would mix with the short's sound.
@@ -71,6 +74,7 @@ export function ShortsFeedScreen() {
 
   const choose = (next: FeedTab) => {
     setSeriesId(null);
+    setShortIds(null);
     setTab(next);
     setIndex(0);
     pager.current?.scrollToOffset({ offset: 0, animated: false });
@@ -90,7 +94,7 @@ export function ShortsFeedScreen() {
   };
 
   const tabButton = (value: FeedTab, label: string) => {
-    const active = !seriesId && tab === value;
+    const active = !fixed && tab === value;
     return (
       <Pressable accessibilityRole="tab" accessibilityState={{ selected: active }} onPress={() => choose(value)} hitSlop={8} style={styles.tab} testID={`feed-tab-${value}`}>
         <AppText variant="headlineSm" color={active ? c.onPrimary : 'rgba(255, 255, 255, 0.6)'} numberOfLines={1}>
@@ -114,7 +118,7 @@ export function ShortsFeedScreen() {
       ) : source.isError && items.length === 0 ? (
         <FeedState icon="cloud_off" text={t('shorts.offline')} action={t('shorts.retry')} onAction={() => source.refetch()} testID="feed-offline" />
       ) : items.length === 0 ? (
-        <FeedState icon="video_library" text={!seriesId && tab === 'following' ? t('shorts.followingEmpty') : t('shorts.empty')} testID="feed-empty" />
+        <FeedState icon="video_library" text={!fixed && tab === 'following' ? t('shorts.followingEmpty') : t('shorts.empty')} testID="feed-empty" />
       ) : (
         <FlatList
           ref={pager}
@@ -130,7 +134,7 @@ export function ShortsFeedScreen() {
           onViewableItemsChanged={onViewable}
           onEndReachedThreshold={2}
           onEndReached={() => {
-            if (!seriesId && feed.hasNextPage && !feed.isFetchingNextPage) {
+            if (!fixed && feed.hasNextPage && !feed.isFetchingNextPage) {
               feed.fetchNextPage();
             }
           }}

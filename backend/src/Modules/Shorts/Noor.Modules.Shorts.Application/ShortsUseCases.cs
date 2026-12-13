@@ -55,6 +55,15 @@ public sealed record GetShortsFeedQuery(string Tab, string? Cursor) : IQuery<Sho
 /// <summary><c>GET /api/v1/shorts/{id}</c> (16).</summary>
 public sealed record GetShortQuery(Guid Id) : IQuery<ShortDto>;
 
+/// <summary>
+/// <c>GET /api/v1/shorts/lookup?ids=&amp;ids=</c> (21): the published ones among these ids, in their order. The rest are
+/// left out, so a saved short that was removed simply does not come back.
+/// </summary>
+public sealed record LookupShortsQuery(IReadOnlyList<Guid> Ids) : IQuery<IReadOnlyList<ShortDto>>
+{
+    public const int MaxIds = 50;
+}
+
 /// <summary><c>GET /api/v1/shorts/{id}/playback</c>: signed HLS and poster links.</summary>
 public sealed record GetShortPlaybackQuery(Guid Id) : IQuery<PlaybackDto>;
 
@@ -191,6 +200,20 @@ internal sealed class GetShortHandler(IPublishedShorts shorts, ShortCards cards)
     {
         var found = await shorts.FindAsync(request.Id, cancellationToken);
         return found is null ? ShortsErrors.NotFound : (await cards.ToDtosAsync([found], cancellationToken))[0];
+    }
+}
+
+internal sealed class LookupShortsHandler(IPublishedShorts shorts, ShortCards cards) : IQueryHandler<LookupShortsQuery, IReadOnlyList<ShortDto>>
+{
+    public async Task<Result<IReadOnlyList<ShortDto>>> Handle(LookupShortsQuery request, CancellationToken cancellationToken)
+    {
+        if (request.Ids.Count is 0 or > LookupShortsQuery.MaxIds)
+        {
+            return ShortsErrors.InvalidQuery;
+        }
+
+        var found = await shorts.ByIdsAsync(request.Ids.Distinct().ToList(), cancellationToken);
+        return Result.Success(await cards.ToDtosAsync(found, cancellationToken));
     }
 }
 
