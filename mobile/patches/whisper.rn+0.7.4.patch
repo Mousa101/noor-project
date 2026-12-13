@@ -1,0 +1,77 @@
+diff --git a/node_modules/whisper.rn/android/src/main/CMakeLists.txt b/node_modules/whisper.rn/android/src/main/CMakeLists.txt
+index 8d17d4f..7191696 100644
+--- a/node_modules/whisper.rn/android/src/main/CMakeLists.txt
++++ b/node_modules/whisper.rn/android/src/main/CMakeLists.txt
+@@ -114,6 +114,8 @@ endfunction()
+ build_library("rnwhisper" "generic" "")
+ 
+ if (${ANDROID_ABI} STREQUAL "arm64-v8a")
++    # NOOR patch: dot product instructions, which the quantized model spends most of its time on.
++    build_library("rnwhisper_v8fp16dot" "arm" "-march=armv8.2-a+fp16+dotprod")
+     build_library("rnwhisper_v8fp16_va_2" "arm" "-march=armv8.2-a+fp16")
+     build_library("rnwhisper_v8" "arm" "-march=armv8-a")
+ elseif (${ANDROID_ABI} STREQUAL "armeabi-v7a")
+diff --git a/node_modules/whisper.rn/android/src/main/java/com/rnwhisper/RNWhisper.java b/node_modules/whisper.rn/android/src/main/java/com/rnwhisper/RNWhisper.java
+index 10e4aa2..e87d195 100644
+--- a/node_modules/whisper.rn/android/src/main/java/com/rnwhisper/RNWhisper.java
++++ b/node_modules/whisper.rn/android/src/main/java/com/rnwhisper/RNWhisper.java
+@@ -41,6 +41,12 @@ public class RNWhisper {
+ 
+     try {
+       if (isArm64V8a()) {
++        // NOOR patch: see CMakeLists.txt.
++        if (hasFp16 && cpuFeatures.contains("asimddp") && tryLoadLibrary("rnwhisper_v8fp16dot")) {
++          libsLoaded = true;
++          return true;
++        }
++
+         if (hasFp16 && tryLoadLibrary("rnwhisper_v8fp16_va_2")) {
+           libsLoaded = true;
+           return true;
+diff --git a/node_modules/whisper.rn/cpp/jsi/RNWhisperJSI.cpp b/node_modules/whisper.rn/cpp/jsi/RNWhisperJSI.cpp
+index ac3403e..980132c 100644
+--- a/node_modules/whisper.rn/cpp/jsi/RNWhisperJSI.cpp
++++ b/node_modules/whisper.rn/cpp/jsi/RNWhisperJSI.cpp
+@@ -880,6 +880,12 @@ TranscribeConfig createTranscribeConfig(
+     int defaultThreads = maxThreads == 4 ? 2 : std::min(4, maxThreads);
+     int nThreads = getIntProperty(runtime, options, "maxThreads", defaultThreads);
+     config.params.n_threads = nThreads > 0 ? nThreads : defaultThreads;
++    // NOOR patch: encode only as much audio as there is (0 = the whole 30 s window), as for Parakeet below.
++    config.params.audio_ctx =
++        getIntProperty(runtime, options, "audioCtx", config.params.audio_ctx);
++    // NOOR patch: a limit on the text (0 = none), for audio on which the model repeats itself.
++    config.params.max_tokens =
++        getIntProperty(runtime, options, "maxTokens", config.params.max_tokens);
+     config.params.translate = getBoolProperty(runtime, options, "translate", false);
+     config.params.token_timestamps =
+         getBoolProperty(runtime, options, "tokenTimestamps", false);
+diff --git a/node_modules/whisper.rn/lib/typescript/NativeRNWhisper.d.ts b/node_modules/whisper.rn/lib/typescript/NativeRNWhisper.d.ts
+index 0d1a41b..a1595d2 100644
+--- a/node_modules/whisper.rn/lib/typescript/NativeRNWhisper.d.ts
++++ b/node_modules/whisper.rn/lib/typescript/NativeRNWhisper.d.ts
+@@ -6,6 +6,10 @@ export type TranscribeOptions = {
+     translate?: boolean;
+     /** Number of threads to use during computation (Default: 2 for 4-core devices, 4 for more cores) */
+     maxThreads?: number;
++    /** NOOR patch: encoder context, 50 per second of audio (Default: 0, the whole 30 s window) */
++    audioCtx?: number;
++    /** NOOR patch: most tokens per segment (Default: 0, no limit) */
++    maxTokens?: number;
+     /** Number of processors to use for parallel processing with whisper_full_parallel (Default: 1 to use whisper_full) */
+     nProcessors?: number;
+     /** Maximum number of text context tokens to store */
+diff --git a/node_modules/whisper.rn/src/NativeRNWhisper.ts b/node_modules/whisper.rn/src/NativeRNWhisper.ts
+index 61250ef..ae9c16e 100644
+--- a/node_modules/whisper.rn/src/NativeRNWhisper.ts
++++ b/node_modules/whisper.rn/src/NativeRNWhisper.ts
+@@ -9,6 +9,10 @@ export type TranscribeOptions = {
+   translate?: boolean
+   /** Number of threads to use during computation (Default: 2 for 4-core devices, 4 for more cores) */
+   maxThreads?: number
++  /** NOOR patch: encoder context, 50 per second of audio (Default: 0, the whole 30 s window) */
++  audioCtx?: number
++  /** NOOR patch: most tokens per segment (Default: 0, no limit) */
++  maxTokens?: number
+   /** Number of processors to use for parallel processing with whisper_full_parallel (Default: 1 to use whisper_full) */
+   nProcessors?: number
+   /** Maximum number of text context tokens to store */

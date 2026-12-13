@@ -1,6 +1,6 @@
 import { VERSE_COUNT, verseIdOf, verseKey } from '../../quran/quranData';
 import { wordsOf } from '../tasmeeModel';
-import { expectedForms, isAyahRecited, opensWithLetters, recitedPrefix, similarity, skeleton, substringDistance } from '../recitationMatch';
+import { expectedForms, isAyahRecited, opensWithLetters, recitedPrefix, similarity, skeleton, substringDistance, recitedUntil } from '../recitationMatch';
 import fixture from './fixtures/recitationTranscripts.json';
 
 describe('recitation matching (ADR-040 voice reveal)', () => {
@@ -82,5 +82,23 @@ describe('recitation matching (ADR-040 voice reveal)', () => {
     }
     const surahs = [2, 3, 7, 10, 11, 12, 13, 14, 15, 19, 20, 26, 27, 28, 29, 30, 31, 32, 36, 38, 40, 41, 42, 43, 44, 45, 46, 50, 68];
     expect(found).toEqual([...surahs.slice(0, 23).map(n => `${n}:1`), '42:2', ...surahs.slice(23).map(n => `${n}:1`)]);
+  });
+});
+
+describe('the end of an ayah', () => {
+  const ikhlas = [1, 2, 3, 4].map(ayah => wordsOf(112, ayah));
+  const fatiha7 = wordsOf(1, 7);
+
+  it('is needed: most of a long ayah is not the ayah', () => {
+    expect(isAyahRecited(fatiha7, fatiha7.slice(0, -2).join(' '))).toBe(false);
+    expect(recitedPrefix(fatiha7, fatiha7.slice(0, 5).join(' '))).toBe(5);
+    expect(isAyahRecited(fatiha7, fatiha7.join(' '))).toBe(true);
+  });
+
+  it('tells how much of the transcript belongs to the next ayah', () => {
+    expect(recitedUntil(ikhlas[0], ikhlas[0].join(' '))).toBe(1);
+    const both = recitedUntil(ikhlas[0], [...ikhlas[0], ...ikhlas[1]].join(' '));
+    expect(both).toBeGreaterThan(0.4);
+    expect(both).toBeLessThan(0.7);
   });
 });

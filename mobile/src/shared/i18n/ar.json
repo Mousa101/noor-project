@@ -850,6 +850,7 @@
     "randomEmptyTitle": "لا توجد آيات للاختبار بعد",
     "randomEmptyBody": "تُختار الأسئلة من الآيات التي سمّعتها. أتمم جلسة تسميع أولاً.",
     "randomEmptyAction": "ابدأ التسميع",
+    "statusStarting": "جاري تجهيز الاستماع...",
     "statusListening": "جاري الاستماع لتلاوتك...",
     "micStartA11y": "ابدأ الاستماع لتلاوتك",
     "micStopA11y": "أوقف الاستماع",

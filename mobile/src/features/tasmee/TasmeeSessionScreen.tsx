@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, ScrollView, StyleSheet, Vibration, View } from 'react-native';
+import { Animated, AppState, ScrollView, StyleSheet, Vibration, View } from 'react-native';
 import { Pressable } from '../../shared/ui/Pressable';
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -14,6 +14,7 @@ import { type ActiveSession, cueCount, visibleWords, wordsOf } from './tasmeeMod
 import { num } from './tasmeeFormat';
 import { useTasmee } from './tasmeeStore';
 import { opensWithLetters } from './recitationMatch';
+import { askingPermission } from './voice/recognizer';
 import { useVoiceReveal, voiceErrorKey } from './voice/useVoiceReveal';
 import { VoiceSetupSheet } from './voice/VoiceSetupSheet';
 
@@ -42,10 +43,12 @@ export function TasmeeSessionScreen() {
   const [setupOpen, setSetupOpen] = useState(false);
   const onRecitedRef = useRef<() => void>(() => undefined);
   const currentAyah = active && active.index < active.ayahs.length ? active.ayahs[active.index] : null;
+  const nextAyah = active && active.index + 1 < active.ayahs.length ? active.ayahs[active.index + 1] : null;
   const voice = useVoiceReveal({
     active: focused && active !== null && active.runningSince !== null,
     words: active && currentAyah !== null ? wordsOf(active.config.surah, currentAyah) : NO_WORDS,
     opensWithLetters: active !== null && currentAyah !== null && opensWithLetters(verseIdOf(active.config.surah, currentAyah)),
+    next: active && nextAyah !== null ? wordsOf(active.config.surah, nextAyah) : NO_WORDS,
     onRecited: () => onRecitedRef.current(),
   });
 
@@ -61,7 +64,7 @@ export function TasmeeSessionScreen() {
   );
   useEffect(() => {
     const sub = AppState.addEventListener('change', state => {
-      if (state !== 'active') {
+      if (state !== 'active' && !askingPermission()) {
         useTasmee.getState().pause();
       }
     });
@@ -205,7 +208,7 @@ export function TasmeeSessionScreen() {
           <AppText variant="bodyMd" color={voiceError ? colors.error : colors.onSurfaceVariant} testID="tasmee-status">
             {paused
               ? t('tasmee.statusPaused')
-              : voiceError ?? (voice.listening ? t('tasmee.statusListening') : t('tasmee.statusReciting', { n: num(current) }))}
+              : voiceError ?? (voice.starting ? t('tasmee.statusStarting') : voice.listening ? t('tasmee.statusListening') : t('tasmee.statusReciting', { n: num(current) }))}
           </AppText>
         </View>
         <View style={styles.controlRow}>
@@ -217,22 +220,23 @@ export function TasmeeSessionScreen() {
             testID="tasmee-pause"
           />
           {voice.available ? (
+            <Animated.View style={voice.listening && { transform: [{ scale: voice.pulse }] }}>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={voice.listening ? t('tasmee.micStopA11y') : t('tasmee.micStartA11y')}
-              accessibilityState={{ disabled: paused, selected: voice.listening }}
+              accessibilityState={{ disabled: paused, selected: voice.listening, busy: voice.starting }}
               disabled={paused}
               onPress={voice.toggle}
               style={[
                 styles.mainButton,
                 { backgroundColor: voice.listening ? colors.primaryContainer : colors.secondarySage },
-                voice.listening && { transform: [{ scale: 1 + Math.min(0.12, voice.level * 2) }] },
-                paused && styles.dimmed,
+                (paused || voice.starting) && styles.dimmed,
               ]}
               testID="tasmee-mic"
             >
               <Icon name="mic" size={40} color={colors.tertiaryFixed} filled={voice.listening} />
             </Pressable>
+            </Animated.View>
           ) : (
             <Pressable
               accessibilityRole="button"

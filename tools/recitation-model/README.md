@@ -44,4 +44,7 @@ Husary 1:4, 2:1, 2:2, 2:3, 2:255, 19:1, 20:1, 36:1, 38:1, 42:2, 67:1, 67:2, 78:1
 The q8_0 transcripts are the fixture `mobile/src/features/tasmee/__tests__/fixtures/recitationTranscripts.json`
 that the app's matcher is tested on (each accepted for its own ayah, every other ayah refused).
 
-Still to check on the phone: ordinary voices and phone microphones, background noise, speed.
+**Speed on the phone (2026-12-13, Helio G99):** see P2-T10 in `docs/IMPLEMENTATION_STATUS.md`. Use the app's `transcribeOptions`
+(encoder limited to the audio, two threads, no fallback) and the patched `whisper.rn`: 0.5 s for a 6 s ayah instead of 4.7 s.
+
+Still to check on the phone: ordinary voices and phone microphones.

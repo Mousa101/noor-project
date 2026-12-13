@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Animated, ScrollView, StyleSheet, View } from 'react-native';
 import { Pressable } from '../../shared/ui/Pressable';
 import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -312,22 +312,23 @@ function QuestionCard({
 
       {!revealed && voice.available && (
         <View style={styles.revealWrap}>
+          <Animated.View style={voice.listening && { transform: [{ scale: voice.pulse }] }}>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={voice.listening ? t('tasmee.micStopA11y') : t('tasmee.micStartA11y')}
-            accessibilityState={{ selected: voice.listening }}
+            accessibilityState={{ selected: voice.listening, busy: voice.starting }}
             onPress={voice.toggle}
             style={[
               styles.revealButton,
               { backgroundColor: voice.listening ? colors.primary : colors.primaryContainer },
-              voice.listening && { transform: [{ scale: 1 + Math.min(0.12, voice.level * 2) }] },
             ]}
             testID="tasmee-random-mic"
           >
             <Icon name="mic" size={30} color={colors.onPrimary} filled={voice.listening} />
           </Pressable>
+          </Animated.View>
           <AppText variant="bodyMd" color={voice.error ? colors.error : colors.onSurfaceVariant} testID="tasmee-random-mic-status">
-            {voice.error ? t(voiceErrorKey(voice.error)) : voice.listening ? t('tasmee.statusListening') : t('tasmee.micHint')}
+            {voice.error ? t(voiceErrorKey(voice.error)) : voice.starting ? t('tasmee.statusStarting') : voice.listening ? t('tasmee.statusListening') : t('tasmee.micHint')}
           </AppText>
           <Pressable accessibilityRole="button" accessibilityLabel={t('tasmee.revealAnswerA11y')} onPress={onReveal} testID="tasmee-random-reveal">
             <AppText variant="labelMd" color={colors.secondary}>

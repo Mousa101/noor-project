@@ -75,6 +75,121 @@ describe('voice reveal listening loop', () => {
     expect(calls).toHaveLength(2); // idle until the next ayah
   });
 
+  it('keeps the start of the next ayah, recited while the first was being recognised', async () => {
+    const heard: number[] = [];
+    const releases: ((text: string) => void)[] = [];
+    const onRecited = jest.fn();
+    const listener = new AyahListener(
+      {
+        transcribe: pcm => {
+          heard.push(pcm.length / SAMPLE_RATE);
+          return new Promise<string>(resolve => releases.push(resolve));
+        },
+      },
+      onRecited,
+    );
+    const say = (seconds: number) => {
+      for (let i = 0; i < seconds * 4; i++) {
+        listener.push(chunk(), LOUD);
+      }
+    };
+    listener.expect(wordsOf(67, 1));
+    say(1);
+    say(2); // the second ayah has begun
+    releases[0](mulk1);
+    await new Promise<void>(resolve => setImmediate(() => resolve()));
+    expect(onRecited).toHaveBeenCalledTimes(1);
+    listener.expect(wordsOf(67, 2));
+    say(0.25);
+    expect(heard).toEqual([1, 3.25]); // all of the first second + 2 s + 0.25 s
+    releases[1](mulk2);
+    await new Promise<void>(resolve => setImmediate(() => resolve()));
+    expect(onRecited).toHaveBeenCalledTimes(2);
+  });
+
+  it('looks once more after the last speech, for a soft last word, and then rests', async () => {
+    const onRecited = jest.fn();
+    const answers = ['تبارك الذي', mulk1];
+    const calls: number[] = [];
+    const listener = new AyahListener({ transcribe: async pcm => answers[calls.push(pcm.length) - 1] ?? '' }, onRecited);
+    listener.expect(wordsOf(67, 1));
+    await speak(listener, 1);
+    await speak(listener, 1, 0.001);
+    expect(onRecited).toHaveBeenCalledTimes(1);
+    listener.expect(wordsOf(2, 255));
+    await speak(listener, 6, 0.001);
+    expect(calls.length).toBeLessThanOrEqual(4);
+  });
+
+  it('goes on when the next ayah is clearly heard and this one roughly', async () => {
+    const onRecited = jest.fn();
+    const rough = 'ما لف يوم إياك نعبد وإياك نستعين'; // what the model wrote for 1:4-5 from a quiet recording
+    const listener = new AyahListener({ transcribe: async () => rough }, onRecited);
+    listener.expect(wordsOf(1, 4), false, wordsOf(1, 5));
+    await speak(listener, 1);
+    expect(onRecited).toHaveBeenCalledTimes(1);
+    listener.expect(wordsOf(1, 5), false, wordsOf(1, 6));
+    await speak(listener, 0.25);
+    expect(onRecited).toHaveBeenCalledTimes(2);
+    const skipped = new AyahListener({ transcribe: async () => 'إياك نعبد وإياك نستعين' }, onRecited);
+    skipped.expect(wordsOf(1, 4), false, wordsOf(1, 5));
+    await speak(skipped, 3);
+    expect(onRecited).toHaveBeenCalledTimes(2); // 1:4 was left out, not misheard
+  });
+
+  it('does not count an ayah twice when the next one says the same (94:5-6)', async () => {
+    const lengths: number[] = [];
+    const onRecited = jest.fn();
+    const listener = new AyahListener(
+      { transcribe: async pcm => (lengths.push(pcm.length / SAMPLE_RATE) > 0 ? 'فإن مع العسر يسرا' : '') },
+      onRecited,
+    );
+    listener.expect(wordsOf(94, 5), false, wordsOf(94, 6));
+    await speak(listener, 1);
+    expect(onRecited).toHaveBeenCalledTimes(1);
+    listener.expect(wordsOf(94, 6));
+    await speak(listener, 0.5);
+    expect(lengths).toEqual([1]); // only the last quarter second was kept: new audio is needed
+  });
+
+  it('drops the audio kept for a next ayah that never comes', async () => {
+    const { t, calls } = fake(mulk1);
+    const listener = new AyahListener(t, jest.fn());
+    listener.expect(wordsOf(67, 1));
+    await speak(listener, 1);
+    await speak(listener, 4);
+    listener.expect(wordsOf(67, 2));
+    await speak(listener, 1);
+    expect(calls).toEqual([SAMPLE_RATE, SAMPLE_RATE]);
+  });
+
+  it('hears a quiet reciter in a quiet room, but not the room', async () => {
+    const { t, calls } = fake('');
+    const listener = new AyahListener(t, jest.fn());
+    listener.expect(wordsOf(67, 1));
+    await speak(listener, 2, 0.002);
+    expect(calls).toHaveLength(0);
+    await speak(listener, 1, 0.01);
+    expect(calls.length).toBeGreaterThan(0);
+  });
+
+  it('rests as long as a slow transcription took', async () => {
+    let clock = 0;
+    const times: number[] = [];
+    let said = 0;
+    const transcribe = async () => {
+      clock += 3000;
+      times.push(said);
+      return '';
+    };
+    const listener = new AyahListener({ transcribe }, jest.fn(), undefined, () => clock);
+    listener.expect(wordsOf(67, 1));
+    for (; said < 14; said += 0.25) {
+      await listener.push(chunk(), LOUD);
+    }
+    expect(times).toEqual([0.75, 6.75, 12.75]);
+  });
+
   it('does not reveal for another ayah', async () => {
     const onRecited = jest.fn();
     const listener = new AyahListener(fake(mulk2).t, onRecited);

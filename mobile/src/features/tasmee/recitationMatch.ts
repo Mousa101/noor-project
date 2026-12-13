@@ -39,9 +39,14 @@ export function skeleton(text: string): string {
  * algorithm): extra speech before or after the ayah costs nothing.
  */
 export function substringDistance(pattern: string, text: string): number {
+  return bestSubstring(pattern, text).distance;
+}
+
+/** The closest substring of `text`: its distance, and where it ends (the earliest end, when several are as close). */
+function bestSubstring(pattern: string, text: string): { distance: number; end: number } {
   const m = pattern.length;
   if (m === 0) {
-    return 0;
+    return { distance: 0, end: 0 };
   }
   // Row i = the first i pattern characters; one column per text position.
   let prev = new Array<number>(m + 1);
@@ -50,6 +55,7 @@ export function substringDistance(pattern: string, text: string): number {
     prev[i] = i;
   }
   let best = m;
+  let end = 0;
   for (let j = 1; j <= text.length; j++) {
     cur[0] = 0;
     const c = text.charCodeAt(j - 1);
@@ -57,10 +63,13 @@ export function substringDistance(pattern: string, text: string): number {
       const sub = prev[i - 1] + (pattern.charCodeAt(i - 1) === c ? 0 : 1);
       cur[i] = Math.min(sub, prev[i] + 1, cur[i - 1] + 1);
     }
-    best = Math.min(best, cur[m]);
+    if (cur[m] < best) {
+      best = cur[m];
+      end = j;
+    }
     [prev, cur] = [cur, prev];
   }
-  return best;
+  return { distance: best, end };
 }
 
 /** 1 when the skeleton appears exactly in the transcript, 0 when nothing of it does. */
@@ -150,6 +159,33 @@ function containsWords(form: string, transcript: string): boolean {
   return false;
 }
 
+/** How closely the last words must be found for the ayah (or a part of it) to count as finished. */
+const ENDING_THRESHOLD = 0.6;
+const ENDING_WORDS = 2;
+
+/**
+ * True when the transcript reaches the last words. The thresholds above forgive a fifth of the letters, which in a long
+ * ayah is several words: without this it would be revealed before the reciter gets to its end.
+ */
+function reachesEnd(words: readonly string[], transcript: string): boolean {
+  const ending = skeleton(words.slice(-ENDING_WORDS).join(' '));
+  return ending.length === 0 || 1 - substringDistance(ending, skeleton(transcript)) / ending.length >= ENDING_THRESHOLD;
+}
+
+/**
+ * Where the ayah ends in a transcript that contains it, as a share of the transcript (0–1). What follows is the start of
+ * the next ayah, for a reciter who does not stop between them.
+ */
+export function recitedUntil(words: readonly string[], transcript: string, opensWithDisconnectedLetters = false): number {
+  const heard = skeleton(transcript);
+  if (heard.length === 0) {
+    return 1;
+  }
+  const matches = expectedForms(words, opensWithDisconnectedLetters).map(form => bestSubstring(skeleton(form), heard));
+  const best = matches.reduce((a, b) => (b.distance < a.distance ? b : a));
+  return best.end / heard.length;
+}
+
 /**
  * "This ayah was recited": the transcript contains the whole ayah, closely enough. Very short ayat
  * (alif-lam-mim, "qul huwa Allahu ahad") must appear as whole words.
@@ -163,8 +199,24 @@ export function isAyahRecited(words: readonly string[], transcript: string, open
     if (length <= WHOLE_WORDS_UP_TO) {
       return containsWords(form, transcript);
     }
-    return similarity(form, transcript) >= revealThreshold(length);
+    return similarity(form, transcript) >= revealThreshold(length) && reachesEnd(form.split(/\s+/), transcript);
   });
+}
+
+/** Least resemblance for an ayah to count when the one after it was clearly heard. */
+const PASSED_THRESHOLD = 0.5;
+
+/**
+ * The reciter went on: the next ayah is clearly in the transcript, and this one at least roughly. Without it, one ayah the
+ * microphone did not catch well would hold up everything after it.
+ */
+export function isAyahPassed(words: readonly string[], next: readonly string[], transcript: string, opensWithDisconnectedLetters = false): boolean {
+  return (
+    next.length > 0 &&
+    !isAyahRecited(next, words.join(' ')) &&
+    isAyahRecited(next, transcript) &&
+    expectedForms(words, opensWithDisconnectedLetters).some(form => similarity(form, transcript) >= PASSED_THRESHOLD)
+  );
 }
 
 /**
@@ -175,7 +227,7 @@ export function recitedPrefix(words: readonly string[], transcript: string): num
   const t = skeleton(transcript);
   for (let k = words.length; k > 0; k--) {
     const e = skeleton(words.slice(0, k).join(' '));
-    if (e.length > 0 && 1 - substringDistance(e, t) / e.length >= revealThreshold(e.length)) {
+    if (e.length > 0 && 1 - substringDistance(e, t) / e.length >= revealThreshold(e.length) && reachesEnd(words.slice(0, k), transcript)) {
       return k;
     }
   }

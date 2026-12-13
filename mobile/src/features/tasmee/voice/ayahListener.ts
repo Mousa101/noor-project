@@ -3,20 +3,40 @@
  * quarter-second chunks of 16 kHz PCM; while the user speaks, the audio heard since the current ayah began is
  * transcribed about once a second (never two at a time) and the transcript is matched against the ayah. Only a
  * match reveals it. Nothing is stored.
+ *
+ * A reciter does not wait for the phone: while an ayah is being recognised the next one has begun. So after a match the
+ * audio that follows the ayah is kept and becomes the start of the next one's.
  */
-import { isAyahRecited, recitedPrefix } from '../recitationMatch';
+import { isAyahPassed, isAyahRecited, recitedPrefix, recitedUntil } from '../recitationMatch';
 
 export const SAMPLE_RATE = 16_000;
-/** RMS loudness (0–1) above which a chunk counts as speech; silence is never transcribed (whisper invents text). */
+/**
+ * RMS loudness (0–1) above which a chunk counts as speech; silence is never transcribed (whisper invents text). The
+ * limit follows the room: three times its quietest recent level, but always between these two. Phones differ a lot in
+ * how loud they record, and a fixed limit ignored quiet reciters.
+ */
 export const SPEECH_LEVEL = 0.02;
+export const QUIET_SPEECH_LEVEL = 0.006;
+const OVER_ROOM = 3;
+/** How fast the remembered quiet level rises again (per chunk), so a louder room is learned in a minute or so. */
+const ROOM_RISE = 1.01;
 /** Transcribe again once this much new audio has arrived. */
 const MIN_NEW_SECONDS = 1;
 /** whisper.cpp reads 30-second windows; stay inside one. */
 const WINDOW_SECONDS = 28;
-/** A long ayah: past this, keep the words already heard and listen for the rest. */
-const ROLL_SECONDS = 24;
+/** Rest at least this many times as long as the last transcription took: the phone must stay responsive. */
+const REST = 1;
+/** A long ayah: past this, keep the words already heard and listen for the rest. Short windows are quick to transcribe. */
+const ROLL_SECONDS = 12;
 /** Audio kept when rolling over, so a word cut at the edge is heard again. */
 const KEEP_SECONDS = 3;
+/**
+ * Audio kept from before the end of a matched ayah. Where it ended is an estimate, and the model hears the next ayah
+ * better after whole words than from the middle of one. The words heard twice do no harm: only the next ayah is matched.
+ */
+const OVERLAP_SECONDS = 3;
+/** The next ayah is expected at once. If none is after this long, the audio kept for it is dropped. */
+const CARRY_SECONDS = 3;
 
 export interface Transcriber {
   transcribe(pcm: Int16Array): Promise<string>;
@@ -58,16 +78,32 @@ export function decodePcm(base64: string): Int16Array {
 interface Expected {
   words: readonly string[];
   opensWithLetters: boolean;
+  next: readonly string[];
+}
+
+interface Chunk {
+  pcm: Int16Array;
+  speech: boolean;
 }
 
 export class AyahListener {
   private expected: Expected | null = null;
   /** Words of a long ayah already heard (see ROLL_SECONDS). */
   private offset = 0;
-  private chunks: Int16Array[] = [];
+  private chunks: Chunk[] = [];
   private samples = 0;
   private newSamples = 0;
   private speech = false;
+  /** After a match: samples heard while waiting for the next ayah; null when not waiting. */
+  private carried: number | null = null;
+  /** The ayah just matched, and the samples after it. */
+  private matched: { words: readonly string[]; after: number } | null = null;
+  /** The audio since the last speech has been transcribed too: nothing more to learn until someone speaks. */
+  private settled = true;
+  /** The quietest level of the room lately. */
+  private room = QUIET_SPEECH_LEVEL / OVER_ROOM;
+  /** How long the last transcription took. */
+  private lastSeconds = 0;
   private running: Promise<void> | null = null;
   /** Bumped by `expect` so a transcript for the previous ayah is ignored. */
   private generation = 0;
@@ -76,14 +112,26 @@ export class AyahListener {
     private readonly transcriber: Transcriber,
     private readonly onRecited: () => void,
     private readonly onError: (error: unknown) => void = () => undefined,
+    private readonly now: () => number = Date.now,
   ) {}
 
-  /** Listen for this ayah from now on (forgets the audio heard so far). */
-  expect(words: readonly string[], opensWithLetters = false): void {
-    this.expected = words.length > 0 ? { words, opensWithLetters } : null;
+  /** Listen for this ayah from now on. Forgets the audio heard so far, except what followed an ayah just matched. */
+  expect(words: readonly string[], opensWithLetters = false, next: readonly string[] = []): void {
+    this.expected = words.length > 0 ? { words, opensWithLetters, next } : null;
     this.generation += 1;
     this.offset = 0;
-    this.clear();
+    if (this.carried !== null && this.expected) {
+      // An ayah that says the same as the one before it (94:5-6) must be heard again, not found in the overlap.
+      if (this.matched && isAyahRecited(words, this.matched.words.join(' '))) {
+        this.trimTo(this.matched.after + this.carried);
+      }
+      this.carried = null;
+      this.newSamples = this.samples;
+      this.speech = this.chunks.some(c => c.speech);
+      this.settled = !this.speech;
+    } else {
+      this.clear();
+    }
   }
 
   /** Stop matching until the next `expect`. */
@@ -95,17 +143,27 @@ export class AyahListener {
 
   /** Feeds a chunk; returns the transcription it started, if any (for tests). */
   push(pcm: Int16Array, level: number): Promise<void> | null {
-    if (!this.expected) {
+    const speech = this.isSpeech(level);
+    if (this.expected === null && this.carried === null) {
       return null;
     }
-    this.chunks.push(pcm);
+    this.chunks.push({ pcm, speech });
     this.samples += pcm.length;
     this.newSamples += pcm.length;
-    if (level >= SPEECH_LEVEL) {
+    if (speech) {
       this.speech = true;
     }
     this.trimTo(WINDOW_SECONDS * SAMPLE_RATE);
-    if (this.running || !this.speech || this.newSamples < MIN_NEW_SECONDS * SAMPLE_RATE) {
+    if (this.carried !== null) {
+      this.carried += pcm.length;
+      if (this.carried > CARRY_SECONDS * SAMPLE_RATE) {
+        this.clear();
+      }
+      return null;
+    }
+    const due = Math.max(MIN_NEW_SECONDS, this.lastSeconds * (1 + REST)) * SAMPLE_RATE;
+    // One more look after the last speech: a soft ending is often below the limit.
+    if (this.running || (!this.speech && this.settled) || this.newSamples < due) {
       return null;
     }
     this.running = this.run().finally(() => {
@@ -122,10 +180,13 @@ export class AyahListener {
     }
     const audio = this.snapshot();
     this.newSamples = 0;
+    this.settled = !this.speech;
     this.speech = false;
     let transcript: string;
+    const started = this.now();
     try {
       transcript = await this.transcriber.transcribe(audio);
+      this.lastSeconds = (this.now() - started) / 1000;
     } catch (error) {
       this.onError(error);
       return;
@@ -134,18 +195,32 @@ export class AyahListener {
       return; // the ayah changed while transcribing
     }
     const rest = expected.words.slice(this.offset);
-    if (isAyahRecited(rest, transcript, expected.opensWithLetters && this.offset === 0)) {
-      this.idle();
-      this.onRecited();
+    const letters = expected.opensWithLetters && this.offset === 0;
+    if (isAyahRecited(rest, transcript, letters)) {
+      const after = (1 - recitedUntil(rest, transcript, letters)) * audio.length + this.newSamples;
+      this.trimTo(after + OVERLAP_SECONDS * SAMPLE_RATE);
+      this.found(expected.words, after);
+      return;
+    }
+    if (isAyahPassed(rest, expected.next, transcript, letters)) {
+      this.found(expected.words, this.samples); // the next ayah is in this audio: keep it all
       return;
     }
     if (this.samples >= ROLL_SECONDS * SAMPLE_RATE) {
       const heard = recitedPrefix(rest, transcript);
       if (heard > 1) {
         this.offset += heard - 1; // keep the last word heard in play
-        this.trimTo(KEEP_SECONDS * SAMPLE_RATE);
+        this.trimTo(KEEP_SECONDS * SAMPLE_RATE + this.newSamples);
       }
     }
+  }
+
+  private found(words: readonly string[], after: number) {
+    this.expected = null;
+    this.generation += 1;
+    this.carried = 0;
+    this.matched = { words, after };
+    this.onRecited();
   }
 
   private clear() {
@@ -153,12 +228,21 @@ export class AyahListener {
     this.samples = 0;
     this.newSamples = 0;
     this.speech = false;
+    this.settled = true;
+    this.carried = null;
+    this.matched = null;
+  }
+
+  private isSpeech(level: number): boolean {
+    const limit = Math.min(SPEECH_LEVEL, Math.max(QUIET_SPEECH_LEVEL, this.room * OVER_ROOM));
+    this.room = Math.max(0.0001, Math.min(level, this.room * ROOM_RISE));
+    return level >= limit;
   }
 
   /** Drops the oldest chunks beyond `limit` samples. */
   private trimTo(limit: number) {
     while (this.samples > limit && this.chunks.length > 1) {
-      this.samples -= this.chunks.shift()!.length;
+      this.samples -= this.chunks.shift()!.pcm.length;
     }
   }
 
@@ -166,8 +250,8 @@ export class AyahListener {
     const out = new Int16Array(this.samples);
     let at = 0;
     for (const c of this.chunks) {
-      out.set(c, at);
-      at += c.length;
+      out.set(c.pcm, at);
+      at += c.pcm.length;
     }
     return out;
   }

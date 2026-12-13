@@ -72,6 +72,8 @@ async function speakOneSecond() {
 
 beforeEach(() => {
   jest.clearAllMocks();
+  // The screens load the model as soon as it is on the device, and only once per process.
+  hear('');
   mockNative.modelReady.mockReturnValue(false);
   jest.spyOn(PermissionsAndroid, 'request').mockResolvedValue(PermissionsAndroid.RESULTS.GRANTED);
   useRecitationModel.setState({ status: 'missing', received: 0, failure: null });
@@ -122,6 +124,20 @@ describe('voice reveal on the session screen (36)', () => {
     await speakOneSecond();
     expect(useTasmee.getState().active!.outcomes).toEqual(['recited']);
     expect(useTasmee.getState().active!.index).toBe(1);
+  });
+
+  it('opens the microphone once when the mic is tapped again while starting', async () => {
+    mockNative.modelReady.mockReturnValue(true);
+    hear('');
+    let grant: (v: string) => void = () => undefined;
+    (PermissionsAndroid.request as jest.Mock).mockReturnValue(new Promise(resolve => (grant = resolve)));
+    useTasmee.getState().start({ surah: 112, from: 1, to: 2, visibility: 'hidden' });
+    await wrap(<TasmeeSessionScreen />);
+    await fireEvent.press(screen.getByTestId('tasmee-mic'));
+    expect(screen.getByTestId('tasmee-status').props.children).toBe('جاري تجهيز الاستماع...');
+    await fireEvent.press(screen.getByTestId('tasmee-mic')); // cancels
+    await act(async () => grant(PermissionsAndroid.RESULTS.GRANTED));
+    expect(mockNative.startCapture).not.toHaveBeenCalled();
   });
 
   it('does not reveal what was not heard, and stops the mic on pause', async () => {
