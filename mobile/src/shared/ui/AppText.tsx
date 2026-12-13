@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, TextProps } from 'react-native';
+import { StyleSheet, Text, TextProps } from 'react-native';
 import { TypographyVariant, typography } from '../../app/theme/tokens';
 import { useTheme } from '../../app/theme/ThemeProvider';
 
@@ -15,7 +15,13 @@ export function AppText({ variant = 'bodyMd', color, align, style, ...rest }: Ap
   return (
     <Text
       {...rest}
-      style={[typography[variant], { color: color ?? colors.textMain }, align ? { textAlign: align } : null, style]}
+      style={[styles.unclipped, typography[variant], { color: color ?? colors.textMain }, align ? { textAlign: align } : null, style]}
     />
   );
 }
+
+const styles = StyleSheet.create({
+  // The design's line heights are lower than the Arabic letters drawn in them, and React Native clips text to its box
+  // unless told otherwise: the dots of a final "ي" and marks above the letters were cut off.
+  unclipped: { overflow: 'visible' },
+});
