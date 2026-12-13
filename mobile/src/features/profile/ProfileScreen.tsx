@@ -35,7 +35,7 @@ const NAMED_SURAHS = 6;
  * Screen 27, the profile tab (design/mobile/screens/27-profile). Everything shown is real: the account, and what this
  * phone recorded (reading, Tasmee', saved items, preferences). Guests see the same without an account, with sign-in in
  * place of the name (M5 has no design). Hidden (UI_MAPPING §5.5): photo, verified badge and "member since" (not in the
- * API), edit profile (M9), sharing an account, khatmah counts and goal (no khatmah plan yet, 25), the review reminder.
+ * API), edit profile (M9), sharing an account, the khatmah's goal (no design to set one), the review reminder.
  */
 export function ProfileScreen() {
   const { t } = useTranslation();
@@ -44,6 +44,7 @@ export function ProfileScreen() {
   const user = useSession(s => s.user);
   const registered = useSession(s => s.status === 'registered');
   const days = useReadingLog(s => s.days);
+  const khatmahs = useReadingLog(s => s.khatmah.completed);
   const last = useQuran(s => s.history[0]);
   const savedVerses = useQuran(s => s.savedVerses.length);
   const fontStep = useQuran(s => s.fontStep);
@@ -168,11 +169,20 @@ export function ProfileScreen() {
           )}
         </View>
 
-        <View style={[styles.stats, styles.shadow, card]}>
-          {stat(pagesRead(days), t('profile.statPages'), 'profile-stat-pages')}
-          {stat(readingStreak(days), t('profile.statStreak'), 'profile-stat-streak', 'local_fire_department')}
-          {stat(savedShorts, t('profile.statSaved'), 'profile-stat-saved')}
-        </View>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('journey.title')} onPress={() => navigation.navigate('Journey')} style={[styles.statsCard, styles.shadow, card]} testID="profile-journey">
+          <View style={styles.stats}>
+            {stat(pagesRead(days), t('profile.statPages'), 'profile-stat-pages')}
+            {stat(readingStreak(days), t('profile.statStreak'), 'profile-stat-streak', 'local_fire_department')}
+            {stat(khatmahs, t('profile.statKhatmahs'), 'profile-stat-khatmahs')}
+            {stat(savedShorts, t('profile.statSaved'), 'profile-stat-saved')}
+          </View>
+          <View style={[styles.rowXs, styles.center]}>
+            <AppText variant="labelMd" color={colors.secondary}>
+              {t('journey.title')}
+            </AppText>
+            <Icon name="chevron_left" size={16} color={colors.secondary} />
+          </View>
+        </Pressable>
 
         {last && (
           <View style={styles.reading}>
@@ -426,7 +436,9 @@ const styles = StyleSheet.create({
   ring: { width: 104, height: 104, borderRadius: 52, borderWidth: 3, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.sm },
   avatar: { width: 92, height: 92, borderRadius: 46, alignItems: 'center', justifyContent: 'center' },
   signIn: { marginTop: spacing.sm, minHeight: 48, borderRadius: radii.full, paddingHorizontal: spacing.lg, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  stats: { flexDirection: 'row', borderRadius: radii.lg, paddingVertical: spacing.md },
+  statsCard: { borderRadius: radii.lg, paddingVertical: spacing.md, gap: spacing.sm },
+  stats: { flexDirection: 'row' },
+  center: { justifyContent: 'center' },
   stat: { flex: 1, alignItems: 'center', gap: 2, paddingHorizontal: spacing.xs },
   reading: { borderRadius: radii.lg, padding: spacing.lg, gap: spacing.md, backgroundColor: palette.light.primaryContainer },
   track: { height: 8, borderRadius: 4, overflow: 'hidden', flexDirection: 'row', backgroundColor: 'rgba(0, 38, 29, 0.6)' },

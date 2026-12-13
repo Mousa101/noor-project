@@ -13,6 +13,7 @@ import { AdhkarChapterScreen } from '../../features/adhkar/AdhkarChapterScreen';
 import { AdhkarReaderScreen } from '../../features/adhkar/AdhkarReaderScreen';
 import { HisnIndexScreen } from '../../features/adhkar/HisnIndexScreen';
 import { MushafReaderScreen } from '../../features/quran/MushafReaderScreen';
+import { JourneyScreen } from '../../features/quran/JourneyScreen';
 import { TafsirScreen } from '../../features/tafsir/TafsirScreen';
 import { PlayerScreen } from '../../features/audio/PlayerScreen';
 import { RecitersScreen } from '../../features/audio/RecitersScreen';
@@ -138,6 +139,7 @@ export function RootNavigator() {
           <Stack.Screen name="Report" component={ReportScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="Saved" component={SavedScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="Settings" component={SettingsScreen} options={{ animation: 'slide_from_left' }} />
+          <Stack.Screen name="Journey" component={JourneyScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="HisnIndex" component={HisnIndexScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="AdhkarChapter" component={AdhkarChapterScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="Pending" options={({ route }) => ({ headerShown: true, title: route.params.title })}>

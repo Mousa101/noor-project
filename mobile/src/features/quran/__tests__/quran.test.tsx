@@ -30,6 +30,7 @@ const mockRoute: { params: unknown } = { params: {} };
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
   useNavigation: () => ({ navigate: mockNavigate, goBack: jest.fn() }),
+  useIsFocused: () => true,
   useRoute: () => mockRoute,
 }));
 

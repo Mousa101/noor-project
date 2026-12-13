@@ -92,8 +92,8 @@ Also show: the reject window, with a required list of reasons, a note the creato
 **16. Delete account (M10)**
 > Screen "حذف الحساب": plainly lists what is deleted and what stays on the phone, asks for the password, and has a red button. Google Play requires this screen.
 
-**17. Start a khatmah**
-> Screen "ختمة جديدة": choose the number of days (٣٠، ٦٠، ٩٠ or a custom number), start from the beginning or from the current page, see the daily pages and expected finish date, and an optional daily reminder time. The profile and Quran journey screens show a khatmah, but no screen starts one.
+**17. Plan a khatmah** (the app already counts pages towards a khatmah; this adds a target)
+> Screen "ختمة جديدة": choose the number of days (٣٠، ٦٠، ٩٠ or a custom number), start from the beginning or from the current page, see the daily pages and expected finish date, and an optional daily reminder time.
 
 ---
 

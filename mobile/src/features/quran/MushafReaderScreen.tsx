@@ -1,6 +1,5 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
 import {
-  AppState,
   FlatList,
   Modal,
   Pressable,
@@ -10,7 +9,7 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
-import { type RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import { type RouteProp, useIsFocused, useNavigation, useRoute } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import type { RootStackParamList } from '../../app/navigation/types';
@@ -31,7 +30,7 @@ import {
   verseText,
 } from './quranData';
 import { MUSHAF_FONT_STEPS, useQuran } from './quranStore';
-import { READ_AFTER_MS, useReadingLog } from './readingLog';
+import { useReadingRecorder } from './readingLog';
 import { currentRecordingId, useAudio } from '../audio/audioStore';
 import { playSurah } from '../audio/playerController';
 
@@ -82,15 +81,8 @@ export function MushafReaderScreen() {
   useEffect(() => {
     read({ surah: firstKey.surah, verseId: first, page });
   }, [read, first, firstKey.surah, page]);
-  // The reading log (25, 27): a page counts once it has stayed on screen, with the app open.
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (AppState.currentState === 'active') {
-        useReadingLog.getState().pageRead(page);
-      }
-    }, READ_AFTER_MS);
-    return () => clearTimeout(timer);
-  }, [page]);
+  // The reading log (25, 27).
+  useReadingRecorder(page, useIsFocused());
   useEffect(
     () => () => {
       if (toastTimer.current) {
