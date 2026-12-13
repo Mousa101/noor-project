@@ -15,8 +15,9 @@ class MainApplication : Application(), ReactApplication {
       context = applicationContext,
       packageList =
         PackageList(this).packages.apply {
-          // NOOR's own Turbo Modules (src/native): the Qibla compass sensor.
-          add(NoorPackage())
+          // NOOR's own Turbo Modules (src/native) and text view. First, because the first package that has a view
+          // manager for a name provides it.
+          add(0, NoorPackage())
         },
     )
   }

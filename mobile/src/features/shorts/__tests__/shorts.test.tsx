@@ -265,6 +265,16 @@ describe('shorts feed (17)', () => {
     expect(mockNavigate).toHaveBeenCalledWith('ShortDetails', { shortId: 'a1' });
   });
 
+  it('reports the short on screen, with its position, for registered users', async () => {
+    await openSeries();
+    await fireEvent.press(screen.getByTestId('feed-report'));
+    expect(mockNavigate).toHaveBeenCalledWith('Auth');
+    await act(async () => useSession.setState({ status: 'registered' }));
+    await act(async () => screen.getByTestId('video-a1').props.onProgress({ currentTime: 2 }));
+    await fireEvent.press(screen.getByTestId('feed-report'));
+    expect(mockNavigate).toHaveBeenLastCalledWith('Report', { shortId: 'a1', positionSec: 2 });
+  });
+
   it('asks guests to sign in for the following tab without calling the API', async () => {
     await wrap(<ShortsFeedScreen />);
     await waitFor(() => expect(screen.getByTestId('video-p1')).toBeTruthy());

@@ -39,6 +39,7 @@ export function ShortsFeedScreen() {
   const [index, setIndex] = useState(0);
   const [repeat, setRepeat] = useState(false);
   const pager = useRef<FlatList<Short>>(null);
+  const position = useRef({ id: '', seconds: 0 });
 
   const needsAccount = !seriesId && tab === 'following' && !registered;
   const series = useQuery({
@@ -75,6 +76,19 @@ export function ShortsFeedScreen() {
     pager.current?.scrollToOffset({ offset: 0, animated: false });
   };
 
+  const current = needsAccount ? undefined : items[index];
+  const report = () => {
+    if (!current) {
+      return;
+    }
+    if (!registered) {
+      navigation.navigate('Auth');
+      return;
+    }
+    const played = position.current.id === current.id ? position.current.seconds : undefined;
+    navigation.navigate('Report', { shortId: current.id, positionSec: played });
+  };
+
   const tabButton = (value: FeedTab, label: string) => {
     const active = !seriesId && tab === value;
     return (
@@ -89,7 +103,8 @@ export function ShortsFeedScreen() {
 
   return (
     <View style={styles.root} onLayout={e => setHeight(e.nativeEvent.layout.height)} testID="shorts-feed">
-      <StatusBar barStyle="light-content" />
+      {/* Only while this is the visible screen: it stays mounted under the light screens opened from it. */}
+      {focused && <StatusBar barStyle="light-content" />}
       {needsAccount ? (
         <FeedState icon="person_add" text={t('shorts.followingSignIn')} action={t('shorts.signIn')} onAction={() => navigation.navigate('Auth')} testID="feed-signin" />
       ) : source.isPending ? (
@@ -129,6 +144,9 @@ export function ShortsFeedScreen() {
               focused={focused}
               repeat={repeat}
               onToggleRepeat={() => setRepeat(r => !r)}
+              onPosition={seconds => {
+                position.current = { id: item.id, seconds };
+              }}
               onNext={i < items.length - 1 ? () => pager.current?.scrollToIndex({ index: i + 1, animated: true }) : undefined}
             />
           )}
@@ -137,7 +155,13 @@ export function ShortsFeedScreen() {
       )}
 
       <View style={[styles.header, { paddingTop: insets.top, height: insets.top + HEADER_HEIGHT }]} pointerEvents="box-none">
-        <View style={styles.headerSide} />
+        {current ? (
+          <Pressable accessibilityRole="button" accessibilityLabel={t('shorts.reportA11y')} onPress={report} hitSlop={4} style={[styles.headerSide, styles.glass]} testID="feed-report">
+            <Icon name="more_vert" size={20} color={c.onPrimary} />
+          </Pressable>
+        ) : (
+          <View style={styles.headerSide} />
+        )}
         <View style={styles.tabs} accessibilityRole="tablist">
           {tabButton('following', t('shorts.tabFollowing'))}
           {tabButton('picks', t('shorts.tabPicks'))}

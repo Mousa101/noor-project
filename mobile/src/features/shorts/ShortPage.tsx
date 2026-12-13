@@ -31,6 +31,8 @@ interface PageProps {
   focused: boolean;
   repeat: boolean;
   onToggleRepeat: () => void;
+  /** Seconds played so far, for a report (22). */
+  onPosition: (seconds: number) => void;
   /** Moves to the next short; absent on the last one. */
   onNext?: () => void;
 }
@@ -39,7 +41,7 @@ interface PageProps {
  * One short of the feed (17). The verse text is the app's own Quran data for the short's verse range, and the tafsir
  * line is from the reader's chosen book (screen 09): neither is ever text sent with the short.
  */
-export function ShortPage({ short, height, top, bottom, active, focused, repeat, onToggleRepeat, onNext }: PageProps) {
+export function ShortPage({ short, height, top, bottom, active, focused, repeat, onToggleRepeat, onPosition, onNext }: PageProps) {
   const { t } = useTranslation();
   const navigation = useNavigation();
   const reference = useVerseReference(short.fromVerseId, short.toVerseId);
@@ -157,6 +159,7 @@ export function ShortPage({ short, height, top, bottom, active, focused, repeat,
           onLoad={d => d.duration > 0 && setDuration(d.duration)}
           onProgress={p => {
             setPosition(p.currentTime);
+            onPosition(p.currentTime);
             if (p.currentTime >= VIEW_SECONDS) {
               recordView(short.id);
             }
@@ -266,7 +269,7 @@ export function ShortPage({ short, height, top, bottom, active, focused, repeat,
             </View>
 
             {commentary && (
-              <Pressable accessibilityRole="button" onPress={() => navigation.navigate('Tafsir', { verseId: short.fromVerseId })} style={styles.tafsirCard} testID={`tafsir-${short.id}`}>
+              <Pressable accessibilityRole="button" onPress={() => navigation.navigate('ShortDetails', { shortId: short.id })} style={styles.tafsirCard} testID={`tafsir-${short.id}`}>
                 <Icon name="lightbulb" size={18} color={c.tertiaryFixed} />
                 <View style={styles.flex}>
                   <AppText variant="labelMd" color={c.tertiaryFixed} numberOfLines={1}>
