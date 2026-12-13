@@ -11,6 +11,7 @@ import { QiblaScreen } from '../../features/qibla/QiblaScreen';
 import { TasbeehScreen } from '../../features/tasbeeh/TasbeehScreen';
 import { AdhkarChapterScreen } from '../../features/adhkar/AdhkarChapterScreen';
 import { AdhkarReaderScreen } from '../../features/adhkar/AdhkarReaderScreen';
+import { AdhkarRemindersScreen } from '../../features/adhkar/AdhkarRemindersScreen';
 import { HisnIndexScreen } from '../../features/adhkar/HisnIndexScreen';
 import { MushafReaderScreen } from '../../features/quran/MushafReaderScreen';
 import { PrayerTimesScreen } from '../../features/prayer/PrayerTimesScreen';
@@ -142,6 +143,7 @@ export function RootNavigator() {
           <Stack.Screen name="Settings" component={SettingsScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="Journey" component={JourneyScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="PrayerTimes" component={PrayerTimesScreen} options={{ animation: 'slide_from_left' }} />
+          <Stack.Screen name="AdhkarReminders" component={AdhkarRemindersScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="HisnIndex" component={HisnIndexScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="AdhkarChapter" component={AdhkarChapterScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="Pending" options={({ route }) => ({ headerShown: true, title: route.params.title })}>

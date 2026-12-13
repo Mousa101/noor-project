@@ -56,11 +56,7 @@ export function AdhkarHomeScreen() {
             accessibilityRole="button"
             accessibilityLabel={t('adhkar.remindersA11y')}
             onPress={() =>
-              navigation.navigate('Pending', {
-                title: t('adhkar.remindersA11y'),
-                phase: 3,
-                designRef: '15-adhkar-reminder-settings',
-              })
+              navigation.navigate('AdhkarReminders')
             }
             style={styles.iconButton}
           >

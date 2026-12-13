@@ -21,7 +21,7 @@ import { useNotificationPrefs } from './notificationPrefsStore';
  * the mosque symbol from screen 32 (res/drawable-*dpi/ic_stat_noor); the full-colour NOOR emblem is the large
  * icon so the app is recognisable at a glance.
  */
-const ANDROID_LOOK = {
+export const ANDROID_LOOK = {
   smallIcon: 'ic_stat_noor',
   color: '#406654',
   largeIcon: require('../../assets/images/noor-emblem.png'),

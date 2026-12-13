@@ -7,6 +7,7 @@ import '../shared/i18n/i18n';
 import { authService } from '../features/auth/authService';
 import { useAdhanScheduling } from '../features/notifications/useAdhanScheduling';
 import { SplashScreen } from '../features/onboarding/SplashScreen';
+import { navigationRef, openPressedReminder, useReminderLink } from './navigation/reminderLink';
 import { RootNavigator } from './navigation/RootNavigator';
 import { ThemeProvider, useTheme } from './theme/ThemeProvider';
 
@@ -42,6 +43,7 @@ export default function App() {
 
 function ThemedNavigation() {
   const { colors, scheme } = useTheme();
+  useReminderLink();
   const navigationTheme: NavigationTheme = {
     ...DefaultTheme,
     dark: scheme === 'dark',
@@ -57,7 +59,7 @@ function ThemedNavigation() {
   };
 
   return (
-    <NavigationContainer theme={navigationTheme}>
+    <NavigationContainer ref={navigationRef} theme={navigationTheme} onReady={openPressedReminder} onStateChange={openPressedReminder}>
       <StatusBar barStyle={scheme === 'dark' ? 'light-content' : 'dark-content'} />
       <RootNavigator />
     </NavigationContainer>

@@ -3,11 +3,14 @@ import { AppState } from 'react-native';
 import notifee from '@notifee/react-native';
 import { useLocation } from '../location/locationStore';
 import { usePrayerSettings } from '../prayer/prayerSettingsStore';
-import { handleNotificationEvent, rescheduleAdhan } from './adhanScheduler';
+import { rescheduleAdhan } from './adhanScheduler';
+import { useAdhkarReminders } from './adhkarRemindersStore';
+import { markOpened, rescheduleAdhkar } from './adhkarScheduler';
+import { onNotificationEvent } from './notificationEvents';
 import { useNotificationPrefs } from './notificationPrefsStore';
 
 /**
- * Keeps adhan alarms in step with the app: on start, on returning to the foreground (the user may have
+ * Keeps the adhan and adhkar alarms in step with the app: on start, on returning to the foreground (the user may have
  * granted exact alarms or crossed a time zone), and whenever location, prayer settings or toggles change.
  */
 export function useAdhanScheduling(): void {
@@ -20,21 +23,28 @@ export function useAdhanScheduling(): void {
       // Coalesce bursts (several settings changed together).
       timer = setTimeout(() => {
         rescheduleAdhan().catch(() => undefined);
+        rescheduleAdhkar().catch(() => undefined);
       }, 300);
     };
 
-    schedule();
+    const opened = () => {
+      markOpened();
+      schedule();
+    };
+
+    opened();
     const subscriptions = [
       AppState.addEventListener(
         'change',
-        state => state === 'active' && schedule(),
+        state => state === 'active' && opened(),
       ),
       { remove: useLocation.subscribe(schedule) },
       { remove: usePrayerSettings.subscribe(schedule) },
       { remove: useNotificationPrefs.subscribe(schedule) },
+      { remove: useAdhkarReminders.subscribe(schedule) },
       {
         remove: notifee.onForegroundEvent(event => {
-          handleNotificationEvent(event).catch(() => undefined);
+          onNotificationEvent(event).catch(() => undefined);
         }),
       },
     ];

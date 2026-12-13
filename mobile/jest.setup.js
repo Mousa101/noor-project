@@ -68,6 +68,7 @@ jest.mock('@notifee/react-native', () => {
     getTriggerNotificationIds: jest.fn(async () => [...triggers.keys()]),
     cancelTriggerNotifications: jest.fn(async ids => ids.forEach(id => triggers.delete(id))),
     openAlarmPermissionSettings: jest.fn(async () => undefined),
+    getInitialNotification: jest.fn(async () => null),
     onForegroundEvent: jest.fn(() => () => undefined),
     onBackgroundEvent: jest.fn(),
     __triggers: () => [...triggers.values()],

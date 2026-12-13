@@ -9,8 +9,8 @@ interface NotificationPrefsState {
   /** The user pressed "تفعيل التنبيهات المباركة" on screen 30 (or later in settings). */
   enabled: boolean;
   /**
-   * Screen 30 toggles, all on by default as in the design. Only `adhan` schedules anything today; the others
-   * are kept and honoured when their features exist (adhkar: D-16, wird: Phase 2, sunan: Phase 3 adhkar).
+   * Screen 30 toggles, all on by default as in the design. `adhan` is planned by `adhanPlan`, `adhkar` and
+   * `sunan` by `adhkarPlan` (screen 15 has the details); `wird` is kept until its reminder exists.
    */
   kinds: Record<ReminderKind, boolean>;
   /** Prayers without adhan or reminders (03). */

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, Modal, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -9,6 +9,7 @@ import NativeNoorRecitation from '../../native/NativeNoorRecitation';
 import { appVersion } from '../../shared/config/appVersion';
 import { type ThemePreference, usePreferences } from '../../shared/preferences/preferencesStore';
 import { AppText } from '../../shared/ui/AppText';
+import { Choice, ChoiceSheet } from '../../shared/ui/ChoiceSheet';
 import { Icon } from '../../shared/ui/Icon';
 import type { IconName } from '../../shared/ui/iconCodepoints';
 import { Pressable } from '../../shared/ui/Pressable';
@@ -83,6 +84,11 @@ export function SettingsScreen() {
         { text: t('settings.openPhoneSettings'), onPress: () => openAppSettings() },
       ]);
       return;
+    }
+    if (!prefs.enabled) {
+      // Notifications were off altogether: the adhan must not bring the adhkar reminders (15) with it.
+      prefs.setKind('adhkar', false);
+      prefs.setKind('sunan', false);
     }
     prefs.setKind('adhan', true);
     prefs.setEnabled(true);
@@ -407,49 +413,6 @@ export function SettingsScreen() {
   );
 }
 
-/** A list of choices from below, in the style of the surah sheet of 19 (the pickers M14 have no design). */
-function ChoiceSheet({ visible, title, onClose, children }: { visible: boolean; title: string; onClose: () => void; children: React.ReactNode }) {
-  const { t } = useTranslation();
-  const { colors } = useTheme();
-  return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable accessibilityLabel={t('quran.close')} style={styles.scrim} onPress={onClose} />
-      <View style={[styles.sheet, { backgroundColor: colors.surface }]} testID="settings-sheet">
-        <View style={[styles.handle, { backgroundColor: colors.outlineVariant }]} />
-        <View style={styles.between}>
-          <AppText variant="headlineSm" color={colors.primary} style={styles.flex}>
-            {title}
-          </AppText>
-          <Pressable accessibilityRole="button" accessibilityLabel={t('quran.close')} onPress={onClose} style={[styles.close, { backgroundColor: colors.surfaceContainer }]} testID="settings-sheet-close">
-            <Icon name="close" size={18} color={colors.onSurface} />
-          </Pressable>
-        </View>
-        <ScrollView contentContainerStyle={styles.choices}>{children}</ScrollView>
-      </View>
-    </Modal>
-  );
-}
-
-function Choice({ title, hint, active, onPress, testID }: { title: string; hint: string | null; active: boolean; onPress: () => void; testID: string }) {
-  const { colors } = useTheme();
-  const color = active ? colors.onSecondaryContainer : colors.primary;
-  return (
-    <Pressable accessibilityRole="radio" accessibilityState={{ checked: active }} onPress={onPress} style={[styles.choice, { backgroundColor: active ? colors.secondaryContainer : colors.surfaceContainerLow }]} testID={testID}>
-      <View style={styles.flex}>
-        <AppText variant="bodyLg" color={color}>
-          {title}
-        </AppText>
-        {hint && (
-          <AppText variant="labelMd" color={active ? color : colors.onSurfaceVariant}>
-            {hint}
-          </AppText>
-        )}
-      </View>
-      {active && <Icon name="check_circle" size={22} filled color={color} />}
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   root: { flex: 1 },
   flex: { flex: 1 },
@@ -478,12 +441,6 @@ const styles = StyleSheet.create({
   empty: { alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.xl },
   foot: { alignItems: 'center', gap: spacing.xs, paddingTop: spacing.md },
   star: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.xs },
-  scrim: { flex: 1, backgroundColor: 'rgba(0, 0, 0, 0.4)' },
-  sheet: { borderTopLeftRadius: radii.xl, borderTopRightRadius: radii.xl, padding: spacing.margin, gap: spacing.md, maxHeight: '80%' },
-  handle: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2 },
-  close: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
-  choices: { gap: spacing.sm, paddingBottom: spacing.lg },
-  choice: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, borderRadius: radii.md, paddingHorizontal: 14, paddingVertical: 12 },
   notice: { fontFamily: fonts.latin, writingDirection: 'ltr', textAlign: 'left', fontSize: 11 },
   toast: { position: 'absolute', bottom: spacing.xl, alignSelf: 'center', borderRadius: radii.full, paddingHorizontal: spacing.md, paddingVertical: 10 },
 });
