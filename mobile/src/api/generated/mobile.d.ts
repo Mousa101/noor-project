@@ -1005,6 +1005,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/creators/{id}/shorts/verses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VerseRangeCount"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/creators/{id}/series": {
         parameters: {
             query?: never;
@@ -1231,6 +1268,14 @@ export interface components {
             email: string;
             displayName: string;
             emailConfirmed: boolean;
+        };
+        VerseRangeCount: {
+            /** Format: int32 */
+            fromVerseId: number | string;
+            /** Format: int32 */
+            toVerseId: number | string;
+            /** Format: int32 */
+            count: number | string;
         };
     };
     responses: never;

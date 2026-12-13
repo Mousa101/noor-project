@@ -67,6 +67,19 @@ internal sealed class PublishedShortsStore(ShortsDb db) : IPublishedShorts
     public Task<int> CountByCreatorAsync(Guid creatorId, CancellationToken cancellationToken) =>
         db.Shorts.AsNoTracking().Listed().CountAsync(s => s.CreatorUserId == creatorId, cancellationToken);
 
+    public async Task<IReadOnlyList<VerseRangeCount>> VerseRangesByCreatorAsync(Guid creatorId, CancellationToken cancellationToken)
+    {
+        var rows = await db.Shorts.AsNoTracking().Listed()
+            .Where(s => s.CreatorUserId == creatorId)
+            .Join(db.Revisions.AsNoTracking(), s => s.PublishedRevisionId, r => r.Id, (s, r) => new { r.FromVerseId, r.ToVerseId })
+            .GroupBy(r => new { r.FromVerseId, r.ToVerseId })
+            .Select(g => new { g.Key.FromVerseId, g.Key.ToVerseId, Count = g.Count() })
+            .OrderBy(g => g.FromVerseId)
+            .ThenBy(g => g.ToVerseId)
+            .ToListAsync(cancellationToken);
+        return rows.Select(r => new VerseRangeCount(r.FromVerseId, r.ToVerseId, r.Count)).ToList();
+    }
+
     public async Task<IReadOnlyList<PublishedShort>> RelatedAsync(PublishedShort to, int take, CancellationToken cancellationToken)
     {
         var from = to.FromVerseId - RelatedReach;

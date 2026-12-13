@@ -72,6 +72,9 @@ public interface IPublishedShorts
     /// <summary>How many shorts a creator has published (not counting restricted ones).</summary>
     Task<int> CountByCreatorAsync(Guid creatorId, CancellationToken cancellationToken);
 
+    /// <summary>The verse ranges a creator's shorts cover, with how many shorts cover each (19, shorts per surah).</summary>
+    Task<IReadOnlyList<VerseRangeCount>> VerseRangesByCreatorAsync(Guid creatorId, CancellationToken cancellationToken);
+
     /// <summary>Shorts on overlapping or nearby verses (16 "مقاطع ذات صلة").</summary>
     Task<IReadOnlyList<PublishedShort>> RelatedAsync(PublishedShort to, int take, CancellationToken cancellationToken);
 

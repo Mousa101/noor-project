@@ -897,6 +897,39 @@
         }
       }
     },
+    "/api/v1/creators/{id}/shorts/verses": {
+      "get": {
+        "tags": [
+          "Creators"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VerseRangeCount"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/creators/{id}/series": {
       "get": {
         "tags": [
@@ -1697,6 +1730,40 @@
           },
           "emailConfirmed": {
             "type": "boolean"
+          }
+        }
+      },
+      "VerseRangeCount": {
+        "required": [
+          "fromVerseId",
+          "toVerseId",
+          "count"
+        ],
+        "type": "object",
+        "properties": {
+          "fromVerseId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "toVerseId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "count": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       }

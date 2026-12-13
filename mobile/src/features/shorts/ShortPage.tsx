@@ -213,7 +213,7 @@ export function ShortPage({ short, height, top, bottom, active, focused, repeat,
               {short.creator && (
                 <Pressable
                   accessibilityRole="button"
-                  onPress={() => navigation.navigate('Pending', { title: short.creator!.displayName, phase: 5, designRef: '18-creator-profile' })}
+                  onPress={() => navigation.navigate('Creator', { creatorId: short.creator!.id })}
                   style={styles.creator}
                   testID={`creator-${short.id}`}>
                   <View style={styles.avatar}>

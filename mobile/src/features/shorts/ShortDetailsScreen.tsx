@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Image, ScrollView, Share, StyleSheet, View } from 'react-native';
 import { type RouteProp, StackActions, useIsFocused, useNavigation, useRoute } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { useActiveTrack, useIsPlaying } from 'react-native-track-player';
 import { useTranslation } from 'react-i18next';
 import type { RootStackParamList } from '../../app/navigation/types';
@@ -18,13 +18,13 @@ import { playDrill, togglePlay } from '../audio/playerController';
 import { useSession } from '../auth/sessionStore';
 import { arabicDigits } from '../home/homeModel';
 import { hizbOf, juzOf, pageOf, quranSource, splitBasmala, surah, verseKey, verseText } from '../quran/quranData';
-import { daysAgo } from '../quran/quranStore';
 import { ShortPlayer } from './ShortPlayer';
-import { type Short, fetchRelated, fetchShort, setFollowing } from './shortsApi';
+import { useFollow } from './creators';
+import { type Short, fetchRelated, fetchShort } from './shortsApi';
 import { clock, compactCount } from './shortsModel';
 import { useShorts } from './shortsStore';
 import { useToast } from './useToast';
-import { useCommentary, useVerseReference, verseIds } from './verses';
+import { useCommentary, useShortAge, useVerseReference, verseIds } from './verses';
 
 const num = (n: number) => arabicDigits(String(n));
 const COPIED_MS = 2000;
@@ -40,7 +40,9 @@ export function ShortDetailsScreen() {
   const { colors } = useTheme();
   const navigation = useNavigation();
   const { shortId } = useRoute<RouteProp<RootStackParamList, 'ShortDetails'>>().params;
-  const short = useQuery({ queryKey: ['shorts', 'detail', shortId], queryFn: () => fetchShort(shortId) });
+  // Asked for again when the user signs in or out: it carries their follow state.
+  const registered = useSession(s => s.status === 'registered');
+  const short = useQuery({ queryKey: ['shorts', 'detail', shortId, registered], queryFn: () => fetchShort(shortId) });
   const gone = short.error?.message === 'shorts.not_found';
 
   return (
@@ -174,8 +176,7 @@ function Details({ short }: { short: Short }) {
     }
   };
 
-  const days = daysAgo(Date.parse(short.publishedAt));
-  const age = days === 0 ? t('quran.today') : days === 1 ? t('quran.yesterday') : days === 2 ? t('quran.twoDaysAgo') : t(days <= 10 ? 'quran.daysAgo' : 'quran.longAgo', { n: num(days) });
+  const age = useShortAge(short.publishedAt);
 
   const tool = (icon: IconName, label: string, onPress: () => void, testID: string, active = false) => (
     <Pressable accessibilityRole="button" accessibilityState={{ selected: active }} onPress={onPress} style={[styles.tool, { backgroundColor: active ? colors.secondaryContainer : colors.surfaceCard }]} testID={testID}>
@@ -361,24 +362,14 @@ function CreatorCard({ short, onFailed }: { short: Short; onFailed: () => void }
   const { t } = useTranslation();
   const { colors } = useTheme();
   const navigation = useNavigation();
-  const client = useQueryClient();
   const registered = useSession(s => s.status === 'registered');
   const creator = short.creator!;
-  const follow = useMutation({
-    mutationFn: (on: boolean) => setFollowing(creator.id, on),
-    onSuccess: on => {
-      client.setQueryData<Short>(['shorts', 'detail', short.id], old => old && { ...old, creator: { ...creator, isFollowing: on } });
-      client.invalidateQueries({ queryKey: ['shorts', 'feed', 'following'] });
-      // The same creator's other shorts, when opened again.
-      client.invalidateQueries({ queryKey: ['shorts', 'detail'], refetchType: 'none' });
-    },
-    onError: onFailed,
-  });
+  const follow = useFollow(creator.id);
   const following = registered && creator.isFollowing;
 
   return (
     <View style={[styles.card, styles.person, { backgroundColor: colors.surfaceCard }]}>
-      <Pressable accessibilityRole="button" onPress={() => navigation.navigate('Pending', { title: creator.displayName, phase: 5, designRef: '18-creator-profile' })} style={styles.creator} testID="details-creator">
+      <Pressable accessibilityRole="button" onPress={() => navigation.navigate('Creator', { creatorId: creator.id })} style={styles.creator} testID="details-creator">
         <View style={[styles.avatar, { backgroundColor: colors.surfaceContainer }]}>
           <Icon name="person" size={26} color={colors.secondary} />
         </View>
@@ -400,7 +391,7 @@ function CreatorCard({ short, onFailed }: { short: Short; onFailed: () => void }
         accessibilityRole="button"
         accessibilityState={{ selected: following, busy: follow.isPending }}
         disabled={follow.isPending}
-        onPress={() => (registered ? follow.mutate(!creator.isFollowing) : navigation.navigate('Auth'))}
+        onPress={() => (registered ? follow.mutate({ follow: !creator.isFollowing }, { onError: onFailed }) : navigation.navigate('Auth'))}
         hitSlop={6}
         style={[styles.follow, { backgroundColor: following ? colors.secondaryContainer : colors.primary }]}
         testID="details-follow">

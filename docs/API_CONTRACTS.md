@@ -86,6 +86,7 @@ Owner: Backend lead · Updated 2026-11-26 · Status: **contract outline**. Reque
 | GET `/series?featured=&cursor=` · GET `/series/{id}` | Public | Series (D-23) | 18, 20 |
 | GET `/creators/{id}` | Public | Creator profile | 18 |
 | GET `/creators/{id}/shorts?sort=newest|popular&fromVerse=&toVerse=&q=&cursor=` | Public | Creator shorts; the surah filter (19) sends the surah's VerseId range from the app's Quran data (the backend holds no Quran text or surah table, ADR-041) | 18, 19 |
+| GET `/creators/{id}/shorts/verses` | Public | Verse ranges the creator's published shorts cover, with counts (`fromVerseId`, `toVerseId`, `count`); the app turns them into surah counts | 19 |
 | GET `/creators/{id}/series` | Public | Creator series | 18 |
 | POST · DELETE `/creators/{id}/follow` | R | Follow / unfollow | 16, 17, 18 |
 | PUT `/creators/{id}/notifications` `{notifyOnPublish}` | R | Bell toggle | 18 |

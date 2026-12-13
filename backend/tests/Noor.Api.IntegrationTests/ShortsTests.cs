@@ -165,6 +165,15 @@ public sealed class ShortsTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task A_creators_verse_ranges_count_only_published_shorts()
+    {
+        var ranges = (await GetJsonAsync($"/api/v1/creators/{CreatorA}/shorts/verses")).EnumerateArray().ToList();
+        ranges.Sum(r => r.GetProperty("count").GetInt32()).ShouldBe(3);
+        ranges.ShouldContain(r => r.GetProperty("fromVerseId").GetInt32() == 6222 && r.GetProperty("toVerseId").GetInt32() == 6225);
+        (await GetJsonAsync($"/api/v1/creators/{Guid.NewGuid()}/shorts/verses")).GetArrayLength().ShouldBe(0);
+    }
+
+    [Fact]
     public async Task A_view_counts_once_per_viewer_and_day()
     {
         var before = (await GetJsonAsync($"/api/v1/shorts/{B2}")).GetProperty("viewCount").GetInt64();

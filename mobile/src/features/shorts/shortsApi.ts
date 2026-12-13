@@ -50,9 +50,10 @@ export type FeedTab = 'picks' | 'following';
 
 type Schemas = components['schemas'];
 
-const fail = (error: unknown, fallback: string) => new Error((error as ApiProblem | undefined)?.code ?? fallback);
+/** An error whose message is the API's stable `code`. */
+export const apiFailure = (error: unknown, fallback: string) => new Error((error as ApiProblem | undefined)?.code ?? fallback);
 
-const toShort = (s: Schemas['ShortDto']): Short => ({
+export const toShort = (s: Schemas['ShortDto']): Short => ({
   id: s.id,
   title: s.title,
   fromVerseId: Number(s.fromVerseId),
@@ -74,7 +75,7 @@ const toShort = (s: Schemas['ShortDto']): Short => ({
   },
 });
 
-const toSeries = (s: Schemas['SeriesDto']): Series => ({
+export const toSeries = (s: Schemas['SeriesDto']): Series => ({
   id: s.id,
   title: s.title,
   description: s.description,
@@ -89,7 +90,7 @@ const toSeries = (s: Schemas['SeriesDto']): Series => ({
 export async function fetchFeed(tab: FeedTab, cursor: string | null): Promise<{ items: Short[]; nextCursor: string | null }> {
   const { data, error } = await api.GET('/api/v1/shorts/feed', { params: { query: { tab, cursor: cursor ?? undefined } } });
   if (!data) {
-    throw fail(error, 'shorts.feed_failed');
+    throw apiFailure(error, 'shorts.feed_failed');
   }
   return { items: data.items.map(toShort), nextCursor: data.nextCursor };
 }
@@ -97,7 +98,7 @@ export async function fetchFeed(tab: FeedTab, cursor: string | null): Promise<{ 
 export async function fetchShort(id: string): Promise<Short> {
   const { data, error } = await api.GET('/api/v1/shorts/{id}', { params: { path: { id } } });
   if (!data) {
-    throw fail(error, 'shorts.short_failed');
+    throw apiFailure(error, 'shorts.short_failed');
   }
   return toShort(data);
 }
@@ -105,25 +106,15 @@ export async function fetchShort(id: string): Promise<Short> {
 export async function fetchRelated(id: string): Promise<Short[]> {
   const { data, error } = await api.GET('/api/v1/shorts/{id}/related', { params: { path: { id } } });
   if (!data) {
-    throw fail(error, 'shorts.related_failed');
+    throw apiFailure(error, 'shorts.related_failed');
   }
   return data.map(toShort);
-}
-
-/** Follows or unfollows a creator (registered users); resolves to the state the server now has. */
-export async function setFollowing(creatorId: string, on: boolean): Promise<boolean> {
-  const init = { params: { path: { id: creatorId } } };
-  const { data, error } = on ? await api.POST('/api/v1/creators/{id}/follow', init) : await api.DELETE('/api/v1/creators/{id}/follow', init);
-  if (!data) {
-    throw fail(error, 'creators.follow_failed');
-  }
-  return data.isFollowing;
 }
 
 export async function fetchSeriesList(): Promise<Series[]> {
   const { data, error } = await api.GET('/api/v1/series');
   if (!data) {
-    throw fail(error, 'shorts.series_failed');
+    throw apiFailure(error, 'shorts.series_failed');
   }
   return data.map(toSeries);
 }
@@ -131,7 +122,7 @@ export async function fetchSeriesList(): Promise<Series[]> {
 export async function fetchSeriesShorts(id: string): Promise<Short[]> {
   const { data, error } = await api.GET('/api/v1/series/{id}', { params: { path: { id } } });
   if (!data) {
-    throw fail(error, 'shorts.series_failed');
+    throw apiFailure(error, 'shorts.series_failed');
   }
   return data.shorts.map(toShort);
 }
@@ -139,7 +130,7 @@ export async function fetchSeriesShorts(id: string): Promise<Short[]> {
 export async function fetchTopics(): Promise<Topic[]> {
   const { data, error } = await api.GET('/api/v1/shorts/topics');
   if (!data) {
-    throw fail(error, 'shorts.topics_failed');
+    throw apiFailure(error, 'shorts.topics_failed');
   }
   return data.map(t => ({ code: t.code, nameArabic: t.nameArabic }));
 }
@@ -148,7 +139,7 @@ export async function fetchTopics(): Promise<Topic[]> {
 export async function fetchPlayback(id: string): Promise<string> {
   const { data, error } = await api.GET('/api/v1/shorts/{id}/playback', { params: { path: { id } } });
   if (!data) {
-    throw fail(error, 'shorts.playback_failed');
+    throw apiFailure(error, 'shorts.playback_failed');
   }
   return data.hlsUrl;
 }

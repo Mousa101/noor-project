@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { arabicDigits } from '../home/homeModel';
 import { surah, verseKey } from '../quran/quranData';
 import { cachedBooks, fetchTafsir, splitNotes } from '../tafsir/tafsirApi';
+import { daysAgo } from '../quran/quranStore';
 import { useTafsirPrefs } from '../tafsir/tafsirStore';
 
 const num = (n: number) => arabicDigits(String(n));
@@ -19,6 +20,16 @@ export function useVerseReference(from: number, to: number): string {
   return a.surah === b.surah
     ? t('shorts.verses', { name, from: num(a.ayah), to: num(b.ayah) })
     : t('shorts.versesAcross', { name, from: num(a.ayah), name2: surah(b.surah).nameArabic, to: num(b.ayah) });
+}
+
+/** "اليوم", "الأمس", "منذ يومين", "منذ ٣ أيام". */
+export function useShortAge(publishedAt: string): string {
+  const { t } = useTranslation();
+  const days = daysAgo(Date.parse(publishedAt));
+  if (days <= 2) {
+    return t(['quran.today', 'quran.yesterday', 'quran.twoDaysAgo'][days]);
+  }
+  return t(days <= 10 ? 'quran.daysAgo' : 'quran.longAgo', { n: num(days) });
 }
 
 export const verseIds = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);

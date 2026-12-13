@@ -96,6 +96,10 @@ internal static class ShortsEndpoints
             .Produces<ShortPageDto>()
             .ProducesValidationProblem();
 
+        creators.MapGet("/{id:guid}/shorts/verses", async (Guid id, ISender sender, CancellationToken ct) =>
+                (await sender.Send(new GetCreatorVerseRangesQuery(id), ct)).ToOk())
+            .Produces<IReadOnlyList<VerseRangeCount>>();
+
         creators.MapGet("/{id:guid}/series", async (Guid id, HttpContext http, ISender sender, CancellationToken ct) =>
                 NoCache(http, (await sender.Send(new GetCreatorSeriesQuery(id), ct)).ToOk()))
             .Produces<IReadOnlyList<SeriesDto>>();

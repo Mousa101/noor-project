@@ -56,6 +56,10 @@ export type RootStackParamList = {
   ShortsFeed: { tab?: 'picks' | 'following'; seriesId?: string } | undefined;
   /** Screen 16, one short with its verse, commentary, creator and related shorts. */
   ShortDetails: { shortId: string };
+  /** Screen 18, a creator's profile. */
+  Creator: { creatorId: string };
+  /** Screen 19, all of a creator's shorts. */
+  CreatorShorts: { creatorId: string };
   /** Screen 14, Hisn al-Muslim index. */
   HisnIndex: undefined;
   /** Screen 13: one Hisn al-Muslim chapter, or a daily category's chapters (with its title) from 10. */

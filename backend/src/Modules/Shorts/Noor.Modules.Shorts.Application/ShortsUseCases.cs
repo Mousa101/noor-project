@@ -76,6 +76,15 @@ public sealed record GetSeriesQuery(Guid Id) : IQuery<SeriesDetailDto>;
 /// <summary><c>GET /api/v1/creators/{id}/shorts?sort=&amp;fromVerse=&amp;toVerse=&amp;q=&amp;cursor=</c> (18, 19).</summary>
 public sealed record GetCreatorShortsQuery(Guid CreatorId, string? Sort, int? FromVerse, int? ToVerse, string? Search, string? Cursor) : IQuery<ShortPageDto>;
 
+/// <summary>How many shorts cover exactly this verse range.</summary>
+public sealed record VerseRangeCount(int FromVerseId, int ToVerseId, int Count);
+
+/// <summary>
+/// <c>GET /api/v1/creators/{id}/shorts/verses</c> (19). The app turns ranges into surahs with its own Quran data: the
+/// backend holds no surah table (ADR-041).
+/// </summary>
+public sealed record GetCreatorVerseRangesQuery(Guid CreatorId) : IQuery<IReadOnlyList<VerseRangeCount>>;
+
 /// <summary><c>GET /api/v1/creators/{id}/series</c> (18).</summary>
 public sealed record GetCreatorSeriesQuery(Guid CreatorId) : IQuery<IReadOnlyList<SeriesDto>>;
 
@@ -320,6 +329,12 @@ internal sealed class GetCreatorShortsHandler(IPublishedShorts shorts, ShortCard
             return ShortsErrors.InvalidCursor;
         }
     }
+}
+
+internal sealed class GetCreatorVerseRangesHandler(IPublishedShorts shorts) : IQueryHandler<GetCreatorVerseRangesQuery, IReadOnlyList<VerseRangeCount>>
+{
+    public async Task<Result<IReadOnlyList<VerseRangeCount>>> Handle(GetCreatorVerseRangesQuery request, CancellationToken cancellationToken) =>
+        Result.Success(await shorts.VerseRangesByCreatorAsync(request.CreatorId, cancellationToken));
 }
 
 internal static class SeriesCards

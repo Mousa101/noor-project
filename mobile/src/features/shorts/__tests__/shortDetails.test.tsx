@@ -2,7 +2,7 @@ import React from 'react';
 import { Share } from 'react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import TrackPlayer from 'react-native-track-player';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, configure, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { api } from '../../../api/client';
 import { ThemeProvider } from '../../../app/theme/ThemeProvider';
 import '../../../shared/i18n/i18n';
@@ -12,6 +12,9 @@ import { clearTafsirCache } from '../../tafsir/tafsirApi';
 import { ShortDetailsScreen } from '../ShortDetailsScreen';
 import { compactCount } from '../shortsModel';
 import { useShorts } from '../shortsStore';
+
+// The first render loads the whole Quran file, which can take over a second on a busy machine.
+configure({ asyncUtilTimeout: 5000 });
 
 const mockNavigate = jest.fn();
 const mockDispatch = jest.fn();
