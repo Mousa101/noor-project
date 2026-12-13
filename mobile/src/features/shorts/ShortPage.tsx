@@ -15,6 +15,7 @@ import { hizbOf, pageOf, quranSource, splitBasmala, verseKey, verseText } from '
 import { useQuran } from '../quran/quranStore';
 import { type Short, fetchPlayback, recordView } from './shortsApi';
 import { VIEW_SECONDS, clock, timelineRatio } from './shortsModel';
+import { useShorts } from './shortsStore';
 import { useToast } from './useToast';
 import { useCommentary, useVerseReference, verseIds } from './verses';
 
@@ -53,10 +54,17 @@ export function ShortPage({ short, height, top, bottom, active, focused, repeat,
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(short.durationMs / 1000);
   const [barWidth, setBarWidth] = useState(0);
-  const [toast, showToast] = useToast(1200);
+  const [toast, setToast] = useToast(1200);
+  const [toastIcon, setToastIcon] = useState<IconName>('favorite');
+  const showToast = (message: string, icon: IconName) => {
+    setToastIcon(icon);
+    setToast(message);
+  };
 
   const verses = verseIds(short.fromVerseId, short.toVerseId);
   const page = pageOf(short.fromVerseId);
+  const shortSaved = useShorts(s => s.savedShorts.includes(short.id));
+  const toggleShort = useShorts(s => s.toggleSavedShort);
   const saved = useQuran(s => verses.every(v => s.savedVerses.includes(v)));
 
   // Links expire after a few minutes, so an old one is never reused. While it plays it is not refreshed either:
@@ -129,7 +137,7 @@ export function ShortPage({ short, height, top, bottom, active, focused, repeat,
     const { savedVerses, toggleSavedVerse } = useQuran.getState();
     verses.filter(v => savedVerses.includes(v) === saved).forEach(v => toggleSavedVerse(v));
     if (!saved) {
-      showToast(t('shorts.dhikr'));
+      showToast(t('shorts.dhikr'), 'favorite');
     }
   };
 
@@ -300,6 +308,13 @@ export function ShortPage({ short, height, top, bottom, active, focused, repeat,
 
           <View style={styles.rail} pointerEvents="box-none">
             <RailButton icon="bookmark" label={t('shorts.saveVerse')} selected={saved} onPress={save} testID={`save-${short.id}`} />
+            <RailButton
+              icon={shortSaved ? 'bookmark_added' : 'bookmark_add'}
+              label={t('shorts.saveShort')}
+              selected={shortSaved}
+              onPress={() => showToast(toggleShort(short.id) ? t('shorts.shortSaved') : t('shorts.shortUnsaved'), 'bookmark')}
+              testID={`save-short-${short.id}`}
+            />
             <RailButton icon="share" label={t('shorts.share')} onPress={share} testID={`share-${short.id}`} />
             <RailButton icon="repeat" label={t('shorts.repeat')} selected={repeat} onPress={onToggleRepeat} testID={`repeat-${short.id}`} />
             <View style={styles.emblem} pointerEvents="none">
@@ -340,7 +355,7 @@ export function ShortPage({ short, height, top, bottom, active, focused, repeat,
 
       {toast && (
         <View style={styles.dhikr} pointerEvents="none" testID="feed-toast">
-          <Icon name="favorite" size={36} filled color={c.tertiaryFixed} />
+          <Icon name={toastIcon} size={36} filled color={c.tertiaryFixed} />
           <AppText variant="headlineSm" color={c.onPrimary}>
             {toast}
           </AppText>

@@ -109,7 +109,7 @@ beforeEach(() => {
   reply = defaults;
   mockRoute.params = undefined;
   mockFocused = true;
-  useShorts.setState({ savedSeries: [] });
+  useShorts.setState({ savedSeries: [], savedShorts: [], savedAt: {} });
   useQuran.setState({ savedVerses: [] });
   useSession.getState().setGuest();
 });
@@ -255,6 +255,16 @@ describe('shorts feed (17)', () => {
     const { message } = share.mock.calls[0][0] as { message: string };
     expect(message).toContain(verseText(1));
     expect(message).toContain('Tanzil');
+  });
+
+  it('saves the short itself, apart from its verses', async () => {
+    await openSeries();
+    await fireEvent.press(screen.getByTestId('save-short-a1'));
+    expect(useShorts.getState().savedShorts).toEqual(['a1']);
+    expect(useQuran.getState().savedVerses).toEqual([]);
+    expect(screen.getByTestId('feed-toast')).toHaveTextContent(/تم حفظ المقطع/);
+    await fireEvent.press(screen.getByTestId('save-short-a1'));
+    expect(useShorts.getState().savedShorts).toEqual([]);
   });
 
   it('opens the Mushaf at the verse and the details of the short', async () => {
