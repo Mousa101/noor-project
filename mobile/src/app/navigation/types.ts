@@ -60,6 +60,8 @@ export type RootStackParamList = {
   Creator: { creatorId: string };
   /** Screen 19, all of a creator's shorts. */
   CreatorShorts: { creatorId: string };
+  /** Screen 22, reporting a short, with where it was playing. Registered users only. */
+  Report: { shortId: string; positionSec?: number };
   /** Screen 14, Hisn al-Muslim index. */
   HisnIndex: undefined;
   /** Screen 13: one Hisn al-Muslim chapter, or a daily category's chapters (with its title) from 10. */

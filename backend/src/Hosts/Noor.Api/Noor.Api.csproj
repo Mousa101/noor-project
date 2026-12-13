@@ -16,6 +16,7 @@
     <ProjectReference Include="..\..\Modules\Identity\Noor.Modules.Identity.Endpoints\Noor.Modules.Identity.Endpoints.csproj" />
     <ProjectReference Include="..\..\Modules\Creators\Noor.Modules.Creators.Endpoints\Noor.Modules.Creators.Endpoints.csproj" />
     <ProjectReference Include="..\..\Modules\Shorts\Noor.Modules.Shorts.Endpoints\Noor.Modules.Shorts.Endpoints.csproj" />
+    <ProjectReference Include="..\..\Modules\Moderation\Noor.Modules.Moderation.Endpoints\Noor.Modules.Moderation.Endpoints.csproj" />
     <ProjectReference Include="..\..\Modules\Tafsir\Noor.Modules.Tafsir.Endpoints\Noor.Modules.Tafsir.Endpoints.csproj" />
   </ItemGroup>
 </Project>

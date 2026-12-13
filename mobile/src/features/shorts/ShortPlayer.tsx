@@ -17,7 +17,18 @@ const c = palette.light;
  * The player card of screen 16: nothing is loaded until play is touched. The short is upright while the card is wide,
  * so it is shown whole over its blurred poster. Full screen continues from the same position.
  */
-export function ShortPlayer({ short, playing, onPlaying }: { short: Short; playing: boolean; onPlaying: (playing: boolean) => void }) {
+export function ShortPlayer({
+  short,
+  playing,
+  onPlaying,
+  onPosition,
+}: {
+  short: Short;
+  playing: boolean;
+  onPlaying: (playing: boolean) => void;
+  /** Seconds played so far, for a report (22). */
+  onPosition?: (seconds: number) => void;
+}) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const retried = useRef(false);
@@ -70,6 +81,7 @@ export function ShortPlayer({ short, playing, onPlaying }: { short: Short; playi
       progressUpdateInterval={250}
       onProgress={p => {
         setPosition(p.currentTime);
+        onPosition?.(p.currentTime);
         if (p.currentTime >= VIEW_SECONDS) {
           recordView(short.id);
         }

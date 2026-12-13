@@ -155,6 +155,19 @@ describe('short details (16)', () => {
     expect(postSpy).toHaveBeenCalledWith('/api/v1/creators/{id}/follow', { params: { path: { id: 'c1' } } });
   });
 
+  it('reports with the position, after sign-in', async () => {
+    await opened();
+    await fireEvent.press(screen.getByTestId('details-more'));
+    expect(mockNavigate).toHaveBeenCalledWith('Auth');
+    await act(async () => useSession.setState({ status: 'registered' }));
+    await waitFor(() => expect(screen.getByTestId('details-more')).toBeTruthy());
+    await fireEvent.press(screen.getByTestId('details-play'));
+    await waitFor(() => expect(screen.getByTestId('details-video')).toBeTruthy());
+    await act(async () => screen.getByTestId('details-video').props.onProgress({ currentTime: 7 }));
+    await fireEvent.press(screen.getByTestId('details-more'));
+    expect(mockNavigate).toHaveBeenLastCalledWith('Report', { shortId: 'a1', positionSec: 7 });
+  });
+
   it('opens a related short on its own page', async () => {
     await opened();
     await fireEvent.press(await screen.findByTestId('related-r1'));

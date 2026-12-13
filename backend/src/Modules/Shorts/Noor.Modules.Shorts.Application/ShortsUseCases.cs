@@ -357,3 +357,10 @@ public sealed class CreatorShortStats(IPublishedShorts shorts) : ICreatorShortSt
         return new CreatorShortCounts(count, series.Count);
     }
 }
+
+/// <summary><see cref="IShortDirectory"/> for the Moderation module.</summary>
+public sealed class ShortDirectory(IPublishedShorts shorts) : IShortDirectory
+{
+    public async Task<bool> IsPublishedAsync(Guid shortId, CancellationToken cancellationToken) =>
+        await shorts.FindAsync(shortId, cancellationToken) is not null;
+}

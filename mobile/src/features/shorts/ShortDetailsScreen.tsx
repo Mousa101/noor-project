@@ -44,6 +44,7 @@ export function ShortDetailsScreen() {
   const registered = useSession(s => s.status === 'registered');
   const short = useQuery({ queryKey: ['shorts', 'detail', shortId, registered], queryFn: () => fetchShort(shortId) });
   const gone = short.error?.message === 'shorts.not_found';
+  const position = useRef(0);
 
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: colors.surface }]} edges={['top', 'bottom']} testID="short-details">
@@ -60,7 +61,7 @@ export function ShortDetailsScreen() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t('shorts.reportA11y')}
-            onPress={() => navigation.navigate('Pending', { title: t('shorts.reportA11y'), phase: 5, designRef: '22-content-report' })}
+            onPress={() => (registered ? navigation.navigate('Report', { shortId, positionSec: position.current }) : navigation.navigate('Auth'))}
             style={styles.iconButton}
             testID="details-more">
             <Icon name="more_vert" size={22} color={colors.onSurfaceVariant} />
@@ -68,7 +69,12 @@ export function ShortDetailsScreen() {
         )}
       </View>
       {short.data ? (
-        <Details short={short.data} />
+        <Details
+          short={short.data}
+          onPosition={seconds => {
+            position.current = seconds;
+          }}
+        />
       ) : short.isPending ? (
         <View style={styles.state} testID="details-loading">
           <ActivityIndicator color={colors.secondary} />
@@ -92,7 +98,7 @@ export function ShortDetailsScreen() {
   );
 }
 
-function Details({ short }: { short: Short }) {
+function Details({ short, onPosition }: { short: Short; onPosition: (seconds: number) => void }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const navigation = useNavigation();
@@ -191,7 +197,7 @@ function Details({ short }: { short: Short }) {
     <>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={[styles.card, styles.clip, { backgroundColor: colors.surfaceCard }]}>
-          <ShortPlayer short={short} playing={playing && focused} onPlaying={play} />
+          <ShortPlayer short={short} playing={playing && focused} onPlaying={play} onPosition={onPosition} />
           <View style={styles.info}>
             <View style={styles.rowXs}>
               <Icon name="auto_awesome" size={16} filled color={colors.secondary} />

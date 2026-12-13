@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Noor.BuildingBlocks.Application\Noor.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="..\Noor.Modules.Moderation.Domain\Noor.Modules.Moderation.Domain.csproj" />
+    <ProjectReference Include="..\Noor.Modules.Moderation.Contracts\Noor.Modules.Moderation.Contracts.csproj" />
+    <ProjectReference Include="..\..\Shorts\Noor.Modules.Shorts.Contracts\Noor.Modules.Shorts.Contracts.csproj" />
+  </ItemGroup>
+</Project>

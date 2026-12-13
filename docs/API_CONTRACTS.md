@@ -107,7 +107,7 @@ Owner: Backend lead · Updated 2026-11-26 · Status: **contract outline**. Reque
 | Method & path | Auth | Purpose | Screens |
 |---|---|---|---|
 | POST `/reports/attachments` | R | Pre-signed upload for PNG/JPG ≤ 5 MB | 22 |
-| POST `/reports` | R + Idempotency-Key | Create report | 22 |
+| POST `/reports` | R | Create report `{targetType:"short", targetId, reason, details?, linkUrl?, positionSec?}` → `{id}`. Reasons: `quran_text_error`, `tafsir_or_attribution_error`, `copyright_or_misattributed_recitation`, `inappropriate`, `other`. A second report by the same user replaces the first (ADR-044). `moderation.target_not_found` when not published | 22 |
 | POST `/copyright-claims` | R, or Public with email verification (web form) | Copyright claim | 22, M4 |
 | POST `/copyright-claims/{id}/verify-email` | Public (token) | Verify claimant email | M4 |
 | POST `/appeals` | Owner + Idempotency-Key | Appeal a rejection or removal | M3 |

@@ -23,6 +23,7 @@ public static class ShortsInfrastructureServices
         services.AddScoped<IPublishedShorts, PublishedShortsStore>();
         services.AddScoped<ShortCards>();
         services.AddScoped<ICreatorShortStats, CreatorShortStats>();
+        services.AddScoped<IShortDirectory, ShortDirectory>();
         services.AddScoped<IStartupTask, ShortsDevSeed>();
         return services;
     }

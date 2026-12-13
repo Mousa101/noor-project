@@ -26,6 +26,13 @@
     <Project Path="src/Modules/Creators/Noor.Modules.Creators.Endpoints/Noor.Modules.Creators.Endpoints.csproj" />
     <Project Path="src/Modules/Creators/Noor.Modules.Creators.Infrastructure/Noor.Modules.Creators.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/Moderation/">
+    <Project Path="src/Modules/Moderation/Noor.Modules.Moderation.Application/Noor.Modules.Moderation.Application.csproj" />
+    <Project Path="src/Modules/Moderation/Noor.Modules.Moderation.Contracts/Noor.Modules.Moderation.Contracts.csproj" />
+    <Project Path="src/Modules/Moderation/Noor.Modules.Moderation.Domain/Noor.Modules.Moderation.Domain.csproj" />
+    <Project Path="src/Modules/Moderation/Noor.Modules.Moderation.Endpoints/Noor.Modules.Moderation.Endpoints.csproj" />
+    <Project Path="src/Modules/Moderation/Noor.Modules.Moderation.Infrastructure/Noor.Modules.Moderation.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/src/Modules/Shorts/">
     <Project Path="src/Modules/Shorts/Noor.Modules.Shorts.Application/Noor.Modules.Shorts.Application.csproj" />
     <Project Path="src/Modules/Shorts/Noor.Modules.Shorts.Contracts/Noor.Modules.Shorts.Contracts.csproj" />
