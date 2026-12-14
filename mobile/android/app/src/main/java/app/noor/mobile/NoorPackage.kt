@@ -3,10 +3,12 @@ package app.noor.mobile
 import app.noor.mobile.clipboard.NoorClipboardModule
 import app.noor.mobile.compass.NoorCompassModule
 import app.noor.mobile.recitation.NoorRecitationModule
+import app.noor.mobile.recorder.NoorRecorderModule
 import app.noor.mobile.sound.NoorSoundModule
 import app.noor.mobile.specs.NativeNoorClipboardSpec
 import app.noor.mobile.specs.NativeNoorCompassSpec
 import app.noor.mobile.specs.NativeNoorRecitationSpec
+import app.noor.mobile.specs.NativeNoorRecorderSpec
 import app.noor.mobile.specs.NativeNoorSoundSpec
 import app.noor.mobile.text.NoorTextViewManager
 import com.facebook.react.BaseReactPackage
@@ -32,11 +34,18 @@ class NoorPackage : BaseReactPackage(), ViewManagerOnDemandReactPackage {
       NativeNoorSoundSpec.NAME -> NoorSoundModule(reactContext)
       NativeNoorClipboardSpec.NAME -> NoorClipboardModule(reactContext)
       NativeNoorRecitationSpec.NAME -> NoorRecitationModule(reactContext)
+      NativeNoorRecorderSpec.NAME -> NoorRecorderModule(reactContext)
       else -> null
     }
 
   override fun getReactModuleInfoProvider() = ReactModuleInfoProvider {
-    listOf(NativeNoorCompassSpec.NAME, NativeNoorSoundSpec.NAME, NativeNoorClipboardSpec.NAME, NativeNoorRecitationSpec.NAME).associateWith { name ->
+    listOf(
+      NativeNoorCompassSpec.NAME,
+      NativeNoorSoundSpec.NAME,
+      NativeNoorClipboardSpec.NAME,
+      NativeNoorRecitationSpec.NAME,
+      NativeNoorRecorderSpec.NAME,
+    ).associateWith { name ->
       ReactModuleInfo(
         name,
         name,

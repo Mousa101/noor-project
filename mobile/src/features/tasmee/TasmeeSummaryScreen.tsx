@@ -65,9 +65,13 @@ export function TasmeeSummaryScreen() {
     });
     navigation.dispatch(StackActions.replace('TasmeeSession'));
   };
-  const reviewInMushaf = () => {
-    const ayah = review[0] ?? result.ayahs[0];
-    const verseId = verseIdOf(result.surah, ayah);
+  /** The first ayah to review opens on 37; with nothing to review, the Mushaf at the session's start. */
+  const reviewVerses = () => {
+    if (review.length > 0) {
+      navigation.navigate('TasmeeReview', { surah: result.surah, ayah: review[0], resultId: result.id });
+      return;
+    }
+    const verseId = verseIdOf(result.surah, result.ayahs[0]);
     navigation.navigate('MushafReader', { page: pageOf(verseId), verseId });
   };
 
@@ -215,7 +219,7 @@ export function TasmeeSummaryScreen() {
             label={t('tasmee.reviewVerses')}
             icon="visibility"
             variant="tonal"
-            onPress={reviewInMushaf}
+            onPress={reviewVerses}
             style={styles.shrink}
             testID="tasmee-review-verses"
           />

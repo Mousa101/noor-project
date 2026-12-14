@@ -1,5 +1,7 @@
 module.exports = {
   preset: '@react-native/jest-preset',
+  // The first render in a suite loads the whole Quran file: over 5 s when every suite runs at once.
+  testTimeout: 20_000,
   setupFiles: ['./jest.setup.js'],
   // ESM-only packages that must be transformed by Babel.
   transformIgnorePatterns: [

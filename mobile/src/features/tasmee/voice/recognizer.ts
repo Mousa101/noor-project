@@ -84,7 +84,7 @@ function loadModel(): Promise<WhisperContext> {
   return whisper as Promise<WhisperContext>;
 }
 
-async function askMicrophone(title: string, message: string, ok: string): Promise<boolean> {
+export async function askMicrophone(title: string, message: string, ok: string): Promise<boolean> {
   asking = true;
   try {
     const granted = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.RECORD_AUDIO, {

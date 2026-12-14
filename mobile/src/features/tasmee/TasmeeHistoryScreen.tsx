@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { FlatList, Modal, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { Pressable } from '../../shared/ui/Pressable';
+import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
@@ -31,8 +32,9 @@ const C = 2 * Math.PI * R;
  * tested ayat recited without revealing a word (ring), reviewed / to review / total time, search by surah or
  * ayah, the four chips, and every finished session. A session opens the design's sheet: duration, revealed
  * words, the share recited without help, the ayat where words were revealed, and "تحديد كمُراجَعة".
- * ADR-040: nothing is judged, so the design's "أخطاء" are the words the user revealed. Hidden until recording
- * for self-review is built: the sheet's "استماع للتسجيل" button. Interpretations in UI_MAPPING §5.5.
+ * ADR-040: nothing is judged, so the design's "أخطاء" are the words the user revealed. An ayah in the
+ * sheet opens on 37. Hidden: the sheet's "استماع للتسجيل" button, because ayat are recorded one by one on 37, not
+ * whole sessions (ADR-046). Interpretations in UI_MAPPING §5.5.
  */
 export function TasmeeHistoryScreen() {
   const { t } = useTranslation();
@@ -237,11 +239,16 @@ function SessionRow({ item, now, onPress }: { item: SessionResult; now: number; 
 function SessionSheet({ result, now, onClose }: { result: SessionResult; now: number; onClose: () => void }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
+  const navigation = useNavigation();
   const reviewed = isReviewed(result);
   const notes = revealNotes(result);
   const toggle = () => {
     useTasmee.getState().toggleReviewed(result.id);
     onClose();
+  };
+  const review = (ayah: number) => {
+    onClose();
+    navigation.navigate('TasmeeReview', { surah: result.surah, ayah, resultId: result.id });
   };
   return (
     <Modal visible transparent animationType="slide" onRequestClose={onClose}>
@@ -288,14 +295,20 @@ function SessionSheet({ result, now, onClose }: { result: SessionResult; now: nu
             </View>
           ) : (
             notes.map(n => (
-              <View key={n.ayah} style={[styles.note, { backgroundColor: colors.surfaceContainerLow }]} testID={`tasmee-note-${n.ayah}`}>
+              <Pressable
+                key={n.ayah}
+                accessibilityRole="button"
+                onPress={() => review(n.ayah)}
+                style={[styles.note, { backgroundColor: colors.surfaceContainerLow }]}
+                testID={`tasmee-note-${n.ayah}`}
+              >
                 <AppText variant="labelMd" color={colors.primary}>
                   {t('tasmee.ayahChip', { n: num(n.ayah) })}
                 </AppText>
                 <AppText variant="bodyMd" color={colors.onSurfaceVariant}>
                   {revealedLabel(t, n.words)}
                 </AppText>
-              </View>
+              </Pressable>
             ))
           )}
         </ScrollView>

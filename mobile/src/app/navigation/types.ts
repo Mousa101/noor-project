@@ -44,6 +44,8 @@ export type RootStackParamList = {
   TasmeeSession: undefined;
   /** Screen 38, the summary of a finished session. */
   TasmeeSummary: { resultId: string };
+  /** Screen 37, going over one ayah: its text, the user's own recording and a reciter. `resultId`: the session it came from. */
+  TasmeeReview: { surah: number; ayah: number; resultId?: string };
   /** Screen 40, every finished session. */
   TasmeeHistory: undefined;
   /** Screen 41, the memorization summary. */

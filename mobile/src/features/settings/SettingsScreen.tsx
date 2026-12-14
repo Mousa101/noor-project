@@ -28,6 +28,7 @@ import { nameKey, quranSource, verseText } from '../quran/quranData';
 import { MUSHAF_FONT_STEPS, useQuran } from '../quran/quranStore';
 import { useToast } from '../shorts/useToast';
 import { cachedBooks, clearTafsirCache } from '../tafsir/tafsirApi';
+import { useRecordings } from '../tasmee/review/recordingsStore';
 import { RECITATION_MODEL, useRecitationModel } from '../tasmee/voice/recitationModel';
 
 const num = (n: number) => arabicDigits(String(n));
@@ -68,6 +69,7 @@ export function SettingsScreen() {
   const setFontStep = useQuran(s => s.setFontStep);
   const reciter = findReciter(useAudio(s => s.reciterId));
   const prayer = usePrayerSettings();
+  const recordings = useRecordings(s => Object.keys(s.byVerse).length);
   const modelReady = useRecitationModel(s => s.status === 'ready');
   const city = location?.cityId != null ? cityById(location.cityId) : undefined;
 
@@ -253,6 +255,21 @@ export function SettingsScreen() {
                     useRecitationModel.getState().refresh();
                     showToast(t('settings.modelRemoved'));
                   }), 'settings-remove-model'),
+              },
+            ]
+          : []),
+        ...(recordings > 0
+          ? [
+              {
+                id: 'recordings',
+                icon: 'mic' as const,
+                title: t('settings.recordings'),
+                subtitle: t('settings.recordingsHint', { n: num(recordings) }),
+                trailing: button(t('settings.remove'), () =>
+                  confirm(t('settings.recordings'), t('settings.recordingsConfirm'), t('settings.remove'), () => {
+                    useRecordings.getState().removeAll();
+                    showToast(t('settings.recordingsRemoved'));
+                  }), 'settings-remove-recordings'),
               },
             ]
           : []),

@@ -55,6 +55,8 @@ export interface SessionResult {
   revealedWords: number;
   /** Positions in `ayahs` where words were revealed, with how many. */
   revealedPerAyah: number[];
+  /** Words shown as a cue in each ayah; the revealed words follow them. Missing in results saved before screen 37 existed. */
+  cues?: number[];
   durationMs: number;
   finishedAt: number;
   /** "حفظ نتيجة الجلسة" on 38. */
@@ -216,6 +218,7 @@ export function finish(s: ActiveSession, now: number): SessionResult | null {
     outcomes: s.outcomes,
     revealedWords: revealedPerAyah.reduce((a, b) => a + b, 0),
     revealedPerAyah,
+    cues: s.cues.slice(0, done),
     durationMs: elapsed(s, now),
     finishedAt: now,
     saved: false,
@@ -230,6 +233,13 @@ export function reviewAyahs(r: SessionResult): number[] {
 /** "تمت المراجعة" (true) or "بحاجة لمراجعة" (false) on 40. */
 export function isReviewed(r: SessionResult): boolean {
   return r.reviewed ?? !r.outcomes.includes('review');
+}
+
+/** The words of an ayah the user revealed in a session (37); empty when the session does not say which they were. */
+export function revealedWordsOf(r: SessionResult, ayah: number): string[] {
+  const i = r.ayahs.indexOf(ayah);
+  const cue = r.cues?.[i];
+  return cue === undefined ? [] : wordsOf(r.surah, ayah).slice(cue, cue + r.revealedPerAyah[i]);
 }
 
 export function recitedCount(r: SessionResult): number {
