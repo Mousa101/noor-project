@@ -13,6 +13,7 @@ import Svg, { Circle, Polygon, Rect } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 import { palette, radii, spacing } from '../../app/theme/tokens';
 import { useTheme } from '../../app/theme/ThemeProvider';
+import { HomeSections } from './HomeSections';
 import { useNow } from '../../shared/hooks/useNow';
 import { AppText } from '../../shared/ui/AppText';
 import { Button } from '../../shared/ui/Button';
@@ -23,7 +24,7 @@ import { cityById, cityDisplayName, countryName } from '../location/cities';
 import { useLocation } from '../location/locationStore';
 import { NotificationsBell } from '../notifications/NotificationsScreen';
 import { useNotificationPrefs } from '../notifications/notificationPrefsStore';
-import { type PrayerName, qiblaBearing } from '../prayer/engine';
+import { hijriDateOf, RAMADAN, type PrayerName, qiblaBearing } from '../prayer/engine';
 import { usePrayerSettings } from '../prayer/prayerSettingsStore';
 import {
   arabicDigits,
@@ -58,9 +59,8 @@ function withAlpha(hex: string, a: number): string {
 }
 
 /**
- * Screen 01 (design/mobile/screens/01-home). Built now: header, greeting and dates, the next-prayer card with
- * countdown and prayer chips, and the daily tiles. The wird card, verse of the day, evening adhkar, Ramadan
- * card and shorts rail need content from later phases and are added with them (IMPLEMENTATION_STATUS P3-T4).
+ * Screen 01 (design/mobile/screens/01-home): header, greeting and dates, the next prayer with its countdown and the
+ * day's prayers, the daily tiles; below them `HomeSections`. Interpretations in UI_MAPPING §5.5.
  */
 export function HomeScreen() {
   const { t } = useTranslation();
@@ -108,6 +108,9 @@ export function HomeScreen() {
     hijriOffsetDays,
   );
 
+  const maghrib = model?.chips.find(x => x.prayer === 'maghrib')?.time;
+  const iftar = model && maghrib && maghrib > now && hijriDateOf(model.today, hijriOffsetDays).month === RAMADAN ? maghrib.getTime() : null;
+  const iftarAt = useMemo(() => (iftar === null ? null : new Date(iftar)), [iftar]);
   const openPrayerTimes = () => navigation.navigate('PrayerTimes');
   const goTab = (tab: 'Quran' | 'Adhkar' | 'Profile') =>
     navigation.navigate('Main', { screen: tab } as never);
@@ -485,6 +488,7 @@ export function HomeScreen() {
             />
           </View>
         </View>
+        <HomeSections iftar={iftarAt} timeZone={timeZone} minute={Math.floor(now.getTime() / 60_000)} />
       </ScrollView>
     </SafeAreaView>
   );

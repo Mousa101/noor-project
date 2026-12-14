@@ -1,5 +1,6 @@
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from '../../../app/theme/ThemeProvider';
 import '../../../shared/i18n/i18n';
 import { useLocation } from '../../location/locationStore';
@@ -14,6 +15,8 @@ import {
 } from '../homeModel';
 import { HomeScreen } from '../HomeScreen';
 
+// Shorts are tested in homeSections.test.
+const client = new QueryClient({ defaultOptions: { queries: { enabled: false } } });
 const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
@@ -125,9 +128,11 @@ describe('screen 01: home', () => {
 
   const renderHome = () =>
     render(
-      <ThemeProvider>
+      <QueryClientProvider client={client}>
+        <ThemeProvider>
         <HomeScreen />
-      </ThemeProvider>,
+      </ThemeProvider>
+      </QueryClientProvider>,
     );
 
   it('shows the next prayer, the chips, the adhan badge and the Qibla bearing', async () => {
