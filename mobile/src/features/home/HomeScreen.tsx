@@ -21,6 +21,7 @@ import type { IconName } from '../../shared/ui/iconCodepoints';
 import { useSession } from '../auth/sessionStore';
 import { cityById, cityDisplayName, countryName } from '../location/cities';
 import { useLocation } from '../location/locationStore';
+import { NotificationsBell } from '../notifications/NotificationsScreen';
 import { useNotificationPrefs } from '../notifications/notificationPrefsStore';
 import { type PrayerName, qiblaBearing } from '../prayer/engine';
 import { usePrayerSettings } from '../prayer/prayerSettingsStore';
@@ -107,11 +108,6 @@ export function HomeScreen() {
     hijriOffsetDays,
   );
 
-  const openPending = (
-    title: string,
-    phase: 2 | 3 | 4 | 5,
-    designRef: string,
-  ) => navigation.navigate('Pending', { title, phase, designRef });
   const openPrayerTimes = () => navigation.navigate('PrayerTimes');
   const goTab = (tab: 'Quran' | 'Adhkar' | 'Profile') =>
     navigation.navigate('Main', { screen: tab } as never);
@@ -142,20 +138,7 @@ export function HomeScreen() {
           </View>
         </View>
         <View style={styles.rowXs}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('home.notifications')}
-            onPress={() =>
-              openPending(t('home.notifications'), 3, '02-notifications-center')
-            }
-            style={styles.headerButton}
-          >
-            <Icon
-              name="notifications"
-              size={22}
-              color={colors.onSurfaceVariant}
-            />
-          </Pressable>
+          <NotificationsBell testID="home-notifications" />
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t('home.account')}

@@ -1,5 +1,4 @@
 import notifee, {
-  AlarmType,
   AndroidCategory,
   AndroidImportance,
   AndroidNotificationSetting,
@@ -7,26 +6,15 @@ import notifee, {
   AuthorizationStatus,
   type Event,
   EventType,
-  TriggerType,
 } from '@notifee/react-native';
 import i18n from '../../shared/i18n/i18n';
 import { cityById, cityDisplayName } from '../location/cities';
 import { useLocation } from '../location/locationStore';
 import { usePrayerSettings } from '../prayer/prayerSettingsStore';
+import { alarmAt, ANDROID_LOOK } from './androidAlarm';
 import { ADHAN_ID_PREFIX, planAdhanNotifications } from './adhanPlan';
+import { useInbox } from './inboxStore';
 import { useNotificationPrefs } from './notificationPrefsStore';
-
-/**
- * Android look of every adhan notification. The small icon must be single-colour (Android tints it), so it is
- * the mosque symbol from screen 32 (res/drawable-*dpi/ic_stat_noor); the full-colour NOOR emblem is the large
- * icon so the app is recognisable at a glance.
- */
-export const ANDROID_LOOK = {
-  smallIcon: 'ic_stat_noor',
-  color: '#406654',
-  largeIcon: require('../../assets/images/noor-emblem.png'),
-  circularLargeIcon: false,
-} as const;
 
 /**
  * Android freezes a channel's sound and importance once created, so a new sound needs a new id.
@@ -66,6 +54,7 @@ export function rescheduleAdhan(
 
 async function doReschedule(now: Date): Promise<ScheduleOutcome> {
   await cancelAdhan();
+  useInbox.getState().plan('adhan', [], now.getTime());
 
   const prefs = useNotificationPrefs.getState();
   if (!prefs.enabled || !prefs.kinds.adhan) {
@@ -115,17 +104,15 @@ async function doReschedule(now: Date): Promise<ScheduleOutcome> {
           pressAction: { id: 'default' },
         },
       },
-      {
-        type: TriggerType.TIMESTAMP,
-        timestamp: item.time.getTime(),
-        alarmManager: {
-          type: exact
-            ? AlarmType.SET_EXACT_AND_ALLOW_WHILE_IDLE
-            : AlarmType.SET_AND_ALLOW_WHILE_IDLE,
-        },
-      },
+      alarmAt(item.time, exact),
     );
   }
+
+  useInbox.getState().plan(
+    'adhan',
+    plan.map(p => ({ id: p.id, source: 'adhan', title: p.title, body: p.body, at: p.time.getTime() })),
+    now.getTime(),
+  );
 
   return {
     status: 'scheduled',
@@ -226,15 +213,7 @@ export async function scheduleTestAdhan(seconds = 60): Promise<string> {
         pressAction: { id: 'default' },
       },
     },
-    {
-      type: TriggerType.TIMESTAMP,
-      timestamp: at,
-      alarmManager: {
-        type: exact
-          ? AlarmType.SET_EXACT_AND_ALLOW_WHILE_IDLE
-          : AlarmType.SET_AND_ALLOW_WHILE_IDLE,
-      },
-    },
+    alarmAt(new Date(at), exact),
   );
   return `scheduled for ${new Date(
     at,

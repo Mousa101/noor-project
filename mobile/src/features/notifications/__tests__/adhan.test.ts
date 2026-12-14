@@ -121,7 +121,7 @@ describe('rescheduleAdhan', () => {
       triggers.every(
         t =>
           t.trigger.alarmManager.type ===
-          AlarmType.SET_EXACT_AND_ALLOW_WHILE_IDLE,
+          AlarmType.SET_ALARM_CLOCK,
       ),
     ).toBe(true);
   });

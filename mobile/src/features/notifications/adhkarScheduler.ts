@@ -1,19 +1,18 @@
 import notifee, {
-  AlarmType,
   AndroidCategory,
   AndroidImportance,
   AndroidNotificationSetting,
   AndroidVisibility,
   AuthorizationStatus,
-  TriggerType,
 } from '@notifee/react-native';
 import i18n from '../../shared/i18n/i18n';
 import { kv } from '../../shared/storage/kvStorage';
 import { useLocation } from '../location/locationStore';
 import { usePrayerSettings } from '../prayer/prayerSettingsStore';
-import { ANDROID_LOOK } from './adhanScheduler';
+import { alarmAt, ANDROID_LOOK } from './androidAlarm';
 import { ADHKAR_ID_PREFIX, planAdhkarReminders } from './adhkarPlan';
 import { type AdhkarReminder, DAILY_REMINDERS, kindOf, SUNAN_REMINDERS, useAdhkarReminders } from './adhkarRemindersStore';
+import { useInbox } from './inboxStore';
 import { useNotificationPrefs } from './notificationPrefsStore';
 
 const LAST_OPENED = 'noor.lastOpened';
@@ -68,6 +67,7 @@ async function doReschedule(now: Date): Promise<number> {
   if (ids.length > 0) {
     await notifee.cancelTriggerNotifications(ids);
   }
+  useInbox.getState().plan('adhkar', [], now.getTime());
   const active = activeReminders();
   if (active.length === 0) {
     return 0;
@@ -105,12 +105,14 @@ async function doReschedule(now: Date): Promise<number> {
           pressAction: { id: 'default' },
         },
       },
-      {
-        type: TriggerType.TIMESTAMP,
-        timestamp: item.time.getTime(),
-        alarmManager: { type: exact ? AlarmType.SET_EXACT_AND_ALLOW_WHILE_IDLE : AlarmType.SET_AND_ALLOW_WHILE_IDLE },
-      },
+      alarmAt(item.time, exact),
     );
   }
+  useInbox.getState().plan(
+    'adhkar',
+    // The repeat after 15 minutes is the same reminder: listed once.
+    plan.filter(p => !p.id.endsWith(':again')).map(p => ({ id: p.id, source: 'adhkar', reminder: p.reminder, title: p.title, body: p.body, at: p.time.getTime() })),
+    now.getTime(),
+  );
   return plan.length;
 }

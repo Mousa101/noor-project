@@ -112,7 +112,6 @@ function Times({ location }: { location: SavedLocation }) {
   );
 
   const table = (count: number) => (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.tableWrap}>
       <View style={[styles.table, card]} testID={`prayer-table-${count}`}>
         <View style={[styles.tr, { backgroundColor: colors.surfaceContainer }]}>
           <AppText variant="labelMd" color={colors.onSurfaceVariant} style={styles.dateCell}>
@@ -142,7 +141,6 @@ function Times({ location }: { location: SavedLocation }) {
           </View>
         ))}
       </View>
-    </ScrollView>
   );
 
   const reminder = (icon: IconName, title: string, hint: string, value: boolean, onChange: (on: boolean) => void, testID: string) => (
@@ -359,12 +357,10 @@ const styles = StyleSheet.create({
   prayer: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: radii.md, borderWidth: 1, borderColor: 'transparent', padding: 12, elevation: 1 },
   bell: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   hint: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, borderRadius: radii.md, padding: 14 },
-  bleed: { marginHorizontal: -spacing.margin },
-  tableWrap: { paddingHorizontal: spacing.margin, paddingVertical: 2 },
   table: { borderRadius: radii.md, overflow: 'hidden', elevation: 1 },
   tr: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, minHeight: 46 },
-  dateCell: { width: 68 },
-  td: { width: 52 },
+  dateCell: { width: 60 },
+  td: { flex: 1 },
   qibla: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: radii.lg, padding: 14, backgroundColor: c.secondary },
   settings: { borderRadius: radii.lg, paddingVertical: spacing.sm, elevation: 1 },
   fact: { paddingHorizontal: 14, paddingVertical: spacing.sm, gap: 2 },

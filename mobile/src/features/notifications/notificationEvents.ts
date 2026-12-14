@@ -4,12 +4,17 @@ import { create } from 'zustand';
 import { handleNotificationEvent } from './adhanScheduler';
 import { ADHKAR_ID_PREFIX } from './adhkarPlan';
 import type { AdhkarReminder } from './adhkarRemindersStore';
+import { useInbox } from './inboxStore';
 import { markOpened, rescheduleAdhkar } from './adhkarScheduler';
 
 /** The reminder that was tapped, until the navigation has opened its page. */
 export const usePressedReminder = create<{ reminder: AdhkarReminder | null }>()(() => ({ reminder: null }));
 
 export function pressed(notification: Notification | undefined): void {
+  if (notification?.id) {
+    useInbox.getState().collect();
+    useInbox.getState().markRead([notification.id.replace(/:again$/, '')]);
+  }
   const reminder = notification?.data?.reminder;
   if (notification?.data?.kind === 'adhkar' && typeof reminder === 'string') {
     usePressedReminder.setState({ reminder: reminder as AdhkarReminder });

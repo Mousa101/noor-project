@@ -68,6 +68,8 @@ export type RootStackParamList = {
   Settings: undefined;
   /** Screen 25, the Quran journey. */
   Journey: undefined;
+  /** Screen 02, notifications. */
+  Notifications: undefined;
   /** Screen 15, the adhkar reminders. */
   AdhkarReminders: undefined;
   /** Screen 03, prayer times. */

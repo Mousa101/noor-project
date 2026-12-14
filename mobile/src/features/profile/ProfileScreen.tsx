@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { usePreferences } from '../../shared/preferences/preferencesStore';
 import { fonts, palette, radii, spacing } from '../../app/theme/tokens';
 import { useTheme } from '../../app/theme/ThemeProvider';
+import { NotificationsBell } from '../notifications/NotificationsScreen';
 import { AppText } from '../../shared/ui/AppText';
 import { Icon } from '../../shared/ui/Icon';
 import type { IconName } from '../../shared/ui/iconCodepoints';
@@ -137,9 +138,7 @@ export function ProfileScreen() {
           </AppText>
         </View>
         <View style={styles.rowXs}>
-          <Pressable accessibilityRole="button" accessibilityLabel={t('home.notifications')} onPress={() => navigation.navigate('Pending', { title: t('home.notifications'), designRef: '02-notifications-center', phase: 3 })} style={styles.iconButton} testID="profile-notifications">
-            <Icon name="notifications" size={22} color={colors.onSurfaceVariant} />
-          </Pressable>
+          <NotificationsBell testID="profile-notifications" />
           <Pressable accessibilityRole="button" accessibilityLabel={t('profile.settings')} onPress={() => navigation.navigate('Settings')} style={styles.iconButton} testID="profile-settings">
             <Icon name="settings" size={22} color={colors.onSurfaceVariant} />
           </Pressable>

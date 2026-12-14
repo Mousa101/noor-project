@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { AuthScreen } from '../../features/auth/AuthScreen';
 import { useSession } from '../../features/auth/sessionStore';
 import { LocationOnboardingScreen } from '../../features/location/LocationOnboardingScreen';
+import { NotificationsScreen } from '../../features/notifications/NotificationsScreen';
 import { NotificationsOnboardingScreen } from '../../features/notifications/NotificationsOnboardingScreen';
 import { useOnboarding } from '../../features/onboarding/onboardingStore';
 import { SplashScreen } from '../../features/onboarding/SplashScreen';
@@ -143,6 +144,7 @@ export function RootNavigator() {
           <Stack.Screen name="Settings" component={SettingsScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="Journey" component={JourneyScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="PrayerTimes" component={PrayerTimesScreen} options={{ animation: 'slide_from_left' }} />
+          <Stack.Screen name="Notifications" component={NotificationsScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="AdhkarReminders" component={AdhkarRemindersScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="HisnIndex" component={HisnIndexScreen} options={{ animation: 'slide_from_left' }} />
           <Stack.Screen name="AdhkarChapter" component={AdhkarChapterScreen} options={{ animation: 'slide_from_left' }} />
